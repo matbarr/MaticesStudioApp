@@ -6,6 +6,7 @@ import '/flutter_flow/flutter_flow_widgets.dart';
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'reserva_cita_s_c_model.dart';
 export 'reserva_cita_s_c_model.dart';
 
@@ -32,8 +33,19 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
     _model.textController1 ??= TextEditingController();
     _model.textFieldFocusNode1 ??= FocusNode();
 
+    _model.textFieldMask1 = MaskTextInputFormatter(
+        mask: '#### ####', initialText: _model.textController1?.text);
     _model.textController2 ??= TextEditingController();
     _model.textFieldFocusNode2 ??= FocusNode();
+
+    _model.textController3 ??= TextEditingController();
+    _model.textFieldFocusNode3 ??= FocusNode();
+
+    _model.textFieldMask3 = MaskTextInputFormatter(
+        mask: '#### ####', initialText: _model.textController3?.text);
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {
+          _model.textController2?.text = '+506 ';
+        }));
   }
 
   @override
@@ -56,7 +68,7 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
         body: SafeArea(
           top: true,
           child: Padding(
-            padding: EdgeInsetsDirectional.fromSTEB(25.0, 0.0, 25.0, 0.0),
+            padding: EdgeInsetsDirectional.fromSTEB(10.0, 0.0, 10.0, 0.0),
             child: Column(
               mainAxisSize: MainAxisSize.max,
               mainAxisAlignment: (FFMainAxisAlignment.spaceEvenly).flutterValue,
@@ -83,6 +95,9 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                           .bodyMedium
                                           .fontStyle,
                                     ),
+                                    color: FlutterFlowTheme.of(context)
+                                        .colorSecundarioTextos,
+                                    fontSize: 16.0,
                                     letterSpacing: 0.0,
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .bodyMedium
@@ -97,21 +112,27 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                         alignment: AlignmentDirectional(-1.0, 0.0),
                         child: Text(
                           'Reserva tu cita',
-                          style:
-                              FlutterFlowTheme.of(context).bodyMedium.override(
-                                    font: GoogleFonts.inter(
-                                      fontWeight: FontWeight.bold,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .fontStyle,
-                                    ),
-                                    fontSize: 25.0,
-                                    letterSpacing: 0.0,
-                                    fontWeight: FontWeight.bold,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .fontStyle,
-                                  ),
+                          style: FlutterFlowTheme.of(context)
+                              .headlineLarge
+                              .override(
+                                font: GoogleFonts.interTight(
+                                  fontWeight: FlutterFlowTheme.of(context)
+                                      .headlineLarge
+                                      .fontWeight,
+                                  fontStyle: FlutterFlowTheme.of(context)
+                                      .headlineLarge
+                                      .fontStyle,
+                                ),
+                                color: FlutterFlowTheme.of(context)
+                                    .colorPrincipalTextos,
+                                letterSpacing: 0.0,
+                                fontWeight: FlutterFlowTheme.of(context)
+                                    .headlineLarge
+                                    .fontWeight,
+                                fontStyle: FlutterFlowTheme.of(context)
+                                    .headlineLarge
+                                    .fontStyle,
+                              ),
                         ),
                       ),
                     ],
@@ -151,8 +172,12 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                 width: MediaQuery.sizeOf(context).width * 1.0,
                                 height: 70.0,
                                 decoration: BoxDecoration(
-                                  color: Color(0xFFF9F8EE),
-                                  borderRadius: BorderRadius.circular(12.0),
+                                  color: FlutterFlowTheme.of(context).cardColor,
+                                  borderRadius: BorderRadius.circular(10.0),
+                                  border: Border.all(
+                                    color:
+                                        FlutterFlowTheme.of(context).colorBorde,
+                                  ),
                                 ),
                                 child: Row(
                                   mainAxisSize: MainAxisSize.max,
@@ -178,8 +203,7 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                             text: TextSpan(
                                               children: [
                                                 TextSpan(
-                                                  text: citasCitasRecord
-                                                      .nombreServicio,
+                                                  text: 'Manicure en gel ',
                                                   style: FlutterFlowTheme.of(
                                                           context)
                                                       .bodyMedium
@@ -196,34 +220,7 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                                         color: FlutterFlowTheme
                                                                 .of(context)
                                                             .colorPrincipalTextos,
-                                                        letterSpacing: 0.0,
-                                                        fontWeight:
-                                                            FontWeight.w600,
-                                                        fontStyle:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodyMedium
-                                                                .fontStyle,
-                                                      ),
-                                                ),
-                                                TextSpan(
-                                                  text: '',
-                                                  style: FlutterFlowTheme.of(
-                                                          context)
-                                                      .bodyMedium
-                                                      .override(
-                                                        font: GoogleFonts.inter(
-                                                          fontWeight:
-                                                              FontWeight.w600,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontStyle,
-                                                        ),
-                                                        color: FlutterFlowTheme
-                                                                .of(context)
-                                                            .colorPrincipalTextos,
+                                                        fontSize: 16.0,
                                                         letterSpacing: 0.0,
                                                         fontWeight:
                                                             FontWeight.w600,
@@ -282,6 +279,10 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                                                   .bodyMedium
                                                                   .fontStyle,
                                                         ),
+                                                        color: FlutterFlowTheme
+                                                                .of(context)
+                                                            .colorSecundarioTextos,
+                                                        fontSize: 16.0,
                                                         letterSpacing: 0.0,
                                                         fontWeight:
                                                             FlutterFlowTheme.of(
@@ -296,7 +297,7 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                                       ),
                                                 ),
                                                 TextSpan(
-                                                  text: 'min.',
+                                                  text: ' min.',
                                                   style: FlutterFlowTheme.of(
                                                           context)
                                                       .bodyMedium
@@ -316,6 +317,7 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                                         color: FlutterFlowTheme
                                                                 .of(context)
                                                             .colorSecundarioTextos,
+                                                        fontSize: 16.0,
                                                         letterSpacing: 0.0,
                                                         fontWeight:
                                                             FlutterFlowTheme.of(
@@ -391,7 +393,7 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                                   .fromSTEB(0.0, 0.0, 0.0, 0.0),
                                               color:
                                                   FlutterFlowTheme.of(context)
-                                                      .background,
+                                                      .etiquetaColor,
                                               textStyle: FlutterFlowTheme.of(
                                                       context)
                                                   .titleSmall
@@ -411,8 +413,8 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                                     ),
                                                     color: FlutterFlowTheme.of(
                                                             context)
-                                                        .primaryText,
-                                                    fontSize: 14.0,
+                                                        .colorPrincipalTextos,
+                                                    fontSize: 16.0,
                                                     letterSpacing: 0.0,
                                                     fontWeight:
                                                         FlutterFlowTheme.of(
@@ -427,13 +429,10 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                                   ),
                                               elevation: 0.0,
                                               borderSide: BorderSide(
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .colorPrincipalTextos,
-                                                width: 2.0,
+                                                width: 1.0,
                                               ),
                                               borderRadius:
-                                                  BorderRadius.circular(8.0),
+                                                  BorderRadius.circular(10.0),
                                             ),
                                           ),
                                         ],
@@ -464,8 +463,11 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                             width: MediaQuery.sizeOf(context).width * 0.14,
                             height: 70.0,
                             decoration: BoxDecoration(
-                              color: Color(0xFFF9F8EE),
+                              color: FlutterFlowTheme.of(context).cardColor,
                               borderRadius: BorderRadius.circular(12.0),
+                              border: Border.all(
+                                color: FlutterFlowTheme.of(context).colorBorde,
+                              ),
                             ),
                             child: Column(
                               mainAxisSize: MainAxisSize.max,
@@ -486,6 +488,7 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                         ),
                                         color: FlutterFlowTheme.of(context)
                                             .colorSecundarioTextos,
+                                        fontSize: 16.0,
                                         letterSpacing: 0.0,
                                         fontWeight: FontWeight.w500,
                                         fontStyle: FlutterFlowTheme.of(context)
@@ -508,6 +511,7 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                                   .titleMedium
                                                   .fontStyle,
                                         ),
+                                        fontSize: 18.0,
                                         letterSpacing: 0.0,
                                         fontWeight: FlutterFlowTheme.of(context)
                                             .titleMedium
@@ -530,6 +534,10 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                 color: FlutterFlowTheme.of(context)
                                     .colorPrincipalTextos,
                                 borderRadius: BorderRadius.circular(12.0),
+                                border: Border.all(
+                                  color:
+                                      FlutterFlowTheme.of(context).colorBorde,
+                                ),
                               ),
                               child: Column(
                                 mainAxisSize: MainAxisSize.max,
@@ -550,6 +558,7 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                           ),
                                           color: FlutterFlowTheme.of(context)
                                               .background,
+                                          fontSize: 16.0,
                                           letterSpacing: 0.0,
                                           fontWeight: FontWeight.w500,
                                           fontStyle:
@@ -575,6 +584,7 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                           ),
                                           color: FlutterFlowTheme.of(context)
                                               .background,
+                                          fontSize: 18.0,
                                           letterSpacing: 0.0,
                                           fontWeight:
                                               FlutterFlowTheme.of(context)
@@ -594,8 +604,11 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                             width: MediaQuery.sizeOf(context).width * 0.14,
                             height: 70.0,
                             decoration: BoxDecoration(
-                              color: Color(0xFFF9F8EE),
+                              color: FlutterFlowTheme.of(context).cardColor,
                               borderRadius: BorderRadius.circular(12.0),
+                              border: Border.all(
+                                color: FlutterFlowTheme.of(context).colorBorde,
+                              ),
                             ),
                             child: Column(
                               mainAxisSize: MainAxisSize.max,
@@ -616,6 +629,7 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                         ),
                                         color: FlutterFlowTheme.of(context)
                                             .colorSecundarioTextos,
+                                        fontSize: 16.0,
                                         letterSpacing: 0.0,
                                         fontWeight: FontWeight.w500,
                                         fontStyle: FlutterFlowTheme.of(context)
@@ -638,6 +652,7 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                                   .titleMedium
                                                   .fontStyle,
                                         ),
+                                        fontSize: 18.0,
                                         letterSpacing: 0.0,
                                         fontWeight: FlutterFlowTheme.of(context)
                                             .titleMedium
@@ -657,8 +672,12 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                               width: MediaQuery.sizeOf(context).width * 0.14,
                               height: 70.0,
                               decoration: BoxDecoration(
-                                color: Color(0xFFF9F8EE),
+                                color: FlutterFlowTheme.of(context).cardColor,
                                 borderRadius: BorderRadius.circular(12.0),
+                                border: Border.all(
+                                  color:
+                                      FlutterFlowTheme.of(context).colorBorde,
+                                ),
                               ),
                               child: Column(
                                 mainAxisSize: MainAxisSize.max,
@@ -679,6 +698,7 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                           ),
                                           color: FlutterFlowTheme.of(context)
                                               .colorSecundarioTextos,
+                                          fontSize: 16.0,
                                           letterSpacing: 0.0,
                                           fontWeight: FontWeight.w500,
                                           fontStyle:
@@ -702,6 +722,7 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                                     .titleMedium
                                                     .fontStyle,
                                           ),
+                                          fontSize: 18.0,
                                           letterSpacing: 0.0,
                                           fontWeight:
                                               FlutterFlowTheme.of(context)
@@ -724,8 +745,12 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                               width: MediaQuery.sizeOf(context).width * 0.14,
                               height: 70.0,
                               decoration: BoxDecoration(
-                                color: Color(0xFFF9F8EE),
+                                color: FlutterFlowTheme.of(context).cardColor,
                                 borderRadius: BorderRadius.circular(12.0),
+                                border: Border.all(
+                                  color:
+                                      FlutterFlowTheme.of(context).colorBorde,
+                                ),
                               ),
                               child: Column(
                                 mainAxisSize: MainAxisSize.max,
@@ -746,6 +771,7 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                           ),
                                           color: FlutterFlowTheme.of(context)
                                               .colorSecundarioTextos,
+                                          fontSize: 16.0,
                                           letterSpacing: 0.0,
                                           fontWeight: FontWeight.w500,
                                           fontStyle:
@@ -769,6 +795,7 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                                     .titleMedium
                                                     .fontStyle,
                                           ),
+                                          fontSize: 18.0,
                                           letterSpacing: 0.0,
                                           fontWeight:
                                               FlutterFlowTheme.of(context)
@@ -788,8 +815,11 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                             width: MediaQuery.sizeOf(context).width * 0.14,
                             height: 70.0,
                             decoration: BoxDecoration(
-                              color: Color(0xFFF9F8EE),
+                              color: FlutterFlowTheme.of(context).cardColor,
                               borderRadius: BorderRadius.circular(12.0),
+                              border: Border.all(
+                                color: FlutterFlowTheme.of(context).colorBorde,
+                              ),
                             ),
                             child: Column(
                               mainAxisSize: MainAxisSize.max,
@@ -810,6 +840,7 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                         ),
                                         color: FlutterFlowTheme.of(context)
                                             .colorSecundarioTextos,
+                                        fontSize: 16.0,
                                         letterSpacing: 0.0,
                                         fontWeight: FontWeight.w500,
                                         fontStyle: FlutterFlowTheme.of(context)
@@ -832,6 +863,7 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                                   .titleMedium
                                                   .fontStyle,
                                         ),
+                                        fontSize: 18.0,
                                         letterSpacing: 0.0,
                                         fontWeight: FlutterFlowTheme.of(context)
                                             .titleMedium
@@ -863,7 +895,11 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                 decoration: BoxDecoration(
                                   color: FlutterFlowTheme.of(context)
                                       .colorPrincipalTextos,
-                                  borderRadius: BorderRadius.circular(14.0),
+                                  borderRadius: BorderRadius.circular(12.0),
+                                  border: Border.all(
+                                    color:
+                                        FlutterFlowTheme.of(context).colorBorde,
+                                  ),
                                 ),
                                 alignment: AlignmentDirectional(0.0, 0.0),
                                 child: Text(
@@ -872,10 +908,7 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                       .labelLarge
                                       .override(
                                         font: GoogleFonts.inter(
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .labelLarge
-                                                  .fontWeight,
+                                          fontWeight: FontWeight.w500,
                                           fontStyle:
                                               FlutterFlowTheme.of(context)
                                                   .labelLarge
@@ -884,9 +917,7 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                         color: FlutterFlowTheme.of(context)
                                             .background,
                                         letterSpacing: 0.0,
-                                        fontWeight: FlutterFlowTheme.of(context)
-                                            .labelLarge
-                                            .fontWeight,
+                                        fontWeight: FontWeight.w500,
                                         fontStyle: FlutterFlowTheme.of(context)
                                             .labelLarge
                                             .fontStyle,
@@ -898,25 +929,27 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                               alignment: AlignmentDirectional(0.0, 0.0),
                               child: Padding(
                                 padding: EdgeInsetsDirectional.fromSTEB(
-                                    10.0, 0.0, 10.0, 0.0),
+                                    5.0, 0.0, 0.0, 0.0),
                                 child: Container(
                                   width: MediaQuery.sizeOf(context).width * 0.2,
                                   height: 40.0,
                                   decoration: BoxDecoration(
-                                    color: Color(0xFFF9F8EE),
-                                    borderRadius: BorderRadius.circular(14.0),
+                                    color:
+                                        FlutterFlowTheme.of(context).cardColor,
+                                    borderRadius: BorderRadius.circular(12.0),
+                                    border: Border.all(
+                                      color: FlutterFlowTheme.of(context)
+                                          .colorBorde,
+                                    ),
                                   ),
                                   alignment: AlignmentDirectional(0.0, 0.0),
                                   child: Text(
-                                    '10:30',
+                                    '9:30',
                                     style: FlutterFlowTheme.of(context)
                                         .labelLarge
                                         .override(
                                           font: GoogleFonts.inter(
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .labelLarge
-                                                    .fontWeight,
+                                            fontWeight: FontWeight.w500,
                                             fontStyle:
                                                 FlutterFlowTheme.of(context)
                                                     .labelLarge
@@ -925,10 +958,50 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                           color: FlutterFlowTheme.of(context)
                                               .colorPrincipalTextos,
                                           letterSpacing: 0.0,
-                                          fontWeight:
+                                          fontWeight: FontWeight.w500,
+                                          fontStyle:
                                               FlutterFlowTheme.of(context)
                                                   .labelLarge
-                                                  .fontWeight,
+                                                  .fontStyle,
+                                        ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            Align(
+                              alignment: AlignmentDirectional(0.0, 0.0),
+                              child: Padding(
+                                padding: EdgeInsetsDirectional.fromSTEB(
+                                    5.0, 0.0, 6.0, 0.0),
+                                child: Container(
+                                  width: MediaQuery.sizeOf(context).width * 0.2,
+                                  height: 40.0,
+                                  decoration: BoxDecoration(
+                                    color:
+                                        FlutterFlowTheme.of(context).cardColor,
+                                    borderRadius: BorderRadius.circular(12.0),
+                                    border: Border.all(
+                                      color: FlutterFlowTheme.of(context)
+                                          .colorBorde,
+                                    ),
+                                  ),
+                                  alignment: AlignmentDirectional(0.0, 0.0),
+                                  child: Text(
+                                    '10:30',
+                                    style: FlutterFlowTheme.of(context)
+                                        .labelLarge
+                                        .override(
+                                          font: GoogleFonts.inter(
+                                            fontWeight: FontWeight.w500,
+                                            fontStyle:
+                                                FlutterFlowTheme.of(context)
+                                                    .labelLarge
+                                                    .fontStyle,
+                                          ),
+                                          color: FlutterFlowTheme.of(context)
+                                              .colorPrincipalTextos,
+                                          letterSpacing: 0.0,
+                                          fontWeight: FontWeight.w500,
                                           fontStyle:
                                               FlutterFlowTheme.of(context)
                                                   .labelLarge
@@ -944,8 +1017,9 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                 width: MediaQuery.sizeOf(context).width * 0.2,
                                 height: 40.0,
                                 decoration: BoxDecoration(
-                                  color: Color(0xFFF9F8EE),
-                                  borderRadius: BorderRadius.circular(14.0),
+                                  color: FlutterFlowTheme.of(context)
+                                      .completadaColor,
+                                  borderRadius: BorderRadius.circular(12.0),
                                 ),
                                 alignment: AlignmentDirectional(0.0, 0.0),
                                 child: Text(
@@ -954,10 +1028,7 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                       .labelLarge
                                       .override(
                                         font: GoogleFonts.inter(
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .labelLarge
-                                                  .fontWeight,
+                                          fontWeight: FontWeight.w500,
                                           fontStyle:
                                               FlutterFlowTheme.of(context)
                                                   .labelLarge
@@ -966,9 +1037,7 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                         color: FlutterFlowTheme.of(context)
                                             .colorPrincipalTextos,
                                         letterSpacing: 0.0,
-                                        fontWeight: FlutterFlowTheme.of(context)
-                                            .labelLarge
-                                            .fontWeight,
+                                        fontWeight: FontWeight.w500,
                                         fontStyle: FlutterFlowTheme.of(context)
                                             .labelLarge
                                             .fontStyle,
@@ -987,16 +1056,47 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                   children: [
                     Column(
                       mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment:
+                          (FFCrossAxisAlignment.start).flutterValue,
+                      textBaseline: TextBaseline.alphabetic,
                       children: [
+                        Align(
+                          alignment: AlignmentDirectional(0.0, 0.0),
+                          child: Padding(
+                            padding: EdgeInsetsDirectional.fromSTEB(
+                                0.0, 0.0, 0.0, 5.0),
+                            child: Text(
+                              'Nombre completo',
+                              style: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .override(
+                                    font: GoogleFonts.inter(
+                                      fontWeight: FontWeight.w600,
+                                      fontStyle: FlutterFlowTheme.of(context)
+                                          .bodyMedium
+                                          .fontStyle,
+                                    ),
+                                    color: FlutterFlowTheme.of(context)
+                                        .colorSecundarioTextos,
+                                    fontSize: 16.0,
+                                    letterSpacing: 0.0,
+                                    fontWeight: FontWeight.w600,
+                                    fontStyle: FlutterFlowTheme.of(context)
+                                        .bodyMedium
+                                        .fontStyle,
+                                  ),
+                            ),
+                          ),
+                        ),
                         Row(
                           mainAxisSize: MainAxisSize.max,
                           children: [
                             Expanded(
                               child: Padding(
                                 padding: EdgeInsetsDirectional.fromSTEB(
-                                    0.0, 15.0, 0.0, 10.0),
+                                    0.0, 5.0, 0.0, 15.0),
                                 child: Container(
-                                  width: MediaQuery.sizeOf(context).width * 0.8,
+                                  width: MediaQuery.sizeOf(context).width * 0.9,
                                   child: TextFormField(
                                     controller: _model.textController1,
                                     focusNode: _model.textFieldFocusNode1,
@@ -1005,7 +1105,6 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                     obscureText: false,
                                     decoration: InputDecoration(
                                       isDense: true,
-                                      labelText: 'Nombre Completo',
                                       labelStyle: FlutterFlowTheme.of(context)
                                           .labelMedium
                                           .override(
@@ -1030,26 +1129,21 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                                     .labelMedium
                                                     .fontStyle,
                                           ),
-                                      hintText: 'Nombre',
                                       hintStyle: FlutterFlowTheme.of(context)
                                           .labelMedium
                                           .override(
                                             font: GoogleFonts.inter(
-                                              fontWeight:
-                                                  FlutterFlowTheme.of(context)
-                                                      .labelMedium
-                                                      .fontWeight,
+                                              fontWeight: FontWeight.w600,
                                               fontStyle:
                                                   FlutterFlowTheme.of(context)
                                                       .labelMedium
                                                       .fontStyle,
                                             ),
-                                            color: Color(0xFF616A71),
+                                            color: FlutterFlowTheme.of(context)
+                                                .colorSecundarioTextos,
+                                            fontSize: 16.0,
                                             letterSpacing: 0.0,
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .labelMedium
-                                                    .fontWeight,
+                                            fontWeight: FontWeight.w600,
                                             fontStyle:
                                                 FlutterFlowTheme.of(context)
                                                     .labelMedium
@@ -1058,7 +1152,7 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                       enabledBorder: OutlineInputBorder(
                                         borderSide: BorderSide(
                                           color: FlutterFlowTheme.of(context)
-                                              .colorSecundarioTextos,
+                                              .colorBorde,
                                           width: 1.0,
                                         ),
                                         borderRadius:
@@ -1091,16 +1185,14 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                             BorderRadius.circular(10.0),
                                       ),
                                       filled: true,
-                                      fillColor: Color(0xFFF9F7EA),
+                                      fillColor: FlutterFlowTheme.of(context)
+                                          .cardColor,
                                     ),
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
                                           font: GoogleFonts.inter(
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodyMedium
-                                                    .fontWeight,
+                                            fontWeight: FontWeight.w600,
                                             fontStyle:
                                                 FlutterFlowTheme.of(context)
                                                     .bodyMedium
@@ -1108,199 +1200,387 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                           ),
                                           color: FlutterFlowTheme.of(context)
                                               .colorPrincipalTextos,
+                                          fontSize: 16.0,
                                           letterSpacing: 0.0,
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodyMedium
-                                                  .fontWeight,
+                                          fontWeight: FontWeight.w600,
                                           fontStyle:
                                               FlutterFlowTheme.of(context)
                                                   .bodyMedium
                                                   .fontStyle,
                                         ),
+                                    keyboardType:
+                                        (FFKeyboardType.number).flutterValue,
                                     cursorColor: FlutterFlowTheme.of(context)
                                         .primaryText,
                                     enableInteractiveSelection: true,
                                     validator: _model.textController1Validator
                                         .asValidator(context),
+                                    inputFormatters: [_model.textFieldMask1],
                                   ),
                                 ),
                               ),
                             ),
                           ],
                         ),
-                        Row(
-                          mainAxisSize: MainAxisSize.max,
+                        Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment:
+                              (FFCrossAxisAlignment.start).flutterValue,
+                          textBaseline: TextBaseline.alphabetic,
                           children: [
-                            Expanded(
+                            Align(
+                              alignment: AlignmentDirectional(0.0, 0.0),
                               child: Padding(
                                 padding: EdgeInsetsDirectional.fromSTEB(
-                                    0.0, 15.0, 0.0, 15.0),
-                                child: Container(
-                                  width: MediaQuery.sizeOf(context).width * 0.8,
-                                  child: TextFormField(
-                                    controller: _model.textController2,
-                                    focusNode: _model.textFieldFocusNode2,
-                                    autofocus: false,
-                                    enabled: true,
-                                    obscureText: false,
-                                    decoration: InputDecoration(
-                                      isDense: true,
-                                      labelText: 'Teléfono',
-                                      labelStyle: FlutterFlowTheme.of(context)
-                                          .labelMedium
-                                          .override(
-                                            font: GoogleFonts.inter(
-                                              fontWeight:
-                                                  FlutterFlowTheme.of(context)
-                                                      .labelMedium
-                                                      .fontWeight,
-                                              fontStyle:
-                                                  FlutterFlowTheme.of(context)
-                                                      .labelMedium
-                                                      .fontStyle,
-                                            ),
-                                            color: Color(0xFF616A71),
-                                            letterSpacing: 0.0,
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .labelMedium
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .labelMedium
-                                                    .fontStyle,
-                                          ),
-                                      hintText: '+506 6753-3040',
-                                      hintStyle: FlutterFlowTheme.of(context)
-                                          .labelMedium
-                                          .override(
-                                            font: GoogleFonts.inter(
-                                              fontWeight:
-                                                  FlutterFlowTheme.of(context)
-                                                      .labelMedium
-                                                      .fontWeight,
-                                              fontStyle:
-                                                  FlutterFlowTheme.of(context)
-                                                      .labelMedium
-                                                      .fontStyle,
-                                            ),
-                                            color: Color(0xFF616A71),
-                                            letterSpacing: 0.0,
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .labelMedium
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .labelMedium
-                                                    .fontStyle,
-                                          ),
-                                      enabledBorder: OutlineInputBorder(
-                                        borderSide: BorderSide(
-                                          color: FlutterFlowTheme.of(context)
-                                              .colorSecundarioTextos,
-                                          width: 1.0,
-                                        ),
-                                        borderRadius:
-                                            BorderRadius.circular(10.0),
-                                      ),
-                                      focusedBorder: OutlineInputBorder(
-                                        borderSide: BorderSide(
-                                          color: Color(0x00000000),
-                                          width: 1.0,
-                                        ),
-                                        borderRadius:
-                                            BorderRadius.circular(10.0),
-                                      ),
-                                      errorBorder: OutlineInputBorder(
-                                        borderSide: BorderSide(
-                                          color: FlutterFlowTheme.of(context)
-                                              .error,
-                                          width: 1.0,
-                                        ),
-                                        borderRadius:
-                                            BorderRadius.circular(10.0),
-                                      ),
-                                      focusedErrorBorder: OutlineInputBorder(
-                                        borderSide: BorderSide(
-                                          color: FlutterFlowTheme.of(context)
-                                              .error,
-                                          width: 1.0,
-                                        ),
-                                        borderRadius:
-                                            BorderRadius.circular(10.0),
-                                      ),
-                                      filled: true,
-                                      fillColor: Color(0xFFF9F7EA),
-                                    ),
-                                    style: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .override(
-                                          font: GoogleFonts.inter(
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodyMedium
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodyMedium
-                                                    .fontStyle,
-                                          ),
-                                          color: FlutterFlowTheme.of(context)
-                                              .colorPrincipalTextos,
-                                          letterSpacing: 0.0,
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodyMedium
-                                                  .fontWeight,
+                                    0.0, 0.0, 0.0, 5.0),
+                                child: Text(
+                                  'Télefono',
+                                  style: FlutterFlowTheme.of(context)
+                                      .bodyMedium
+                                      .override(
+                                        font: GoogleFonts.inter(
+                                          fontWeight: FontWeight.w600,
                                           fontStyle:
                                               FlutterFlowTheme.of(context)
                                                   .bodyMedium
                                                   .fontStyle,
                                         ),
-                                    cursorColor: FlutterFlowTheme.of(context)
-                                        .primaryText,
-                                    enableInteractiveSelection: true,
-                                    validator: _model.textController2Validator
-                                        .asValidator(context),
-                                  ),
+                                        color: FlutterFlowTheme.of(context)
+                                            .colorSecundarioTextos,
+                                        fontSize: 16.0,
+                                        letterSpacing: 0.0,
+                                        fontWeight: FontWeight.w600,
+                                        fontStyle: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .fontStyle,
+                                      ),
                                 ),
                               ),
                             ),
+                            Row(
+                              mainAxisSize: MainAxisSize.max,
+                              children: [
+                                Padding(
+                                  padding: EdgeInsetsDirectional.fromSTEB(
+                                      0.0, 5.0, 0.0, 15.0),
+                                  child: Container(
+                                    width:
+                                        MediaQuery.sizeOf(context).width * 0.2,
+                                    child: TextFormField(
+                                      controller: _model.textController2,
+                                      focusNode: _model.textFieldFocusNode2,
+                                      autofocus: false,
+                                      enabled: true,
+                                      readOnly: true,
+                                      obscureText: false,
+                                      decoration: InputDecoration(
+                                        isDense: true,
+                                        labelStyle: FlutterFlowTheme.of(context)
+                                            .labelMedium
+                                            .override(
+                                              font: GoogleFonts.inter(
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMedium
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMedium
+                                                        .fontStyle,
+                                              ),
+                                              color: Color(0xFF616A71),
+                                              letterSpacing: 0.0,
+                                              fontWeight:
+                                                  FlutterFlowTheme.of(context)
+                                                      .labelMedium
+                                                      .fontWeight,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .labelMedium
+                                                      .fontStyle,
+                                            ),
+                                        hintStyle: FlutterFlowTheme.of(context)
+                                            .labelMedium
+                                            .override(
+                                              font: GoogleFonts.inter(
+                                                fontWeight: FontWeight.w600,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMedium
+                                                        .fontStyle,
+                                              ),
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .colorSecundarioTextos,
+                                              fontSize: 16.0,
+                                              letterSpacing: 0.0,
+                                              fontWeight: FontWeight.w600,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .labelMedium
+                                                      .fontStyle,
+                                            ),
+                                        enabledBorder: OutlineInputBorder(
+                                          borderSide: BorderSide(
+                                            color: FlutterFlowTheme.of(context)
+                                                .colorBorde,
+                                            width: 1.0,
+                                          ),
+                                          borderRadius: BorderRadius.only(
+                                            topLeft: Radius.circular(10.0),
+                                            bottomLeft: Radius.circular(10.0),
+                                          ),
+                                        ),
+                                        focusedBorder: OutlineInputBorder(
+                                          borderSide: BorderSide(
+                                            color: Color(0x00000000),
+                                            width: 1.0,
+                                          ),
+                                          borderRadius: BorderRadius.only(
+                                            topLeft: Radius.circular(10.0),
+                                            bottomLeft: Radius.circular(10.0),
+                                          ),
+                                        ),
+                                        errorBorder: OutlineInputBorder(
+                                          borderSide: BorderSide(
+                                            color: FlutterFlowTheme.of(context)
+                                                .error,
+                                            width: 1.0,
+                                          ),
+                                          borderRadius: BorderRadius.only(
+                                            topLeft: Radius.circular(10.0),
+                                            bottomLeft: Radius.circular(10.0),
+                                          ),
+                                        ),
+                                        focusedErrorBorder: OutlineInputBorder(
+                                          borderSide: BorderSide(
+                                            color: FlutterFlowTheme.of(context)
+                                                .error,
+                                            width: 1.0,
+                                          ),
+                                          borderRadius: BorderRadius.only(
+                                            topLeft: Radius.circular(10.0),
+                                            bottomLeft: Radius.circular(10.0),
+                                          ),
+                                        ),
+                                        filled: true,
+                                        fillColor: FlutterFlowTheme.of(context)
+                                            .cardColor,
+                                      ),
+                                      style: FlutterFlowTheme.of(context)
+                                          .bodyMedium
+                                          .override(
+                                            font: GoogleFonts.inter(
+                                              fontWeight: FontWeight.w600,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMedium
+                                                      .fontStyle,
+                                            ),
+                                            color: FlutterFlowTheme.of(context)
+                                                .colorPrincipalTextos,
+                                            fontSize: 16.0,
+                                            letterSpacing: 0.0,
+                                            fontWeight: FontWeight.w600,
+                                            fontStyle:
+                                                FlutterFlowTheme.of(context)
+                                                    .bodyMedium
+                                                    .fontStyle,
+                                          ),
+                                      cursorColor: FlutterFlowTheme.of(context)
+                                          .primaryText,
+                                      enableInteractiveSelection: true,
+                                      validator: _model.textController2Validator
+                                          .asValidator(context),
+                                    ),
+                                  ),
+                                ),
+                                Expanded(
+                                  child: Padding(
+                                    padding: EdgeInsetsDirectional.fromSTEB(
+                                        0.0, 5.0, 0.0, 15.0),
+                                    child: Container(
+                                      width: MediaQuery.sizeOf(context).width *
+                                          0.7,
+                                      child: TextFormField(
+                                        controller: _model.textController3,
+                                        focusNode: _model.textFieldFocusNode3,
+                                        autofocus: false,
+                                        enabled: true,
+                                        obscureText: false,
+                                        decoration: InputDecoration(
+                                          isDense: true,
+                                          labelStyle: FlutterFlowTheme.of(
+                                                  context)
+                                              .labelMedium
+                                              .override(
+                                                font: GoogleFonts.inter(
+                                                  fontWeight:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .labelMedium
+                                                          .fontWeight,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .labelMedium
+                                                          .fontStyle,
+                                                ),
+                                                color: Color(0xFF616A71),
+                                                letterSpacing: 0.0,
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMedium
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMedium
+                                                        .fontStyle,
+                                              ),
+                                          hintText: '6753 3040',
+                                          hintStyle: FlutterFlowTheme.of(
+                                                  context)
+                                              .labelMedium
+                                              .override(
+                                                font: GoogleFonts.inter(
+                                                  fontWeight: FontWeight.w600,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .labelMedium
+                                                          .fontStyle,
+                                                ),
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .colorSecundarioTextos,
+                                                fontSize: 16.0,
+                                                letterSpacing: 0.0,
+                                                fontWeight: FontWeight.w600,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMedium
+                                                        .fontStyle,
+                                              ),
+                                          enabledBorder: OutlineInputBorder(
+                                            borderSide: BorderSide(
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .colorBorde,
+                                              width: 1.0,
+                                            ),
+                                            borderRadius: BorderRadius.only(
+                                              topRight: Radius.circular(10.0),
+                                              bottomRight:
+                                                  Radius.circular(10.0),
+                                            ),
+                                          ),
+                                          focusedBorder: OutlineInputBorder(
+                                            borderSide: BorderSide(
+                                              color: Color(0x00000000),
+                                              width: 1.0,
+                                            ),
+                                            borderRadius: BorderRadius.only(
+                                              topRight: Radius.circular(10.0),
+                                              bottomRight:
+                                                  Radius.circular(10.0),
+                                            ),
+                                          ),
+                                          errorBorder: OutlineInputBorder(
+                                            borderSide: BorderSide(
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .error,
+                                              width: 1.0,
+                                            ),
+                                            borderRadius: BorderRadius.only(
+                                              topRight: Radius.circular(10.0),
+                                              bottomRight:
+                                                  Radius.circular(10.0),
+                                            ),
+                                          ),
+                                          focusedErrorBorder:
+                                              OutlineInputBorder(
+                                            borderSide: BorderSide(
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .error,
+                                              width: 1.0,
+                                            ),
+                                            borderRadius: BorderRadius.only(
+                                              topRight: Radius.circular(10.0),
+                                              bottomRight:
+                                                  Radius.circular(10.0),
+                                            ),
+                                          ),
+                                          filled: true,
+                                          fillColor:
+                                              FlutterFlowTheme.of(context)
+                                                  .cardColor,
+                                        ),
+                                        style: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .override(
+                                              font: GoogleFonts.inter(
+                                                fontWeight: FontWeight.w600,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .fontStyle,
+                                              ),
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .colorPrincipalTextos,
+                                              fontSize: 16.0,
+                                              letterSpacing: 0.0,
+                                              fontWeight: FontWeight.w600,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMedium
+                                                      .fontStyle,
+                                            ),
+                                        keyboardType: (FFKeyboardType.number)
+                                            .flutterValue,
+                                        cursorColor:
+                                            FlutterFlowTheme.of(context)
+                                                .primaryText,
+                                        enableInteractiveSelection: true,
+                                        validator: _model
+                                            .textController3Validator
+                                            .asValidator(context),
+                                        inputFormatters: [
+                                          _model.textFieldMask3
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ],
                         ),
-                        Padding(
-                          padding: EdgeInsetsDirectional.fromSTEB(
-                              0.0, 0.0, 0.0, 15.0),
-                          child: FFButtonWidget(
-                            onPressed: () async {
-                              context
-                                  .pushNamed(CitaRegistradaSCWidget.routeName);
-                            },
-                            text: 'Solicitar Cita',
-                            options: FFButtonOptions(
-                              width: MediaQuery.sizeOf(context).width * 0.5,
-                              height: 40.0,
-                              padding: EdgeInsetsDirectional.fromSTEB(
-                                  16.0, 0.0, 16.0, 0.0),
-                              iconPadding: EdgeInsetsDirectional.fromSTEB(
-                                  0.0, 0.0, 0.0, 0.0),
-                              color:
-                                  FlutterFlowTheme.of(context).botonesYEnlaces,
-                              textStyle: FlutterFlowTheme.of(context)
-                                  .titleSmall
-                                  .override(
-                                    font: GoogleFonts.interTight(
-                                      fontWeight: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .fontWeight,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .fontStyle,
-                                    ),
-                                    color: Color(0xFFF8F6EF),
-                                    letterSpacing: 0.0,
+                      ],
+                    ),
+                  ],
+                ),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    FFButtonWidget(
+                      onPressed: () async {
+                        context.pushNamed(CitaRegistradaSCWidget.routeName);
+                      },
+                      text: 'Solicitar Cita',
+                      options: FFButtonOptions(
+                        width: MediaQuery.sizeOf(context).width * 0.9,
+                        height: 50.0,
+                        padding: EdgeInsetsDirectional.fromSTEB(
+                            16.0, 0.0, 16.0, 0.0),
+                        iconPadding:
+                            EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                        color: FlutterFlowTheme.of(context).botonesYEnlaces,
+                        textStyle:
+                            FlutterFlowTheme.of(context).titleSmall.override(
+                                  font: GoogleFonts.interTight(
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .titleSmall
                                         .fontWeight,
@@ -1308,12 +1588,18 @@ class _ReservaCitaSCWidgetState extends State<ReservaCitaSCWidget> {
                                         .titleSmall
                                         .fontStyle,
                                   ),
-                              elevation: 0.0,
-                              borderRadius: BorderRadius.circular(8.0),
-                            ),
-                          ),
-                        ),
-                      ],
+                                  color: Color(0xFFF8F6EF),
+                                  letterSpacing: 0.0,
+                                  fontWeight: FlutterFlowTheme.of(context)
+                                      .titleSmall
+                                      .fontWeight,
+                                  fontStyle: FlutterFlowTheme.of(context)
+                                      .titleSmall
+                                      .fontStyle,
+                                ),
+                        elevation: 0.0,
+                        borderRadius: BorderRadius.circular(10.0),
+                      ),
                     ),
                   ],
                 ),

@@ -1,6 +1,5 @@
 import '/componentes/menu/menu_widget.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import '/index.dart';
 import 'cobros_page_widget.dart' show CobrosPageWidget;
 import 'package:flutter/material.dart';
 

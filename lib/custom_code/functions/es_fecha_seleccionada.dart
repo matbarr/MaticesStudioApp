@@ -14,10 +14,11 @@ import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/auth/firebase_auth/auth_util.dart';
 
-DateTime? sumarMinutos(
-  DateTime? fecha,
-  int? minutos,
+bool? esFechaSeleccionada(
+  DateTime fechaDia,
+  DateTime fechaSeleccionada,
 ) {
-  if (fecha == null) return null;
-  return fecha.add(Duration(minutes: minutos ?? 60));
+  return fechaDia.year == fechaSeleccionada.year &&
+      fechaDia.month == fechaSeleccionada.month &&
+      fechaDia.day == fechaSeleccionada.day;
 }

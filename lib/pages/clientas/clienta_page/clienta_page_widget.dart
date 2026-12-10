@@ -494,14 +494,15 @@ class _ClientaPageWidgetState extends State<ClientaPageWidget> {
                                               .secondaryText,
                                           size: 24.0,
                                         ),
-                                        tileColor: Color(0xFFF9F8EE),
+                                        tileColor: FlutterFlowTheme.of(context)
+                                            .background,
                                         dense: false,
                                         contentPadding:
                                             EdgeInsetsDirectional.fromSTEB(
                                                 12.0, 0.0, 12.0, 0.0),
                                         shape: RoundedRectangleBorder(
                                           borderRadius:
-                                              BorderRadius.circular(8.0),
+                                              BorderRadius.circular(10.0),
                                         ),
                                       ),
                                     ),

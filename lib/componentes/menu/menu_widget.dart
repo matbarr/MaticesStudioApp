@@ -72,10 +72,12 @@ class _MenuWidgetState extends State<MenuWidget> {
                   padding: EdgeInsetsDirectional.fromSTEB(2.0, 0.0, 2.0, 0.0),
                   iconPadding:
                       EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-                  color: FlutterFlowTheme.of(context).background,
+                  color: FFAppState().paginaActual == 'agenda'
+                      ? FlutterFlowTheme.of(context).colorBorde
+                      : FlutterFlowTheme.of(context).background,
                   textStyle: FlutterFlowTheme.of(context).labelMedium.override(
                         font: GoogleFonts.inter(
-                          fontWeight: FontWeight.w600,
+                          fontWeight: FontWeight.w500,
                           fontStyle: FlutterFlowTheme.of(context)
                               .labelMedium
                               .fontStyle,
@@ -86,16 +88,11 @@ class _MenuWidgetState extends State<MenuWidget> {
                                 .colorSecundarioTextos,
                         fontSize: 16.0,
                         letterSpacing: 0.0,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w500,
                         fontStyle:
                             FlutterFlowTheme.of(context).labelMedium.fontStyle,
                       ),
                   elevation: 0.0,
-                  borderSide: BorderSide(
-                    color: FFAppState().paginaActual == 'mas'
-                        ? FlutterFlowTheme.of(context).colorBorde
-                        : FlutterFlowTheme.of(context).background,
-                  ),
                   borderRadius: BorderRadius.circular(10.0),
                 ),
               ),
@@ -118,7 +115,7 @@ class _MenuWidgetState extends State<MenuWidget> {
                       : FlutterFlowTheme.of(context).background,
                   textStyle: FlutterFlowTheme.of(context).labelMedium.override(
                         font: GoogleFonts.inter(
-                          fontWeight: FontWeight.w600,
+                          fontWeight: FontWeight.w500,
                           fontStyle: FlutterFlowTheme.of(context)
                               .labelMedium
                               .fontStyle,
@@ -129,7 +126,7 @@ class _MenuWidgetState extends State<MenuWidget> {
                                 .colorSecundarioTextos,
                         fontSize: 16.0,
                         letterSpacing: 0.0,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w500,
                         fontStyle:
                             FlutterFlowTheme.of(context).labelMedium.fontStyle,
                       ),
@@ -156,7 +153,7 @@ class _MenuWidgetState extends State<MenuWidget> {
                       : FlutterFlowTheme.of(context).background,
                   textStyle: FlutterFlowTheme.of(context).labelMedium.override(
                         font: GoogleFonts.inter(
-                          fontWeight: FontWeight.w600,
+                          fontWeight: FontWeight.w500,
                           fontStyle: FlutterFlowTheme.of(context)
                               .labelMedium
                               .fontStyle,
@@ -167,7 +164,7 @@ class _MenuWidgetState extends State<MenuWidget> {
                                 .colorSecundarioTextos,
                         fontSize: 16.0,
                         letterSpacing: 0.0,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w500,
                         fontStyle:
                             FlutterFlowTheme.of(context).labelMedium.fontStyle,
                       ),
@@ -194,7 +191,7 @@ class _MenuWidgetState extends State<MenuWidget> {
                       : FlutterFlowTheme.of(context).background,
                   textStyle: FlutterFlowTheme.of(context).labelMedium.override(
                         font: GoogleFonts.inter(
-                          fontWeight: FontWeight.w600,
+                          fontWeight: FontWeight.w500,
                           fontStyle: FlutterFlowTheme.of(context)
                               .labelMedium
                               .fontStyle,
@@ -205,7 +202,7 @@ class _MenuWidgetState extends State<MenuWidget> {
                                 .colorSecundarioTextos,
                         fontSize: 16.0,
                         letterSpacing: 0.0,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w500,
                         fontStyle:
                             FlutterFlowTheme.of(context).labelMedium.fontStyle,
                       ),

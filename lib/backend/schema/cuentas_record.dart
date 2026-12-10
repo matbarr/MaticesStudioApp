@@ -65,6 +65,86 @@ class CuentasRecord extends FirestoreRecord {
   DocumentReference? get cita => _cita;
   bool hasCita() => _cita != null;
 
+  // "codigoCuenta" field.
+  String? _codigoCuenta;
+  String get codigoCuenta => _codigoCuenta ?? '';
+  bool hasCodigoCuenta() => _codigoCuenta != null;
+
+  // "citaRef" field.
+  DocumentReference? _citaRef;
+  DocumentReference? get citaRef => _citaRef;
+  bool hasCitaRef() => _citaRef != null;
+
+  // "clienteRef" field.
+  DocumentReference? _clienteRef;
+  DocumentReference? get clienteRef => _clienteRef;
+  bool hasClienteRef() => _clienteRef != null;
+
+  // "tasaIVA" field.
+  double? _tasaIVA;
+  double get tasaIVA => _tasaIVA ?? 0.0;
+  bool hasTasaIVA() => _tasaIVA != null;
+
+  // "montoIVA" field.
+  int? _montoIVA;
+  int get montoIVA => _montoIVA ?? 0;
+  bool hasMontoIVA() => _montoIVA != null;
+
+  // "metodoIVA" field.
+  String? _metodoIVA;
+  String get metodoIVA => _metodoIVA ?? '';
+  bool hasMetodoIVA() => _metodoIVA != null;
+
+  // "totalPagado" field.
+  int? _totalPagado;
+  int get totalPagado => _totalPagado ?? 0;
+  bool hasTotalPagado() => _totalPagado != null;
+
+  // "saldoPendiente" field.
+  int? _saldoPendiente;
+  int get saldoPendiente => _saldoPendiente ?? 0;
+  bool hasSaldoPendiente() => _saldoPendiente != null;
+
+  // "cantidadDetalles" field.
+  int? _cantidadDetalles;
+  int get cantidadDetalles => _cantidadDetalles ?? 0;
+  bool hasCantidadDetalles() => _cantidadDetalles != null;
+
+  // "observaciones" field.
+  String? _observaciones;
+  String get observaciones => _observaciones ?? '';
+  bool hasObservaciones() => _observaciones != null;
+
+  // "creadoPor" field.
+  DocumentReference? _creadoPor;
+  DocumentReference? get creadoPor => _creadoPor;
+  bool hasCreadoPor() => _creadoPor != null;
+
+  // "fechaCreacion" field.
+  DateTime? _fechaCreacion;
+  DateTime? get fechaCreacion => _fechaCreacion;
+  bool hasFechaCreacion() => _fechaCreacion != null;
+
+  // "fechaActualizacion" field.
+  DateTime? _fechaActualizacion;
+  DateTime? get fechaActualizacion => _fechaActualizacion;
+  bool hasFechaActualizacion() => _fechaActualizacion != null;
+
+  // "fechaAnulacion" field.
+  DateTime? _fechaAnulacion;
+  DateTime? get fechaAnulacion => _fechaAnulacion;
+  bool hasFechaAnulacion() => _fechaAnulacion != null;
+
+  // "motivoAnulacion" field.
+  String? _motivoAnulacion;
+  String get motivoAnulacion => _motivoAnulacion ?? '';
+  bool hasMotivoAnulacion() => _motivoAnulacion != null;
+
+  // "anuladaPor" field.
+  DocumentReference? _anuladaPor;
+  DocumentReference? get anuladaPor => _anuladaPor;
+  bool hasAnuladaPor() => _anuladaPor != null;
+
   void _initializeFields() {
     _clienta = snapshotData['clienta'] as String?;
     _servicio = snapshotData['servicio'] as String?;
@@ -76,6 +156,22 @@ class CuentasRecord extends FirestoreRecord {
     _saldo = castToType<double>(snapshotData['saldo']);
     _estado = snapshotData['estado'] as String?;
     _cita = snapshotData['cita'] as DocumentReference?;
+    _codigoCuenta = snapshotData['codigoCuenta'] as String?;
+    _citaRef = snapshotData['citaRef'] as DocumentReference?;
+    _clienteRef = snapshotData['clienteRef'] as DocumentReference?;
+    _tasaIVA = castToType<double>(snapshotData['tasaIVA']);
+    _montoIVA = castToType<int>(snapshotData['montoIVA']);
+    _metodoIVA = snapshotData['metodoIVA'] as String?;
+    _totalPagado = castToType<int>(snapshotData['totalPagado']);
+    _saldoPendiente = castToType<int>(snapshotData['saldoPendiente']);
+    _cantidadDetalles = castToType<int>(snapshotData['cantidadDetalles']);
+    _observaciones = snapshotData['observaciones'] as String?;
+    _creadoPor = snapshotData['creadoPor'] as DocumentReference?;
+    _fechaCreacion = snapshotData['fechaCreacion'] as DateTime?;
+    _fechaActualizacion = snapshotData['fechaActualizacion'] as DateTime?;
+    _fechaAnulacion = snapshotData['fechaAnulacion'] as DateTime?;
+    _motivoAnulacion = snapshotData['motivoAnulacion'] as String?;
+    _anuladaPor = snapshotData['anuladaPor'] as DocumentReference?;
   }
 
   static CollectionReference get collection =>
@@ -122,6 +218,22 @@ Map<String, dynamic> createCuentasRecordData({
   double? saldo,
   String? estado,
   DocumentReference? cita,
+  String? codigoCuenta,
+  DocumentReference? citaRef,
+  DocumentReference? clienteRef,
+  double? tasaIVA,
+  int? montoIVA,
+  String? metodoIVA,
+  int? totalPagado,
+  int? saldoPendiente,
+  int? cantidadDetalles,
+  String? observaciones,
+  DocumentReference? creadoPor,
+  DateTime? fechaCreacion,
+  DateTime? fechaActualizacion,
+  DateTime? fechaAnulacion,
+  String? motivoAnulacion,
+  DocumentReference? anuladaPor,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -135,6 +247,22 @@ Map<String, dynamic> createCuentasRecordData({
       'saldo': saldo,
       'estado': estado,
       'cita': cita,
+      'codigoCuenta': codigoCuenta,
+      'citaRef': citaRef,
+      'clienteRef': clienteRef,
+      'tasaIVA': tasaIVA,
+      'montoIVA': montoIVA,
+      'metodoIVA': metodoIVA,
+      'totalPagado': totalPagado,
+      'saldoPendiente': saldoPendiente,
+      'cantidadDetalles': cantidadDetalles,
+      'observaciones': observaciones,
+      'creadoPor': creadoPor,
+      'fechaCreacion': fechaCreacion,
+      'fechaActualizacion': fechaActualizacion,
+      'fechaAnulacion': fechaAnulacion,
+      'motivoAnulacion': motivoAnulacion,
+      'anuladaPor': anuladaPor,
     }.withoutNulls,
   );
 
@@ -155,7 +283,23 @@ class CuentasRecordDocumentEquality implements Equality<CuentasRecord> {
         e1?.pagado == e2?.pagado &&
         e1?.saldo == e2?.saldo &&
         e1?.estado == e2?.estado &&
-        e1?.cita == e2?.cita;
+        e1?.cita == e2?.cita &&
+        e1?.codigoCuenta == e2?.codigoCuenta &&
+        e1?.citaRef == e2?.citaRef &&
+        e1?.clienteRef == e2?.clienteRef &&
+        e1?.tasaIVA == e2?.tasaIVA &&
+        e1?.montoIVA == e2?.montoIVA &&
+        e1?.metodoIVA == e2?.metodoIVA &&
+        e1?.totalPagado == e2?.totalPagado &&
+        e1?.saldoPendiente == e2?.saldoPendiente &&
+        e1?.cantidadDetalles == e2?.cantidadDetalles &&
+        e1?.observaciones == e2?.observaciones &&
+        e1?.creadoPor == e2?.creadoPor &&
+        e1?.fechaCreacion == e2?.fechaCreacion &&
+        e1?.fechaActualizacion == e2?.fechaActualizacion &&
+        e1?.fechaAnulacion == e2?.fechaAnulacion &&
+        e1?.motivoAnulacion == e2?.motivoAnulacion &&
+        e1?.anuladaPor == e2?.anuladaPor;
   }
 
   @override
@@ -169,7 +313,23 @@ class CuentasRecordDocumentEquality implements Equality<CuentasRecord> {
         e?.pagado,
         e?.saldo,
         e?.estado,
-        e?.cita
+        e?.cita,
+        e?.codigoCuenta,
+        e?.citaRef,
+        e?.clienteRef,
+        e?.tasaIVA,
+        e?.montoIVA,
+        e?.metodoIVA,
+        e?.totalPagado,
+        e?.saldoPendiente,
+        e?.cantidadDetalles,
+        e?.observaciones,
+        e?.creadoPor,
+        e?.fechaCreacion,
+        e?.fechaActualizacion,
+        e?.fechaAnulacion,
+        e?.motivoAnulacion,
+        e?.anuladaPor
       ]);
 
   @override

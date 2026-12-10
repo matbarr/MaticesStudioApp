@@ -45,11 +45,6 @@ class ServiciosRecord extends FirestoreRecord {
   bool get activo => _activo ?? false;
   bool hasActivo() => _activo != null;
 
-  // "disponibleReserva" field.
-  bool? _disponibleReserva;
-  bool get disponibleReserva => _disponibleReserva ?? false;
-  bool hasDisponibleReserva() => _disponibleReserva != null;
-
   // "ordenVisualizacion" field.
   int? _ordenVisualizacion;
   int get ordenVisualizacion => _ordenVisualizacion ?? 0;
@@ -70,6 +65,31 @@ class ServiciosRecord extends FirestoreRecord {
   DocumentReference? get creadoPor => _creadoPor;
   bool hasCreadoPor() => _creadoPor != null;
 
+  // "nombreNormalizado" field.
+  String? _nombreNormalizado;
+  String get nombreNormalizado => _nombreNormalizado ?? '';
+  bool hasNombreNormalizado() => _nombreNormalizado != null;
+
+  // "imagen" field.
+  String? _imagen;
+  String get imagen => _imagen ?? '';
+  bool hasImagen() => _imagen != null;
+
+  // "visibleCatalogo" field.
+  bool? _visibleCatalogo;
+  bool get visibleCatalogo => _visibleCatalogo ?? false;
+  bool hasVisibleCatalogo() => _visibleCatalogo != null;
+
+  // "fechaDesactivacion" field.
+  DateTime? _fechaDesactivacion;
+  DateTime? get fechaDesactivacion => _fechaDesactivacion;
+  bool hasFechaDesactivacion() => _fechaDesactivacion != null;
+
+  // "motivoDesactivacion" field.
+  String? _motivoDesactivacion;
+  String get motivoDesactivacion => _motivoDesactivacion ?? '';
+  bool hasMotivoDesactivacion() => _motivoDesactivacion != null;
+
   void _initializeFields() {
     _nombre = snapshotData['nombre'] as String?;
     _descripcion = snapshotData['descripcion'] as String?;
@@ -77,11 +97,15 @@ class ServiciosRecord extends FirestoreRecord {
     _precioBase = castToType<double>(snapshotData['precioBase']);
     _duracionMinutos = castToType<int>(snapshotData['duracionMinutos']);
     _activo = snapshotData['activo'] as bool?;
-    _disponibleReserva = snapshotData['disponibleReserva'] as bool?;
     _ordenVisualizacion = castToType<int>(snapshotData['ordenVisualizacion']);
     _fechaCreacion = snapshotData['fechaCreacion'] as DateTime?;
     _fechaActualizacion = snapshotData['fechaActualizacion'] as DateTime?;
     _creadoPor = snapshotData['creadoPor'] as DocumentReference?;
+    _nombreNormalizado = snapshotData['nombreNormalizado'] as String?;
+    _imagen = snapshotData['imagen'] as String?;
+    _visibleCatalogo = snapshotData['visibleCatalogo'] as bool?;
+    _fechaDesactivacion = snapshotData['fechaDesactivacion'] as DateTime?;
+    _motivoDesactivacion = snapshotData['motivoDesactivacion'] as String?;
   }
 
   static CollectionReference get collection =>
@@ -124,11 +148,15 @@ Map<String, dynamic> createServiciosRecordData({
   double? precioBase,
   int? duracionMinutos,
   bool? activo,
-  bool? disponibleReserva,
   int? ordenVisualizacion,
   DateTime? fechaCreacion,
   DateTime? fechaActualizacion,
   DocumentReference? creadoPor,
+  String? nombreNormalizado,
+  String? imagen,
+  bool? visibleCatalogo,
+  DateTime? fechaDesactivacion,
+  String? motivoDesactivacion,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -138,11 +166,15 @@ Map<String, dynamic> createServiciosRecordData({
       'precioBase': precioBase,
       'duracionMinutos': duracionMinutos,
       'activo': activo,
-      'disponibleReserva': disponibleReserva,
       'ordenVisualizacion': ordenVisualizacion,
       'fechaCreacion': fechaCreacion,
       'fechaActualizacion': fechaActualizacion,
       'creadoPor': creadoPor,
+      'nombreNormalizado': nombreNormalizado,
+      'imagen': imagen,
+      'visibleCatalogo': visibleCatalogo,
+      'fechaDesactivacion': fechaDesactivacion,
+      'motivoDesactivacion': motivoDesactivacion,
     }.withoutNulls,
   );
 
@@ -160,11 +192,15 @@ class ServiciosRecordDocumentEquality implements Equality<ServiciosRecord> {
         e1?.precioBase == e2?.precioBase &&
         e1?.duracionMinutos == e2?.duracionMinutos &&
         e1?.activo == e2?.activo &&
-        e1?.disponibleReserva == e2?.disponibleReserva &&
         e1?.ordenVisualizacion == e2?.ordenVisualizacion &&
         e1?.fechaCreacion == e2?.fechaCreacion &&
         e1?.fechaActualizacion == e2?.fechaActualizacion &&
-        e1?.creadoPor == e2?.creadoPor;
+        e1?.creadoPor == e2?.creadoPor &&
+        e1?.nombreNormalizado == e2?.nombreNormalizado &&
+        e1?.imagen == e2?.imagen &&
+        e1?.visibleCatalogo == e2?.visibleCatalogo &&
+        e1?.fechaDesactivacion == e2?.fechaDesactivacion &&
+        e1?.motivoDesactivacion == e2?.motivoDesactivacion;
   }
 
   @override
@@ -175,11 +211,15 @@ class ServiciosRecordDocumentEquality implements Equality<ServiciosRecord> {
         e?.precioBase,
         e?.duracionMinutos,
         e?.activo,
-        e?.disponibleReserva,
         e?.ordenVisualizacion,
         e?.fechaCreacion,
         e?.fechaActualizacion,
-        e?.creadoPor
+        e?.creadoPor,
+        e?.nombreNormalizado,
+        e?.imagen,
+        e?.visibleCatalogo,
+        e?.fechaDesactivacion,
+        e?.motivoDesactivacion
       ]);
 
   @override

@@ -22,13 +22,6 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    match /bloqueos/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if false;
-      allow delete: if false;
-    }
-
     match /cuentas/{document} {
       allow create: if true;
       allow read: if true;
@@ -79,15 +72,72 @@ service cloud.firestore {
     match /productos/{document} {
       allow create: if true;
       allow read: if true;
-      allow write: if true;
-      allow delete: if true;
+      allow write: if false;
+      allow delete: if false;
     }
 
     match /configuracion/{document} {
       allow create: if true;
       allow read: if true;
+      allow write: if false;
+      allow delete: if false;
+    }
+
+    match /clientes_telefonos/{document} {
+      allow create: if true;
+      allow read: if true;
+      allow write: if false;
+      allow delete: if false;
+    }
+
+    match /bloqueos_horarios/{document} {
+      allow create: if true;
+      allow read: if true;
       allow write: if true;
       allow delete: if true;
     }
+
+    match /citas/{parent}/historialCambios/{document} {
+      allow create: if true;
+      allow read: if true;
+      allow write: if true;
+      allow delete: if true;
+    }
+
+    match /{path=**}/historialCambios/{document} {
+      allow read: if true;
+    }
+
+
+    match /citas/{parent}/accesosCliente/{document} {
+      allow create: if true;
+      allow read: if true;
+      allow write: if true;
+      allow delete: if true;
+    }
+
+    match /{path=**}/accesosCliente/{document} {
+      allow read: if true;
+    }
+
+
+    match /ocupacionAgenda/{document} {
+      allow create: if true;
+      allow read: if true;
+      allow write: if true;
+      allow delete: if true;
+    }
+
+    match /cuentas/{parent}/detalles/{document} {
+      allow create: if true;
+      allow read: if true;
+      allow write: if true;
+      allow delete: if true;
+    }
+
+    match /{path=**}/detalles/{document} {
+      allow read: if true;
+    }
+
   }
 }

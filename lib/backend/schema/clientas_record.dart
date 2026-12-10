@@ -45,15 +45,10 @@ class ClientasRecord extends FirestoreRecord {
   String get observaciones => _observaciones ?? '';
   bool hasObservaciones() => _observaciones != null;
 
-  // "bloqueado" field.
-  bool? _bloqueado;
-  bool get bloqueado => _bloqueado ?? false;
-  bool hasBloqueado() => _bloqueado != null;
-
-  // "fechaBloqueado" field.
-  DateTime? _fechaBloqueado;
-  DateTime? get fechaBloqueado => _fechaBloqueado;
-  bool hasFechaBloqueado() => _fechaBloqueado != null;
+  // "fechaDesactivacion" field.
+  DateTime? _fechaDesactivacion;
+  DateTime? get fechaDesactivacion => _fechaDesactivacion;
+  bool hasFechaDesactivacion() => _fechaDesactivacion != null;
 
   // "fechaRegistro" field.
   DateTime? _fechaRegistro;
@@ -70,10 +65,10 @@ class ClientasRecord extends FirestoreRecord {
   DocumentReference? get registradoPor => _registradoPor;
   bool hasRegistradoPor() => _registradoPor != null;
 
-  // "motivoBloqueo" field.
-  String? _motivoBloqueo;
-  String get motivoBloqueo => _motivoBloqueo ?? '';
-  bool hasMotivoBloqueo() => _motivoBloqueo != null;
+  // "motivoDesactivacion" field.
+  String? _motivoDesactivacion;
+  String get motivoDesactivacion => _motivoDesactivacion ?? '';
+  bool hasMotivoDesactivacion() => _motivoDesactivacion != null;
 
   // "codigoPais" field.
   String? _codigoPais;
@@ -85,6 +80,11 @@ class ClientasRecord extends FirestoreRecord {
   String get telefonoNormalizado => _telefonoNormalizado ?? '';
   bool hasTelefonoNormalizado() => _telefonoNormalizado != null;
 
+  // "origenRegistro" field.
+  String? _origenRegistro;
+  String get origenRegistro => _origenRegistro ?? '';
+  bool hasOrigenRegistro() => _origenRegistro != null;
+
   void _initializeFields() {
     _nombre = snapshotData['nombre'] as String?;
     _telefono = snapshotData['telefono'] as String?;
@@ -92,14 +92,14 @@ class ClientasRecord extends FirestoreRecord {
     _apellidos = snapshotData['apellidos'] as String?;
     _correo = snapshotData['correo'] as String?;
     _observaciones = snapshotData['observaciones'] as String?;
-    _bloqueado = snapshotData['bloqueado'] as bool?;
-    _fechaBloqueado = snapshotData['fechaBloqueado'] as DateTime?;
+    _fechaDesactivacion = snapshotData['fechaDesactivacion'] as DateTime?;
     _fechaRegistro = snapshotData['fechaRegistro'] as DateTime?;
     _fechaActualizacion = snapshotData['fechaActualizacion'] as DateTime?;
     _registradoPor = snapshotData['registradoPor'] as DocumentReference?;
-    _motivoBloqueo = snapshotData['motivoBloqueo'] as String?;
+    _motivoDesactivacion = snapshotData['motivoDesactivacion'] as String?;
     _codigoPais = snapshotData['codigoPais'] as String?;
     _telefonoNormalizado = snapshotData['telefonoNormalizado'] as String?;
+    _origenRegistro = snapshotData['origenRegistro'] as String?;
   }
 
   static CollectionReference get collection =>
@@ -142,14 +142,14 @@ Map<String, dynamic> createClientasRecordData({
   String? apellidos,
   String? correo,
   String? observaciones,
-  bool? bloqueado,
-  DateTime? fechaBloqueado,
+  DateTime? fechaDesactivacion,
   DateTime? fechaRegistro,
   DateTime? fechaActualizacion,
   DocumentReference? registradoPor,
-  String? motivoBloqueo,
+  String? motivoDesactivacion,
   String? codigoPais,
   String? telefonoNormalizado,
+  String? origenRegistro,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -159,14 +159,14 @@ Map<String, dynamic> createClientasRecordData({
       'apellidos': apellidos,
       'correo': correo,
       'observaciones': observaciones,
-      'bloqueado': bloqueado,
-      'fechaBloqueado': fechaBloqueado,
+      'fechaDesactivacion': fechaDesactivacion,
       'fechaRegistro': fechaRegistro,
       'fechaActualizacion': fechaActualizacion,
       'registradoPor': registradoPor,
-      'motivoBloqueo': motivoBloqueo,
+      'motivoDesactivacion': motivoDesactivacion,
       'codigoPais': codigoPais,
       'telefonoNormalizado': telefonoNormalizado,
+      'origenRegistro': origenRegistro,
     }.withoutNulls,
   );
 
@@ -184,14 +184,14 @@ class ClientasRecordDocumentEquality implements Equality<ClientasRecord> {
         e1?.apellidos == e2?.apellidos &&
         e1?.correo == e2?.correo &&
         e1?.observaciones == e2?.observaciones &&
-        e1?.bloqueado == e2?.bloqueado &&
-        e1?.fechaBloqueado == e2?.fechaBloqueado &&
+        e1?.fechaDesactivacion == e2?.fechaDesactivacion &&
         e1?.fechaRegistro == e2?.fechaRegistro &&
         e1?.fechaActualizacion == e2?.fechaActualizacion &&
         e1?.registradoPor == e2?.registradoPor &&
-        e1?.motivoBloqueo == e2?.motivoBloqueo &&
+        e1?.motivoDesactivacion == e2?.motivoDesactivacion &&
         e1?.codigoPais == e2?.codigoPais &&
-        e1?.telefonoNormalizado == e2?.telefonoNormalizado;
+        e1?.telefonoNormalizado == e2?.telefonoNormalizado &&
+        e1?.origenRegistro == e2?.origenRegistro;
   }
 
   @override
@@ -202,14 +202,14 @@ class ClientasRecordDocumentEquality implements Equality<ClientasRecord> {
         e?.apellidos,
         e?.correo,
         e?.observaciones,
-        e?.bloqueado,
-        e?.fechaBloqueado,
+        e?.fechaDesactivacion,
         e?.fechaRegistro,
         e?.fechaActualizacion,
         e?.registradoPor,
-        e?.motivoBloqueo,
+        e?.motivoDesactivacion,
         e?.codigoPais,
-        e?.telefonoNormalizado
+        e?.telefonoNormalizado,
+        e?.origenRegistro
       ]);
 
   @override

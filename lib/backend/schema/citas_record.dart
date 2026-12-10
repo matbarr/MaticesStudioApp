@@ -45,11 +45,6 @@ class CitasRecord extends FirestoreRecord {
   String get estado => _estado ?? '';
   bool hasEstado() => _estado != null;
 
-  // "estadoConfirmacion" field.
-  String? _estadoConfirmacion;
-  String get estadoConfirmacion => _estadoConfirmacion ?? '';
-  bool hasEstadoConfirmacion() => _estadoConfirmacion != null;
-
   // "origenReserva" field.
   String? _origenReserva;
   String get origenReserva => _origenReserva ?? '';
@@ -59,21 +54,6 @@ class CitasRecord extends FirestoreRecord {
   String? _observaciones;
   String get observaciones => _observaciones ?? '';
   bool hasObservaciones() => _observaciones != null;
-
-  // "subtotalEstimado" field.
-  double? _subtotalEstimado;
-  double get subtotalEstimado => _subtotalEstimado ?? 0.0;
-  bool hasSubtotalEstimado() => _subtotalEstimado != null;
-
-  // "ivaEstimado" field.
-  double? _ivaEstimado;
-  double get ivaEstimado => _ivaEstimado ?? 0.0;
-  bool hasIvaEstimado() => _ivaEstimado != null;
-
-  // "totalEstimado" field.
-  double? _totalEstimado;
-  double get totalEstimado => _totalEstimado ?? 0.0;
-  bool hasTotalEstimado() => _totalEstimado != null;
 
   // "fechaCreacion" field.
   DateTime? _fechaCreacion;
@@ -100,15 +80,40 @@ class CitasRecord extends FirestoreRecord {
   String get motivoCancelacion => _motivoCancelacion ?? '';
   bool hasMotivoCancelacion() => _motivoCancelacion != null;
 
-  // "canceladoPor" field.
-  DocumentReference? _canceladoPor;
-  DocumentReference? get canceladoPor => _canceladoPor;
-  bool hasCanceladoPor() => _canceladoPor != null;
+  // "codigoCita" field.
+  String? _codigoCita;
+  String get codigoCita => _codigoCita ?? '';
+  bool hasCodigoCita() => _codigoCita != null;
 
-  // "nombreServicio" field.
-  String? _nombreServicio;
-  String get nombreServicio => _nombreServicio ?? '';
-  bool hasNombreServicio() => _nombreServicio != null;
+  // "fechaFinOcupacion" field.
+  DateTime? _fechaFinOcupacion;
+  DateTime? get fechaFinOcupacion => _fechaFinOcupacion;
+  bool hasFechaFinOcupacion() => _fechaFinOcupacion != null;
+
+  // "cantidadServicios" field.
+  int? _cantidadServicios;
+  int get cantidadServicios => _cantidadServicios ?? 0;
+  bool hasCantidadServicios() => _cantidadServicios != null;
+
+  // "fechaConfirmacion" field.
+  DateTime? _fechaConfirmacion;
+  DateTime? get fechaConfirmacion => _fechaConfirmacion;
+  bool hasFechaConfirmacion() => _fechaConfirmacion != null;
+
+  // "fechaFinalizacion" field.
+  DateTime? _fechaFinalizacion;
+  DateTime? get fechaFinalizacion => _fechaFinalizacion;
+  bool hasFechaFinalizacion() => _fechaFinalizacion != null;
+
+  // "versionAgenda" field.
+  int? _versionAgenda;
+  int get versionAgenda => _versionAgenda ?? 0;
+  bool hasVersionAgenda() => _versionAgenda != null;
+
+  // "requiereRevision" field.
+  bool? _requiereRevision;
+  bool get requiereRevision => _requiereRevision ?? false;
+  bool hasRequiereRevision() => _requiereRevision != null;
 
   void _initializeFields() {
     _clienteRef = snapshotData['clienteRef'] as DocumentReference?;
@@ -118,19 +123,20 @@ class CitasRecord extends FirestoreRecord {
     _duracionTotalMinutos =
         castToType<int>(snapshotData['duracionTotalMinutos']);
     _estado = snapshotData['estado'] as String?;
-    _estadoConfirmacion = snapshotData['estadoConfirmacion'] as String?;
     _origenReserva = snapshotData['origenReserva'] as String?;
     _observaciones = snapshotData['observaciones'] as String?;
-    _subtotalEstimado = castToType<double>(snapshotData['subtotalEstimado']);
-    _ivaEstimado = castToType<double>(snapshotData['ivaEstimado']);
-    _totalEstimado = castToType<double>(snapshotData['totalEstimado']);
     _fechaCreacion = snapshotData['fechaCreacion'] as DateTime?;
     _fechaActualizacion = snapshotData['fechaActualizacion'] as DateTime?;
     _creadoPor = snapshotData['creadoPor'] as DocumentReference?;
     _fechaCancelacion = snapshotData['fechaCancelacion'] as DateTime?;
     _motivoCancelacion = snapshotData['motivoCancelacion'] as String?;
-    _canceladoPor = snapshotData['canceladoPor'] as DocumentReference?;
-    _nombreServicio = snapshotData['nombreServicio'] as String?;
+    _codigoCita = snapshotData['codigoCita'] as String?;
+    _fechaFinOcupacion = snapshotData['fechaFinOcupacion'] as DateTime?;
+    _cantidadServicios = castToType<int>(snapshotData['cantidadServicios']);
+    _fechaConfirmacion = snapshotData['fechaConfirmacion'] as DateTime?;
+    _fechaFinalizacion = snapshotData['fechaFinalizacion'] as DateTime?;
+    _versionAgenda = castToType<int>(snapshotData['versionAgenda']);
+    _requiereRevision = snapshotData['requiereRevision'] as bool?;
   }
 
   static CollectionReference get collection =>
@@ -172,19 +178,20 @@ Map<String, dynamic> createCitasRecordData({
   DateTime? fechaFin,
   int? duracionTotalMinutos,
   String? estado,
-  String? estadoConfirmacion,
   String? origenReserva,
   String? observaciones,
-  double? subtotalEstimado,
-  double? ivaEstimado,
-  double? totalEstimado,
   DateTime? fechaCreacion,
   DateTime? fechaActualizacion,
   DocumentReference? creadoPor,
   DateTime? fechaCancelacion,
   String? motivoCancelacion,
-  DocumentReference? canceladoPor,
-  String? nombreServicio,
+  String? codigoCita,
+  DateTime? fechaFinOcupacion,
+  int? cantidadServicios,
+  DateTime? fechaConfirmacion,
+  DateTime? fechaFinalizacion,
+  int? versionAgenda,
+  bool? requiereRevision,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -194,19 +201,20 @@ Map<String, dynamic> createCitasRecordData({
       'fechaFin': fechaFin,
       'duracionTotalMinutos': duracionTotalMinutos,
       'estado': estado,
-      'estadoConfirmacion': estadoConfirmacion,
       'origenReserva': origenReserva,
       'observaciones': observaciones,
-      'subtotalEstimado': subtotalEstimado,
-      'ivaEstimado': ivaEstimado,
-      'totalEstimado': totalEstimado,
       'fechaCreacion': fechaCreacion,
       'fechaActualizacion': fechaActualizacion,
       'creadoPor': creadoPor,
       'fechaCancelacion': fechaCancelacion,
       'motivoCancelacion': motivoCancelacion,
-      'canceladoPor': canceladoPor,
-      'nombreServicio': nombreServicio,
+      'codigoCita': codigoCita,
+      'fechaFinOcupacion': fechaFinOcupacion,
+      'cantidadServicios': cantidadServicios,
+      'fechaConfirmacion': fechaConfirmacion,
+      'fechaFinalizacion': fechaFinalizacion,
+      'versionAgenda': versionAgenda,
+      'requiereRevision': requiereRevision,
     }.withoutNulls,
   );
 
@@ -224,19 +232,20 @@ class CitasRecordDocumentEquality implements Equality<CitasRecord> {
         e1?.fechaFin == e2?.fechaFin &&
         e1?.duracionTotalMinutos == e2?.duracionTotalMinutos &&
         e1?.estado == e2?.estado &&
-        e1?.estadoConfirmacion == e2?.estadoConfirmacion &&
         e1?.origenReserva == e2?.origenReserva &&
         e1?.observaciones == e2?.observaciones &&
-        e1?.subtotalEstimado == e2?.subtotalEstimado &&
-        e1?.ivaEstimado == e2?.ivaEstimado &&
-        e1?.totalEstimado == e2?.totalEstimado &&
         e1?.fechaCreacion == e2?.fechaCreacion &&
         e1?.fechaActualizacion == e2?.fechaActualizacion &&
         e1?.creadoPor == e2?.creadoPor &&
         e1?.fechaCancelacion == e2?.fechaCancelacion &&
         e1?.motivoCancelacion == e2?.motivoCancelacion &&
-        e1?.canceladoPor == e2?.canceladoPor &&
-        e1?.nombreServicio == e2?.nombreServicio;
+        e1?.codigoCita == e2?.codigoCita &&
+        e1?.fechaFinOcupacion == e2?.fechaFinOcupacion &&
+        e1?.cantidadServicios == e2?.cantidadServicios &&
+        e1?.fechaConfirmacion == e2?.fechaConfirmacion &&
+        e1?.fechaFinalizacion == e2?.fechaFinalizacion &&
+        e1?.versionAgenda == e2?.versionAgenda &&
+        e1?.requiereRevision == e2?.requiereRevision;
   }
 
   @override
@@ -247,19 +256,20 @@ class CitasRecordDocumentEquality implements Equality<CitasRecord> {
         e?.fechaFin,
         e?.duracionTotalMinutos,
         e?.estado,
-        e?.estadoConfirmacion,
         e?.origenReserva,
         e?.observaciones,
-        e?.subtotalEstimado,
-        e?.ivaEstimado,
-        e?.totalEstimado,
         e?.fechaCreacion,
         e?.fechaActualizacion,
         e?.creadoPor,
         e?.fechaCancelacion,
         e?.motivoCancelacion,
-        e?.canceladoPor,
-        e?.nombreServicio
+        e?.codigoCita,
+        e?.fechaFinOcupacion,
+        e?.cantidadServicios,
+        e?.fechaConfirmacion,
+        e?.fechaFinalizacion,
+        e?.versionAgenda,
+        e?.requiereRevision
       ]);
 
   @override

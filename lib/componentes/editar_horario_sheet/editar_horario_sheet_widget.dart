@@ -35,19 +35,11 @@ class _EditarHorarioSheetWidgetState extends State<EditarHorarioSheetWidget> {
     super.initState();
     _model = createModel(context, () => EditarHorarioSheetModel());
 
-    _model.switchValue = widget.horario!.abierto;
-    _model.aperturaFieldTextController ??= TextEditingController(
-        text: valueOrDefault<String>(
-      widget.horario?.apertura,
-      '09:00',
-    ));
+    _model.switchValue = true;
+    _model.aperturaFieldTextController ??= TextEditingController();
     _model.aperturaFieldFocusNode ??= FocusNode();
 
-    _model.cierreFieldTextController ??= TextEditingController(
-        text: valueOrDefault<String>(
-      widget.horario?.cierre,
-      '18:00',
-    ));
+    _model.cierreFieldTextController ??= TextEditingController();
     _model.cierreFieldFocusNode ??= FocusNode();
   }
 
@@ -68,10 +60,7 @@ class _EditarHorarioSheetWidgetState extends State<EditarHorarioSheetWidget> {
         textBaseline: TextBaseline.alphabetic,
         children: [
           Text(
-            valueOrDefault<String>(
-              widget.horario?.dia,
-              'Editar horario',
-            ),
+            'Hello World',
             style: FlutterFlowTheme.of(context).titleLarge.override(
                   font: GoogleFonts.interTight(
                     fontWeight:
@@ -274,12 +263,6 @@ class _EditarHorarioSheetWidgetState extends State<EditarHorarioSheetWidget> {
           ),
           FFButtonWidget(
             onPressed: () async {
-              await widget.horario!.reference
-                  .update(createHorariosSalonRecordData(
-                abierto: _model.switchValue,
-                apertura: _model.aperturaFieldTextController.text,
-                cierre: _model.cierreFieldTextController.text,
-              ));
               context.safePop();
             },
             text: 'Guardar',

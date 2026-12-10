@@ -4,8 +4,6 @@ import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import '/flutter_flow/custom_functions.dart' as functions;
-import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'detalle_cita_page_model.dart';
@@ -94,8 +92,11 @@ class _DetalleCitaPageWidgetState extends State<DetalleCitaPageWidget> {
                         mainAxisSize: MainAxisSize.max,
                         children: [
                           Text(
-                            dateTimeFormat("EEEE d \'de\' MMMM",
-                                detalleCitaPageCitasRecord.fechaInicio!),
+                            dateTimeFormat(
+                              "EEEE d \'de\' MMMM",
+                              detalleCitaPageCitasRecord.fechaInicio!,
+                              locale: FFLocalizations.of(context).languageCode,
+                            ),
                             style: FlutterFlowTheme.of(context)
                                 .bodyMedium
                                 .override(
@@ -774,9 +775,13 @@ class _DetalleCitaPageWidgetState extends State<DetalleCitaPageWidget> {
                                                 ),
                                                 TextSpan(
                                                   text: dateTimeFormat(
-                                                      "d/M/y",
-                                                      detalleCitaPageCitasRecord
-                                                          .fechaInicio!),
+                                                    "d/M/y",
+                                                    detalleCitaPageCitasRecord
+                                                        .fechaInicio!,
+                                                    locale: FFLocalizations.of(
+                                                            context)
+                                                        .languageCode,
+                                                  ),
                                                   style: FlutterFlowTheme.of(
                                                           context)
                                                       .bodyMedium
@@ -821,9 +826,13 @@ class _DetalleCitaPageWidgetState extends State<DetalleCitaPageWidget> {
                                                 ),
                                                 TextSpan(
                                                   text: dateTimeFormat(
-                                                      "jm",
-                                                      detalleCitaPageCitasRecord
-                                                          .fechaInicio!),
+                                                    "jm",
+                                                    detalleCitaPageCitasRecord
+                                                        .fechaInicio!,
+                                                    locale: FFLocalizations.of(
+                                                            context)
+                                                        .languageCode,
+                                                  ),
                                                   style: TextStyle(
                                                     color: FlutterFlowTheme.of(
                                                             context)
@@ -1535,59 +1544,8 @@ class _DetalleCitaPageWidgetState extends State<DetalleCitaPageWidget> {
                                     (FFMainAxisAlignment.center).flutterValue,
                                 children: [
                                   FFButtonWidget(
-                                    onPressed: () async {
-                                      var cuentasRecordReference =
-                                          CuentasRecord.collection.doc();
-                                      await cuentasRecordReference
-                                          .set(createCuentasRecordData(
-                                        cita: widget.cita,
-                                        estado: 'Pendiente',
-                                        pagado: 0.0,
-                                        total: detalleCitaPageCitasRecord
-                                            .totalEstimado,
-                                        saldo: detalleCitaPageCitasRecord
-                                            .totalEstimado,
-                                        subtotal: detalleCitaPageCitasRecord
-                                            .subtotalEstimado,
-                                        iva: detalleCitaPageCitasRecord
-                                            .ivaEstimado,
-                                        fecha: detalleCitaPageCitasRecord
-                                            .fechaInicio,
-                                      ));
-                                      _model.nuevaCuenta =
-                                          CuentasRecord.getDocumentFromData(
-                                              createCuentasRecordData(
-                                                cita: widget.cita,
-                                                estado: 'Pendiente',
-                                                pagado: 0.0,
-                                                total:
-                                                    detalleCitaPageCitasRecord
-                                                        .totalEstimado,
-                                                saldo:
-                                                    detalleCitaPageCitasRecord
-                                                        .totalEstimado,
-                                                subtotal:
-                                                    detalleCitaPageCitasRecord
-                                                        .subtotalEstimado,
-                                                iva: detalleCitaPageCitasRecord
-                                                    .ivaEstimado,
-                                                fecha:
-                                                    detalleCitaPageCitasRecord
-                                                        .fechaInicio,
-                                              ),
-                                              cuentasRecordReference);
-
-                                      context.pushNamed(
-                                        CobroDetallePageWidget.routeName,
-                                        queryParameters: {
-                                          'cuenta': serializeParam(
-                                            _model.nuevaCuenta?.reference,
-                                            ParamType.DocumentReference,
-                                          ),
-                                        }.withoutNulls,
-                                      );
-
-                                      safeSetState(() {});
+                                    onPressed: () {
+                                      print('Button pressed ...');
                                     },
                                     text: 'Generar cuenta',
                                     options: FFButtonOptions(
@@ -1643,182 +1601,26 @@ class _DetalleCitaPageWidgetState extends State<DetalleCitaPageWidget> {
                                   (FFMainAxisAlignment.spaceBetween)
                                       .flutterValue,
                               children: [
-                                InkWell(
-                                  splashColor: Colors.transparent,
-                                  focusColor: Colors.transparent,
-                                  hoverColor: Colors.transparent,
-                                  highlightColor: Colors.transparent,
-                                  onTap: () async {
-                                    final _datePickedDate =
-                                        await showDatePicker(
-                                      context: context,
-                                      initialDate: getCurrentTimestamp,
-                                      firstDate: getCurrentTimestamp,
-                                      lastDate: DateTime(2050),
-                                      builder: (context, child) {
-                                        return wrapInMaterialDatePickerTheme(
-                                          context,
-                                          child!,
-                                          headerBackgroundColor:
-                                              FlutterFlowTheme.of(context)
-                                                  .primary,
-                                          headerForegroundColor:
-                                              FlutterFlowTheme.of(context).info,
-                                          headerTextStyle: FlutterFlowTheme.of(
-                                                  context)
-                                              .headlineLarge
-                                              .override(
-                                                font: GoogleFonts.interTight(
-                                                  fontWeight: FontWeight.w600,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .headlineLarge
-                                                          .fontStyle,
-                                                ),
-                                                fontSize: 32.0,
-                                                letterSpacing: 0.0,
-                                                fontWeight: FontWeight.w600,
-                                                fontStyle:
-                                                    FlutterFlowTheme.of(context)
-                                                        .headlineLarge
-                                                        .fontStyle,
-                                              ),
-                                          pickerBackgroundColor:
-                                              FlutterFlowTheme.of(context)
-                                                  .secondaryBackground,
-                                          pickerForegroundColor:
-                                              FlutterFlowTheme.of(context)
-                                                  .primaryText,
-                                          selectedDateTimeBackgroundColor:
-                                              FlutterFlowTheme.of(context)
-                                                  .primary,
-                                          selectedDateTimeForegroundColor:
-                                              FlutterFlowTheme.of(context).info,
-                                          actionButtonForegroundColor:
-                                              FlutterFlowTheme.of(context)
-                                                  .primaryText,
-                                          iconSize: 24.0,
-                                        );
-                                      },
-                                    );
-
-                                    TimeOfDay? _datePickedTime;
-                                    if (_datePickedDate != null) {
-                                      _datePickedTime = await showTimePicker(
-                                        context: context,
-                                        initialTime: TimeOfDay.fromDateTime(
-                                            getCurrentTimestamp),
-                                        builder: (context, child) {
-                                          return wrapInMaterialTimePickerTheme(
-                                            context,
-                                            child!,
-                                            headerBackgroundColor:
-                                                FlutterFlowTheme.of(context)
-                                                    .primary,
-                                            headerForegroundColor:
-                                                FlutterFlowTheme.of(context)
-                                                    .info,
-                                            headerTextStyle: FlutterFlowTheme
-                                                    .of(context)
-                                                .headlineLarge
-                                                .override(
-                                                  font: GoogleFonts.interTight(
-                                                    fontWeight: FontWeight.w600,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .headlineLarge
-                                                            .fontStyle,
-                                                  ),
-                                                  fontSize: 32.0,
-                                                  letterSpacing: 0.0,
-                                                  fontWeight: FontWeight.w600,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .headlineLarge
-                                                          .fontStyle,
-                                                ),
-                                            pickerBackgroundColor:
-                                                FlutterFlowTheme.of(context)
-                                                    .secondaryBackground,
-                                            pickerForegroundColor:
-                                                FlutterFlowTheme.of(context)
-                                                    .primaryText,
-                                            selectedDateTimeBackgroundColor:
-                                                FlutterFlowTheme.of(context)
-                                                    .primary,
-                                            selectedDateTimeForegroundColor:
-                                                FlutterFlowTheme.of(context)
-                                                    .info,
-                                            actionButtonForegroundColor:
-                                                FlutterFlowTheme.of(context)
-                                                    .primaryText,
-                                            iconSize: 24.0,
-                                          );
-                                        },
-                                      );
-                                    }
-
-                                    if (_datePickedDate != null &&
-                                        _datePickedTime != null) {
-                                      safeSetState(() {
-                                        _model.datePicked = DateTime(
-                                          _datePickedDate.year,
-                                          _datePickedDate.month,
-                                          _datePickedDate.day,
-                                          _datePickedTime!.hour,
-                                          _datePickedTime.minute,
-                                        );
-                                      });
-                                    } else if (_model.datePicked != null) {
-                                      safeSetState(() {
-                                        _model.datePicked = getCurrentTimestamp;
-                                      });
-                                    }
-
-                                    await widget.cita!
-                                        .update(createCitasRecordData(
-                                      fechaInicio: _model.datePicked,
-                                      fechaFin: functions.sumarMinutos(
-                                          _model.datePicked,
-                                          detalleCitaPageCitasRecord
-                                              .duracionTotalMinutos),
-                                    ));
-                                  },
-                                  child: Container(
-                                    width:
-                                        MediaQuery.sizeOf(context).width * 0.45,
-                                    height: 40.0,
-                                    decoration: BoxDecoration(
+                                Container(
+                                  width:
+                                      MediaQuery.sizeOf(context).width * 0.45,
+                                  height: 40.0,
+                                  decoration: BoxDecoration(
+                                    color:
+                                        FlutterFlowTheme.of(context).background,
+                                    borderRadius: BorderRadius.circular(12.0),
+                                    border: Border.all(
                                       color: FlutterFlowTheme.of(context)
-                                          .background,
-                                      borderRadius: BorderRadius.circular(12.0),
-                                      border: Border.all(
-                                        color: FlutterFlowTheme.of(context)
-                                            .colorBorde,
-                                      ),
+                                          .colorBorde,
                                     ),
-                                    alignment: AlignmentDirectional(0.0, 0.0),
-                                    child: Text(
-                                      'Reprogramar',
-                                      style: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .override(
-                                            font: GoogleFonts.interTight(
-                                              fontWeight:
-                                                  FlutterFlowTheme.of(context)
-                                                      .titleSmall
-                                                      .fontWeight,
-                                              fontStyle:
-                                                  FlutterFlowTheme.of(context)
-                                                      .titleSmall
-                                                      .fontStyle,
-                                            ),
-                                            color: FlutterFlowTheme.of(context)
-                                                .colorSecundarioTextos,
-                                            letterSpacing: 0.0,
+                                  ),
+                                  alignment: AlignmentDirectional(0.0, 0.0),
+                                  child: Text(
+                                    'Reprogramar',
+                                    style: FlutterFlowTheme.of(context)
+                                        .titleSmall
+                                        .override(
+                                          font: GoogleFonts.interTight(
                                             fontWeight:
                                                 FlutterFlowTheme.of(context)
                                                     .titleSmall
@@ -1828,7 +1630,18 @@ class _DetalleCitaPageWidgetState extends State<DetalleCitaPageWidget> {
                                                     .titleSmall
                                                     .fontStyle,
                                           ),
-                                    ),
+                                          color: FlutterFlowTheme.of(context)
+                                              .colorSecundarioTextos,
+                                          letterSpacing: 0.0,
+                                          fontWeight:
+                                              FlutterFlowTheme.of(context)
+                                                  .titleSmall
+                                                  .fontWeight,
+                                          fontStyle:
+                                              FlutterFlowTheme.of(context)
+                                                  .titleSmall
+                                                  .fontStyle,
+                                        ),
                                   ),
                                 ),
                                 InkWell(
