@@ -45,7 +45,7 @@ class _NewUserWidgetState extends State<NewUserWidget> {
     _model.correoCampoTextController ??= TextEditingController();
     _model.correoCampoFocusNode ??= FocusNode();
 
-    _model.codigoCampoTextController ??= TextEditingController(text: '+506');
+    _model.codigoCampoTextController ??= TextEditingController();
     _model.codigoCampoFocusNode ??= FocusNode();
 
     _model.telefonoCampoTextController ??= TextEditingController();
@@ -54,6 +54,9 @@ class _NewUserWidgetState extends State<NewUserWidget> {
     _model.telefonoCampoMask = MaskTextInputFormatter(
         mask: '#### ####',
         initialText: _model.telefonoCampoTextController?.text);
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {
+          _model.codigoCampoTextController?.text = '+506';
+        }));
   }
 
   @override

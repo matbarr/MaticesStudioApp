@@ -75,6 +75,21 @@ class UsuariosRecord extends FirestoreRecord {
   String get phoneNumber => _phoneNumber ?? '';
   bool hasPhoneNumber() => _phoneNumber != null;
 
+  // "atiendeCitas" field.
+  bool? _atiendeCitas;
+  bool get atiendeCitas => _atiendeCitas ?? false;
+  bool hasAtiendeCitas() => _atiendeCitas != null;
+
+  // "motivoDesactivacion" field.
+  String? _motivoDesactivacion;
+  String get motivoDesactivacion => _motivoDesactivacion ?? '';
+  bool hasMotivoDesactivacion() => _motivoDesactivacion != null;
+
+  // "fechaDesactivacion" field.
+  DateTime? _fechaDesactivacion;
+  DateTime? get fechaDesactivacion => _fechaDesactivacion;
+  bool hasFechaDesactivacion() => _fechaDesactivacion != null;
+
   void _initializeFields() {
     _uid = snapshotData['uid'] as String?;
     _nombre = snapshotData['nombre'] as String?;
@@ -88,6 +103,9 @@ class UsuariosRecord extends FirestoreRecord {
     _photoUrl = snapshotData['photo_url'] as String?;
     _createdTime = snapshotData['created_time'] as DateTime?;
     _phoneNumber = snapshotData['phone_number'] as String?;
+    _atiendeCitas = snapshotData['atiendeCitas'] as bool?;
+    _motivoDesactivacion = snapshotData['motivoDesactivacion'] as String?;
+    _fechaDesactivacion = snapshotData['fechaDesactivacion'] as DateTime?;
   }
 
   static CollectionReference get collection =>
@@ -136,6 +154,9 @@ Map<String, dynamic> createUsuariosRecordData({
   String? photoUrl,
   DateTime? createdTime,
   String? phoneNumber,
+  bool? atiendeCitas,
+  String? motivoDesactivacion,
+  DateTime? fechaDesactivacion,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -151,6 +172,9 @@ Map<String, dynamic> createUsuariosRecordData({
       'photo_url': photoUrl,
       'created_time': createdTime,
       'phone_number': phoneNumber,
+      'atiendeCitas': atiendeCitas,
+      'motivoDesactivacion': motivoDesactivacion,
+      'fechaDesactivacion': fechaDesactivacion,
     }.withoutNulls,
   );
 
@@ -173,7 +197,10 @@ class UsuariosRecordDocumentEquality implements Equality<UsuariosRecord> {
         e1?.displayName == e2?.displayName &&
         e1?.photoUrl == e2?.photoUrl &&
         e1?.createdTime == e2?.createdTime &&
-        e1?.phoneNumber == e2?.phoneNumber;
+        e1?.phoneNumber == e2?.phoneNumber &&
+        e1?.atiendeCitas == e2?.atiendeCitas &&
+        e1?.motivoDesactivacion == e2?.motivoDesactivacion &&
+        e1?.fechaDesactivacion == e2?.fechaDesactivacion;
   }
 
   @override
@@ -189,7 +216,10 @@ class UsuariosRecordDocumentEquality implements Equality<UsuariosRecord> {
         e?.displayName,
         e?.photoUrl,
         e?.createdTime,
-        e?.phoneNumber
+        e?.phoneNumber,
+        e?.atiendeCitas,
+        e?.motivoDesactivacion,
+        e?.fechaDesactivacion
       ]);
 
   @override

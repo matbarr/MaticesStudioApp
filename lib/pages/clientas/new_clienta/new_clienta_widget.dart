@@ -43,7 +43,7 @@ class _NewClientaWidgetState extends State<NewClientaWidget> {
     _model.correoCampoTextController ??= TextEditingController();
     _model.correoCampoFocusNode ??= FocusNode();
 
-    _model.codigoCampoTextController ??= TextEditingController(text: '+506');
+    _model.codigoCampoTextController ??= TextEditingController();
     _model.codigoCampoFocusNode ??= FocusNode();
 
     _model.telefonoCampoTextController ??= TextEditingController();
@@ -54,6 +54,10 @@ class _NewClientaWidgetState extends State<NewClientaWidget> {
         initialText: _model.telefonoCampoTextController?.text);
     _model.observacionCampoTextController ??= TextEditingController();
     _model.observacionCampoFocusNode ??= FocusNode();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {
+          _model.codigoCampoTextController?.text = '+506';
+        }));
   }
 
   @override

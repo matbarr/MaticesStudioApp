@@ -189,8 +189,7 @@ class _HistorialFinancieroWidgetState extends State<HistorialFinancieroWidget> {
                                             text: TextSpan(
                                               children: [
                                                 TextSpan(
-                                                  text: citasCitasRecord
-                                                      .nombreServicio,
+                                                  text: 'Manicure en gel ',
                                                   style: FlutterFlowTheme.of(
                                                           context)
                                                       .bodyLarge
@@ -286,9 +285,7 @@ class _HistorialFinancieroWidgetState extends State<HistorialFinancieroWidget> {
                                                   style: TextStyle(),
                                                 ),
                                                 TextSpan(
-                                                  text: citasCitasRecord
-                                                      .subtotalEstimado
-                                                      .toString(),
+                                                  text: 'Precio',
                                                   style: FlutterFlowTheme.of(
                                                           context)
                                                       .bodyLarge

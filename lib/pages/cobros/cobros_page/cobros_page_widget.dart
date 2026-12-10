@@ -4,7 +4,6 @@ import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -424,8 +423,8 @@ class _CobrosPageWidgetState extends State<CobrosPageWidget> {
                         (FFMainAxisAlignment.center).flutterValue,
                     children: [
                       FFButtonWidget(
-                        onPressed: () async {
-                          context.pushNamed(AgendaPageWidget.routeName);
+                        onPressed: () {
+                          print('Button pressed ...');
                         },
                         text: '+ Nueva clienta',
                         options: FFButtonOptions(

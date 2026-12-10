@@ -25,11 +25,6 @@ class ServiciosCitaRecord extends FirestoreRecord {
   String get nombreServicio => _nombreServicio ?? '';
   bool hasNombreServicio() => _nombreServicio != null;
 
-  // "precioBase" field.
-  double? _precioBase;
-  double get precioBase => _precioBase ?? 0.0;
-  bool hasPrecioBase() => _precioBase != null;
-
   // "duracionMinutos" field.
   int? _duracionMinutos;
   int get duracionMinutos => _duracionMinutos ?? 0;
@@ -40,14 +35,31 @@ class ServiciosCitaRecord extends FirestoreRecord {
   int get orden => _orden ?? 0;
   bool hasOrden() => _orden != null;
 
+  // "categoriaServicio" field.
+  String? _categoriaServicio;
+  String get categoriaServicio => _categoriaServicio ?? '';
+  bool hasCategoriaServicio() => _categoriaServicio != null;
+
+  // "precioAplicado" field.
+  int? _precioAplicado;
+  int get precioAplicado => _precioAplicado ?? 0;
+  bool hasPrecioAplicado() => _precioAplicado != null;
+
+  // "observaciones" field.
+  String? _observaciones;
+  String get observaciones => _observaciones ?? '';
+  bool hasObservaciones() => _observaciones != null;
+
   DocumentReference get parentReference => reference.parent.parent!;
 
   void _initializeFields() {
     _servicioRef = snapshotData['servicioRef'] as DocumentReference?;
     _nombreServicio = snapshotData['nombreServicio'] as String?;
-    _precioBase = castToType<double>(snapshotData['precioBase']);
     _duracionMinutos = castToType<int>(snapshotData['duracionMinutos']);
     _orden = castToType<int>(snapshotData['orden']);
+    _categoriaServicio = snapshotData['categoriaServicio'] as String?;
+    _precioAplicado = castToType<int>(snapshotData['precioAplicado']);
+    _observaciones = snapshotData['observaciones'] as String?;
   }
 
   static Query<Map<String, dynamic>> collection([DocumentReference? parent]) =>
@@ -91,17 +103,21 @@ class ServiciosCitaRecord extends FirestoreRecord {
 Map<String, dynamic> createServiciosCitaRecordData({
   DocumentReference? servicioRef,
   String? nombreServicio,
-  double? precioBase,
   int? duracionMinutos,
   int? orden,
+  String? categoriaServicio,
+  int? precioAplicado,
+  String? observaciones,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
       'servicioRef': servicioRef,
       'nombreServicio': nombreServicio,
-      'precioBase': precioBase,
       'duracionMinutos': duracionMinutos,
       'orden': orden,
+      'categoriaServicio': categoriaServicio,
+      'precioAplicado': precioAplicado,
+      'observaciones': observaciones,
     }.withoutNulls,
   );
 
@@ -116,18 +132,22 @@ class ServiciosCitaRecordDocumentEquality
   bool equals(ServiciosCitaRecord? e1, ServiciosCitaRecord? e2) {
     return e1?.servicioRef == e2?.servicioRef &&
         e1?.nombreServicio == e2?.nombreServicio &&
-        e1?.precioBase == e2?.precioBase &&
         e1?.duracionMinutos == e2?.duracionMinutos &&
-        e1?.orden == e2?.orden;
+        e1?.orden == e2?.orden &&
+        e1?.categoriaServicio == e2?.categoriaServicio &&
+        e1?.precioAplicado == e2?.precioAplicado &&
+        e1?.observaciones == e2?.observaciones;
   }
 
   @override
   int hash(ServiciosCitaRecord? e) => const ListEquality().hash([
         e?.servicioRef,
         e?.nombreServicio,
-        e?.precioBase,
         e?.duracionMinutos,
-        e?.orden
+        e?.orden,
+        e?.categoriaServicio,
+        e?.precioAplicado,
+        e?.observaciones
       ]);
 
   @override

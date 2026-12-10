@@ -1,4 +1,3 @@
-import '/backend/backend.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_drop_down.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -542,17 +541,8 @@ class _NuevoBloqueoSheetWidgetState extends State<NuevoBloqueoSheetWidget> {
             ),
           ),
           FFButtonWidget(
-            onPressed: () async {
-              await BloqueosRecord.collection
-                  .doc()
-                  .set(createBloqueosRecordData(
-                    tipo: _model.tipoDropDownValue,
-                    motivo: _model.motivoFieldTextController.text,
-                    alcance: _model.alcanceFieldTextController.text,
-                    inicio: _model.inicio,
-                    fin: _model.fin,
-                  ));
-              context.safePop();
+            onPressed: () {
+              print('Button pressed ...');
             },
             text: 'Guardar',
             options: FFButtonOptions(

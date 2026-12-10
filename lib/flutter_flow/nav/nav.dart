@@ -224,6 +224,11 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               collectionNamePath: ['usuarios'],
             ),
           ),
+        ),
+        FFRoute(
+          name: CitasSemanaWidget.routeName,
+          path: CitasSemanaWidget.routePath,
+          builder: (context, params) => CitasSemanaWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

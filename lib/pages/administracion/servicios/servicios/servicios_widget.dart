@@ -52,7 +52,7 @@ class _ServiciosWidgetState extends State<ServiciosWidget> {
         body: SafeArea(
           top: true,
           child: Padding(
-            padding: EdgeInsetsDirectional.fromSTEB(25.0, 0.0, 25.0, 0.0),
+            padding: EdgeInsetsDirectional.fromSTEB(10.0, 0.0, 10.0, 0.0),
             child: Column(
               mainAxisSize: MainAxisSize.max,
               mainAxisAlignment: (FFMainAxisAlignment.spaceEvenly).flutterValue,
@@ -67,23 +67,33 @@ class _ServiciosWidgetState extends State<ServiciosWidget> {
                     children: [
                       Align(
                         alignment: AlignmentDirectional(-1.0, 0.0),
-                        child: Text(
-                          'Servicios',
-                          style:
-                              FlutterFlowTheme.of(context).bodyMedium.override(
-                                    font: GoogleFonts.inter(
-                                      fontWeight: FontWeight.bold,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .fontStyle,
-                                    ),
-                                    fontSize: 25.0,
-                                    letterSpacing: 0.0,
-                                    fontWeight: FontWeight.bold,
+                        child: Padding(
+                          padding: EdgeInsetsDirectional.fromSTEB(
+                              0.0, 0.0, 0.0, 10.0),
+                          child: Text(
+                            'Servicios',
+                            style: FlutterFlowTheme.of(context)
+                                .headlineLarge
+                                .override(
+                                  font: GoogleFonts.interTight(
+                                    fontWeight: FlutterFlowTheme.of(context)
+                                        .headlineLarge
+                                        .fontWeight,
                                     fontStyle: FlutterFlowTheme.of(context)
-                                        .bodyMedium
+                                        .headlineLarge
                                         .fontStyle,
                                   ),
+                                  color: FlutterFlowTheme.of(context)
+                                      .colorPrincipalTextos,
+                                  letterSpacing: 0.0,
+                                  fontWeight: FlutterFlowTheme.of(context)
+                                      .headlineLarge
+                                      .fontWeight,
+                                  fontStyle: FlutterFlowTheme.of(context)
+                                      .headlineLarge
+                                      .fontStyle,
+                                ),
+                          ),
                         ),
                       ),
                     ],
@@ -127,16 +137,21 @@ class _ServiciosWidgetState extends State<ServiciosWidget> {
                                       0.0, 10.0, 0.0, 10.0),
                                   child: Container(
                                     width:
-                                        MediaQuery.sizeOf(context).width * 1.0,
-                                    height: 70.0,
+                                        MediaQuery.sizeOf(context).width * 0.9,
+                                    height: 90.0,
                                     decoration: BoxDecoration(
-                                      color: Color(0xFFF9F8EE),
-                                      borderRadius: BorderRadius.circular(12.0),
+                                      color: FlutterFlowTheme.of(context)
+                                          .cardColor,
+                                      borderRadius: BorderRadius.circular(10.0),
+                                      border: Border.all(
+                                        color: FlutterFlowTheme.of(context)
+                                            .colorBorde,
+                                      ),
                                     ),
                                     child: Row(
                                       mainAxisSize: MainAxisSize.max,
                                       mainAxisAlignment:
-                                          (FFMainAxisAlignment.spaceBetween)
+                                          (FFMainAxisAlignment.spaceAround)
                                               .flutterValue,
                                       crossAxisAlignment:
                                           (FFCrossAxisAlignment.center)
@@ -163,7 +178,7 @@ class _ServiciosWidgetState extends State<ServiciosWidget> {
                                                               .nombre,
                                                       style: FlutterFlowTheme
                                                               .of(context)
-                                                          .bodyMedium
+                                                          .bodyLarge
                                                           .override(
                                                             font: GoogleFonts
                                                                 .inter(
@@ -173,7 +188,7 @@ class _ServiciosWidgetState extends State<ServiciosWidget> {
                                                               fontStyle:
                                                                   FlutterFlowTheme.of(
                                                                           context)
-                                                                      .bodyMedium
+                                                                      .bodyLarge
                                                                       .fontStyle,
                                                             ),
                                                             color: FlutterFlowTheme
@@ -185,7 +200,7 @@ class _ServiciosWidgetState extends State<ServiciosWidget> {
                                                             fontStyle:
                                                                 FlutterFlowTheme.of(
                                                                         context)
-                                                                    .bodyMedium
+                                                                    .bodyLarge
                                                                     .fontStyle,
                                                           ),
                                                     ),
@@ -198,37 +213,71 @@ class _ServiciosWidgetState extends State<ServiciosWidget> {
                                                           listViewServiciosRecord
                                                               .duracionMinutos
                                                               .toString(),
-                                                      style: FlutterFlowTheme
-                                                              .of(context)
-                                                          .bodyMedium
-                                                          .override(
-                                                            font: GoogleFonts
-                                                                .inter(
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w600,
-                                                              fontStyle:
-                                                                  FlutterFlowTheme.of(
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyLarge
+                                                              .override(
+                                                                font:
+                                                                    GoogleFonts
+                                                                        .inter(
+                                                                  fontWeight: FlutterFlowTheme.of(
                                                                           context)
-                                                                      .bodyMedium
+                                                                      .bodyLarge
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyLarge
                                                                       .fontStyle,
-                                                            ),
-                                                            color: FlutterFlowTheme
-                                                                    .of(context)
-                                                                .colorSecundarioTextos,
-                                                            letterSpacing: 0.0,
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                            fontStyle:
-                                                                FlutterFlowTheme.of(
+                                                                ),
+                                                                color: FlutterFlowTheme.of(
                                                                         context)
-                                                                    .bodyMedium
+                                                                    .colorSecundarioTextos,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyLarge
+                                                                    .fontWeight,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyLarge
                                                                     .fontStyle,
-                                                          ),
+                                                              ),
                                                     ),
                                                     TextSpan(
-                                                      text: 'min \n ₡',
-                                                      style: TextStyle(),
+                                                      text: ' min\n₡ ',
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyLarge
+                                                              .override(
+                                                                font:
+                                                                    GoogleFonts
+                                                                        .inter(
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyLarge
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyLarge
+                                                                      .fontStyle,
+                                                                ),
+                                                                color: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .colorSecundarioTextos,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyLarge
+                                                                    .fontWeight,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyLarge
+                                                                    .fontStyle,
+                                                              ),
                                                     ),
                                                     TextSpan(
                                                       text:
@@ -238,29 +287,32 @@ class _ServiciosWidgetState extends State<ServiciosWidget> {
                                                       style:
                                                           FlutterFlowTheme.of(
                                                                   context)
-                                                              .bodyMedium
+                                                              .bodyLarge
                                                               .override(
                                                                 font:
                                                                     GoogleFonts
                                                                         .inter(
                                                                   fontWeight: FlutterFlowTheme.of(
                                                                           context)
-                                                                      .bodyMedium
+                                                                      .bodyLarge
                                                                       .fontWeight,
                                                                   fontStyle: FlutterFlowTheme.of(
                                                                           context)
-                                                                      .bodyMedium
+                                                                      .bodyLarge
                                                                       .fontStyle,
                                                                 ),
+                                                                color: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .colorSecundarioTextos,
                                                                 letterSpacing:
                                                                     0.0,
                                                                 fontWeight: FlutterFlowTheme.of(
                                                                         context)
-                                                                    .bodyMedium
+                                                                    .bodyLarge
                                                                     .fontWeight,
                                                                 fontStyle: FlutterFlowTheme.of(
                                                                         context)
-                                                                    .bodyMedium
+                                                                    .bodyLarge
                                                                     .fontStyle,
                                                               ),
                                                     )
@@ -332,65 +384,58 @@ class _ServiciosWidgetState extends State<ServiciosWidget> {
                                                       MediaQuery.sizeOf(context)
                                                               .width *
                                                           0.2,
-                                                  height:
-                                                      MediaQuery.sizeOf(context)
-                                                              .height *
-                                                          0.03,
+                                                  height: 35.0,
                                                   decoration: BoxDecoration(
                                                     color:
-                                                        listViewServiciosRecord
-                                                                .activo
-                                                            ? FlutterFlowTheme
-                                                                    .of(context)
-                                                                .confirmadaColor
-                                                            : FlutterFlowTheme
-                                                                    .of(context)
-                                                                .canceladaColor,
+                                                        valueOrDefault<Color>(
+                                                      listViewServiciosRecord
+                                                              .activo
+                                                          ? FlutterFlowTheme.of(
+                                                                  context)
+                                                              .confirmadaColor
+                                                          : FlutterFlowTheme.of(
+                                                                  context)
+                                                              .canceladaColor,
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .confirmadaColor,
+                                                    ),
                                                     borderRadius:
                                                         BorderRadius.circular(
-                                                            20.0),
+                                                            10.0),
                                                   ),
                                                   alignment:
                                                       AlignmentDirectional(
                                                           0.0, 0.0),
-                                                  child: Padding(
-                                                    padding:
-                                                        EdgeInsetsDirectional
-                                                            .fromSTEB(0.0, 5.0,
-                                                                0.0, 0.0),
-                                                    child: Text(
-                                                      'Activo\n',
-                                                      textAlign:
-                                                          TextAlign.start,
-                                                      style:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .bodyMedium
-                                                              .override(
-                                                                font:
-                                                                    GoogleFonts
-                                                                        .inter(
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontStyle,
-                                                                ),
-                                                                letterSpacing:
-                                                                    0.0,
-                                                                fontWeight: FlutterFlowTheme.of(
+                                                  child: Text(
+                                                    'Activo',
+                                                    textAlign: TextAlign.start,
+                                                    style: FlutterFlowTheme.of(
+                                                            context)
+                                                        .bodyLarge
+                                                        .override(
+                                                          font:
+                                                              GoogleFonts.inter(
+                                                            fontWeight:
+                                                                FontWeight.w600,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
                                                                         context)
-                                                                    .bodyMedium
-                                                                    .fontWeight,
-                                                                fontStyle: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
+                                                                    .bodyLarge
                                                                     .fontStyle,
-                                                              ),
-                                                    ),
+                                                          ),
+                                                          color: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .estadoTextColor,
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FontWeight.w600,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyLarge
+                                                                  .fontStyle,
+                                                        ),
                                                   ),
                                                 ),
                                               ),
@@ -484,8 +529,8 @@ class _ServiciosWidgetState extends State<ServiciosWidget> {
                             },
                             text: '+ Nuevo servicio',
                             options: FFButtonOptions(
-                              width: MediaQuery.sizeOf(context).width * 0.5,
-                              height: 40.0,
+                              width: MediaQuery.sizeOf(context).width * 0.9,
+                              height: 50.0,
                               padding: EdgeInsetsDirectional.fromSTEB(
                                   16.0, 0.0, 16.0, 0.0),
                               iconPadding: EdgeInsetsDirectional.fromSTEB(
@@ -503,7 +548,8 @@ class _ServiciosWidgetState extends State<ServiciosWidget> {
                                           .titleSmall
                                           .fontStyle,
                                     ),
-                                    color: Color(0xFFF8F6EF),
+                                    color:
+                                        FlutterFlowTheme.of(context).background,
                                     letterSpacing: 0.0,
                                     fontWeight: FlutterFlowTheme.of(context)
                                         .titleSmall
@@ -513,7 +559,7 @@ class _ServiciosWidgetState extends State<ServiciosWidget> {
                                         .fontStyle,
                                   ),
                               elevation: 0.0,
-                              borderRadius: BorderRadius.circular(8.0),
+                              borderRadius: BorderRadius.circular(10.0),
                             ),
                           ),
                         ),

@@ -40,3 +40,5 @@ export '/pages/administracion/servicios/productos/productos_widget.dart'
     show ProductosWidget;
 export '/pages/administracion/personal/modificar_usuario/modificar_usuario_widget.dart'
     show ModificarUsuarioWidget;
+export '/pages/administracion/horarios/citas_semana/citas_semana_widget.dart'
+    show CitasSemanaWidget;

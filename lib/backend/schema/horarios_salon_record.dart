@@ -15,37 +15,67 @@ class HorariosSalonRecord extends FirestoreRecord {
     _initializeFields();
   }
 
-  // "dia" field.
-  String? _dia;
-  String get dia => _dia ?? '';
-  bool hasDia() => _dia != null;
+  // "diaSemana" field.
+  int? _diaSemana;
+  int get diaSemana => _diaSemana ?? 0;
+  bool hasDiaSemana() => _diaSemana != null;
 
-  // "orden" field.
-  int? _orden;
-  int get orden => _orden ?? 0;
-  bool hasOrden() => _orden != null;
+  // "horaApertura" field.
+  String? _horaApertura;
+  String get horaApertura => _horaApertura ?? '';
+  bool hasHoraApertura() => _horaApertura != null;
 
-  // "abierto" field.
-  bool? _abierto;
-  bool get abierto => _abierto ?? false;
-  bool hasAbierto() => _abierto != null;
+  // "horaCierre" field.
+  String? _horaCierre;
+  String get horaCierre => _horaCierre ?? '';
+  bool hasHoraCierre() => _horaCierre != null;
 
-  // "apertura" field.
-  String? _apertura;
-  String get apertura => _apertura ?? '';
-  bool hasApertura() => _apertura != null;
+  // "activo" field.
+  bool? _activo;
+  bool get activo => _activo ?? false;
+  bool hasActivo() => _activo != null;
 
-  // "cierre" field.
-  String? _cierre;
-  String get cierre => _cierre ?? '';
-  bool hasCierre() => _cierre != null;
+  // "tieneDescanso" field.
+  bool? _tieneDescanso;
+  bool get tieneDescanso => _tieneDescanso ?? false;
+  bool hasTieneDescanso() => _tieneDescanso != null;
+
+  // "horaInicioDescanso" field.
+  String? _horaInicioDescanso;
+  String get horaInicioDescanso => _horaInicioDescanso ?? '';
+  bool hasHoraInicioDescanso() => _horaInicioDescanso != null;
+
+  // "horaFinDescanso" field.
+  String? _horaFinDescanso;
+  String get horaFinDescanso => _horaFinDescanso ?? '';
+  bool hasHoraFinDescanso() => _horaFinDescanso != null;
+
+  // "observaciones" field.
+  String? _observaciones;
+  String get observaciones => _observaciones ?? '';
+  bool hasObservaciones() => _observaciones != null;
+
+  // "fechaActualizacion" field.
+  DateTime? _fechaActualizacion;
+  DateTime? get fechaActualizacion => _fechaActualizacion;
+  bool hasFechaActualizacion() => _fechaActualizacion != null;
+
+  // "actualizadoPor" field.
+  DocumentReference? _actualizadoPor;
+  DocumentReference? get actualizadoPor => _actualizadoPor;
+  bool hasActualizadoPor() => _actualizadoPor != null;
 
   void _initializeFields() {
-    _dia = snapshotData['dia'] as String?;
-    _orden = castToType<int>(snapshotData['orden']);
-    _abierto = snapshotData['abierto'] as bool?;
-    _apertura = snapshotData['apertura'] as String?;
-    _cierre = snapshotData['cierre'] as String?;
+    _diaSemana = castToType<int>(snapshotData['diaSemana']);
+    _horaApertura = snapshotData['horaApertura'] as String?;
+    _horaCierre = snapshotData['horaCierre'] as String?;
+    _activo = snapshotData['activo'] as bool?;
+    _tieneDescanso = snapshotData['tieneDescanso'] as bool?;
+    _horaInicioDescanso = snapshotData['horaInicioDescanso'] as String?;
+    _horaFinDescanso = snapshotData['horaFinDescanso'] as String?;
+    _observaciones = snapshotData['observaciones'] as String?;
+    _fechaActualizacion = snapshotData['fechaActualizacion'] as DateTime?;
+    _actualizadoPor = snapshotData['actualizadoPor'] as DocumentReference?;
   }
 
   static CollectionReference get collection =>
@@ -82,19 +112,29 @@ class HorariosSalonRecord extends FirestoreRecord {
 }
 
 Map<String, dynamic> createHorariosSalonRecordData({
-  String? dia,
-  int? orden,
-  bool? abierto,
-  String? apertura,
-  String? cierre,
+  int? diaSemana,
+  String? horaApertura,
+  String? horaCierre,
+  bool? activo,
+  bool? tieneDescanso,
+  String? horaInicioDescanso,
+  String? horaFinDescanso,
+  String? observaciones,
+  DateTime? fechaActualizacion,
+  DocumentReference? actualizadoPor,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
-      'dia': dia,
-      'orden': orden,
-      'abierto': abierto,
-      'apertura': apertura,
-      'cierre': cierre,
+      'diaSemana': diaSemana,
+      'horaApertura': horaApertura,
+      'horaCierre': horaCierre,
+      'activo': activo,
+      'tieneDescanso': tieneDescanso,
+      'horaInicioDescanso': horaInicioDescanso,
+      'horaFinDescanso': horaFinDescanso,
+      'observaciones': observaciones,
+      'fechaActualizacion': fechaActualizacion,
+      'actualizadoPor': actualizadoPor,
     }.withoutNulls,
   );
 
@@ -107,16 +147,31 @@ class HorariosSalonRecordDocumentEquality
 
   @override
   bool equals(HorariosSalonRecord? e1, HorariosSalonRecord? e2) {
-    return e1?.dia == e2?.dia &&
-        e1?.orden == e2?.orden &&
-        e1?.abierto == e2?.abierto &&
-        e1?.apertura == e2?.apertura &&
-        e1?.cierre == e2?.cierre;
+    return e1?.diaSemana == e2?.diaSemana &&
+        e1?.horaApertura == e2?.horaApertura &&
+        e1?.horaCierre == e2?.horaCierre &&
+        e1?.activo == e2?.activo &&
+        e1?.tieneDescanso == e2?.tieneDescanso &&
+        e1?.horaInicioDescanso == e2?.horaInicioDescanso &&
+        e1?.horaFinDescanso == e2?.horaFinDescanso &&
+        e1?.observaciones == e2?.observaciones &&
+        e1?.fechaActualizacion == e2?.fechaActualizacion &&
+        e1?.actualizadoPor == e2?.actualizadoPor;
   }
 
   @override
-  int hash(HorariosSalonRecord? e) => const ListEquality()
-      .hash([e?.dia, e?.orden, e?.abierto, e?.apertura, e?.cierre]);
+  int hash(HorariosSalonRecord? e) => const ListEquality().hash([
+        e?.diaSemana,
+        e?.horaApertura,
+        e?.horaCierre,
+        e?.activo,
+        e?.tieneDescanso,
+        e?.horaInicioDescanso,
+        e?.horaFinDescanso,
+        e?.observaciones,
+        e?.fechaActualizacion,
+        e?.actualizadoPor
+      ]);
 
   @override
   bool isValidKey(Object? o) => o is HorariosSalonRecord;
