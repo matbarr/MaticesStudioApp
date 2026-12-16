@@ -38,12 +38,11 @@ class _EditarProductoWidgetState extends State<EditarProductoWidget> {
         TextEditingController(text: widget.productos?.nombre);
     _model.textFieldFocusNode1 ??= FocusNode();
 
-    _model.textController2 ??=
-        TextEditingController(text: widget.productos?.cantidad.toString());
+    _model.textController2 ??= TextEditingController();
     _model.textFieldFocusNode2 ??= FocusNode();
 
     _model.textController3 ??=
-        TextEditingController(text: widget.productos?.unidadMedia);
+        TextEditingController(text: widget.productos?.unidadMedida);
     _model.textFieldFocusNode3 ??= FocusNode();
   }
 
@@ -366,8 +365,7 @@ class _EditarProductoWidgetState extends State<EditarProductoWidget> {
                 await widget.productos!.reference
                     .update(createProductosRecordData(
                   nombre: _model.textController1.text,
-                  cantidad: int.tryParse(_model.textController2.text),
-                  unidadMedia: _model.textController3.text,
+                  unidadMedida: _model.textController3.text,
                 ));
                 Navigator.pop(context);
               },

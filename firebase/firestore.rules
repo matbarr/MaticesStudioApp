@@ -93,15 +93,15 @@ service cloud.firestore {
     match /bloqueos_horarios/{document} {
       allow create: if true;
       allow read: if true;
-      allow write: if true;
-      allow delete: if true;
+      allow write: if false;
+      allow delete: if false;
     }
 
     match /citas/{parent}/historialCambios/{document} {
       allow create: if true;
       allow read: if true;
-      allow write: if true;
-      allow delete: if true;
+      allow write: if false;
+      allow delete: if false;
     }
 
     match /{path=**}/historialCambios/{document} {
@@ -112,8 +112,8 @@ service cloud.firestore {
     match /citas/{parent}/accesosCliente/{document} {
       allow create: if true;
       allow read: if true;
-      allow write: if true;
-      allow delete: if true;
+      allow write: if false;
+      allow delete: if false;
     }
 
     match /{path=**}/accesosCliente/{document} {
@@ -124,20 +124,27 @@ service cloud.firestore {
     match /ocupacionAgenda/{document} {
       allow create: if true;
       allow read: if true;
-      allow write: if true;
-      allow delete: if true;
+      allow write: if false;
+      allow delete: if false;
     }
 
     match /cuentas/{parent}/detalles/{document} {
       allow create: if true;
       allow read: if true;
-      allow write: if true;
-      allow delete: if true;
+      allow write: if false;
+      allow delete: if false;
     }
 
     match /{path=**}/detalles/{document} {
       allow read: if true;
     }
 
+
+    match /movimientosInventario/{document} {
+      allow create: if true;
+      allow read: if true;
+      allow write: if false;
+      allow delete: if false;
+    }
   }
 }

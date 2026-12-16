@@ -359,8 +359,7 @@ class _NuevoProductoWidgetState extends State<NuevoProductoWidget> {
                     .doc()
                     .set(createProductosRecordData(
                       nombre: _model.textController1.text,
-                      cantidad: int.tryParse(_model.textController2.text),
-                      unidadMedia: _model.textController3.text,
+                      unidadMedida: _model.textController3.text,
                       activo: true,
                     ));
                 Navigator.pop(context);

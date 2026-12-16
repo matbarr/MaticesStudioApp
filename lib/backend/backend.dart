@@ -22,6 +22,7 @@ import 'schema/historial_cambios_record.dart';
 import 'schema/accesos_cliente_record.dart';
 import 'schema/ocupacion_agenda_record.dart';
 import 'schema/detalles_record.dart';
+import 'schema/movimientos_inventario_record.dart';
 
 export 'dart:async' show StreamSubscription;
 export 'package:cloud_firestore/cloud_firestore.dart' hide Order, Type;
@@ -47,6 +48,7 @@ export 'schema/historial_cambios_record.dart';
 export 'schema/accesos_cliente_record.dart';
 export 'schema/ocupacion_agenda_record.dart';
 export 'schema/detalles_record.dart';
+export 'schema/movimientos_inventario_record.dart';
 
 /// Functions to query UsuariosRecords (as a Stream and as a Future).
 Future<int> queryUsuariosRecordCount({
@@ -684,6 +686,43 @@ Future<List<DetallesRecord>> queryDetallesRecordOnce({
     queryCollectionOnce(
       DetallesRecord.collection(parent),
       DetallesRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query MovimientosInventarioRecords (as a Stream and as a Future).
+Future<int> queryMovimientosInventarioRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      MovimientosInventarioRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<MovimientosInventarioRecord>> queryMovimientosInventarioRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      MovimientosInventarioRecord.collection,
+      MovimientosInventarioRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<MovimientosInventarioRecord>> queryMovimientosInventarioRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      MovimientosInventarioRecord.collection,
+      MovimientosInventarioRecord.fromSnapshot,
       queryBuilder: queryBuilder,
       limit: limit,
       singleRecord: singleRecord,

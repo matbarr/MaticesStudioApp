@@ -229,6 +229,32 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: CitasSemanaWidget.routeName,
           path: CitasSemanaWidget.routePath,
           builder: (context, params) => CitasSemanaWidget(),
+        ),
+        FFRoute(
+          name: NewCitaWidget.routeName,
+          path: NewCitaWidget.routePath,
+          builder: (context, params) => NewCitaWidget(
+            fechaInicial: params.getParam(
+              'fechaInicial',
+              ParamType.DateTime,
+            ),
+            personalInicialRef: params.getParam(
+              'personalInicialRef',
+              ParamType.DocumentReference,
+              isList: false,
+              collectionNamePath: ['usuarios'],
+            ),
+          ),
+        ),
+        FFRoute(
+          name: ReporteInventarioPageWidget.routeName,
+          path: ReporteInventarioPageWidget.routePath,
+          builder: (context, params) => ReporteInventarioPageWidget(),
+        ),
+        FFRoute(
+          name: DebugPageWidget.routeName,
+          path: DebugPageWidget.routePath,
+          builder: (context, params) => DebugPageWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

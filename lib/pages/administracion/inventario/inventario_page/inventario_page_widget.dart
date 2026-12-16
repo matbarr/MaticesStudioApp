@@ -288,9 +288,7 @@ class _InventarioPageWidgetState extends State<InventarioPageWidget> {
                                                       ),
                                                 ),
                                                 TextSpan(
-                                                  text: citasProductosRecord
-                                                      .cantidad
-                                                      .toString(),
+                                                  text: '\n Cantidad ',
                                                   style: FlutterFlowTheme.of(
                                                           context)
                                                       .bodyMedium

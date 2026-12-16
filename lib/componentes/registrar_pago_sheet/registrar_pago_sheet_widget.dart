@@ -205,9 +205,6 @@ class _RegistrarPagoSheetWidgetState extends State<RegistrarPagoSheetWidget> {
               await PagosRecord.collection.doc().set(createPagosRecordData(
                     monto:
                         double.tryParse(_model.montoFieldTextController.text),
-                    metodo: _model.metodoDropDownValue,
-                    fecha: getCurrentTimestamp,
-                    cuenta: widget.cuenta?.reference,
                   ));
 
               await widget.cuenta!.reference.update({
