@@ -1,3 +1,4 @@
+import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/form_field_controller.dart';
 import 'nuevo_bloqueo_sheet_widget.dart' show NuevoBloqueoSheetWidget;
@@ -10,6 +11,8 @@ class NuevoBloqueoSheetModel extends FlutterFlowModel<NuevoBloqueoSheetWidget> {
 
   DateTime? fin;
 
+  DocumentReference? empleadoSelRef;
+
   ///  State fields for stateful widgets in this component.
 
   // State field(s) for tipoDropDown widget.
@@ -19,12 +22,16 @@ class NuevoBloqueoSheetModel extends FlutterFlowModel<NuevoBloqueoSheetWidget> {
   FocusNode? motivoFieldFocusNode;
   TextEditingController? motivoFieldTextController;
   String? Function(BuildContext, String?)? motivoFieldTextControllerValidator;
-  // State field(s) for alcanceField widget.
-  FocusNode? alcanceFieldFocusNode;
-  TextEditingController? alcanceFieldTextController;
-  String? Function(BuildContext, String?)? alcanceFieldTextControllerValidator;
+  // State field(s) for tituloField widget.
+  FocusNode? tituloFieldFocusNode;
+  TextEditingController? tituloFieldTextController;
+  String? Function(BuildContext, String?)? tituloFieldTextControllerValidator;
   DateTime? datePicked1;
+  // State field(s) for diaCompletoSwitch widget.
+  bool? diaCompletoSwitchValue;
   DateTime? datePicked2;
+  // Stores action output result for [Firestore Query - Query a collection] action in Button widget.
+  List<CitasRecord>? citasEnConflicto;
 
   @override
   void initState(BuildContext context) {}
@@ -34,7 +41,7 @@ class NuevoBloqueoSheetModel extends FlutterFlowModel<NuevoBloqueoSheetWidget> {
     motivoFieldFocusNode?.dispose();
     motivoFieldTextController?.dispose();
 
-    alcanceFieldFocusNode?.dispose();
-    alcanceFieldTextController?.dispose();
+    tituloFieldFocusNode?.dispose();
+    tituloFieldTextController?.dispose();
   }
 }

@@ -250,11 +250,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: ReporteInventarioPageWidget.routeName,
           path: ReporteInventarioPageWidget.routePath,
           builder: (context, params) => ReporteInventarioPageWidget(),
-        ),
-        FFRoute(
-          name: DebugPageWidget.routeName,
-          path: DebugPageWidget.routePath,
-          builder: (context, params) => DebugPageWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );
