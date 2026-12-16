@@ -336,6 +336,16 @@ class _ProductosWidgetState extends State<ProductosWidget> {
                                       ),
                                       FFButtonWidget(
                                         onPressed: () async {
+                                          await productosConfiguracionRecord!
+                                              .reference
+                                              .update(
+                                                  createConfiguracionRecordData(
+                                            minimoInventarioGeneral:
+                                                double.tryParse(
+                                                    _model.textController.text),
+                                            fechaActualizacion:
+                                                getCurrentTimestamp,
+                                          ));
                                           ScaffoldMessenger.of(context)
                                               .showSnackBar(
                                             SnackBar(

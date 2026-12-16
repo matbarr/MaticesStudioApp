@@ -5,24 +5,24 @@ import '../auth/firebase_auth/auth_util.dart';
 import '../flutter_flow/flutter_flow_util.dart';
 import 'schema/util/firestore_util.dart';
 
-import 'schema/usuarios_record.dart';
-import 'schema/horarios_salon_record.dart';
-import 'schema/horarios_personal_record.dart';
+import 'schema/clientes_telefonos_record.dart';
 import 'schema/cuentas_record.dart';
 import 'schema/pagos_record.dart';
-import 'schema/clientas_record.dart';
-import 'schema/servicios_record.dart';
-import 'schema/citas_record.dart';
-import 'schema/servicios_cita_record.dart';
-import 'schema/productos_record.dart';
 import 'schema/configuracion_record.dart';
-import 'schema/clientes_telefonos_record.dart';
-import 'schema/bloqueos_horarios_record.dart';
+import 'schema/clientas_record.dart';
 import 'schema/historial_cambios_record.dart';
-import 'schema/accesos_cliente_record.dart';
-import 'schema/ocupacion_agenda_record.dart';
 import 'schema/detalles_record.dart';
 import 'schema/movimientos_inventario_record.dart';
+import 'schema/horarios_salon_record.dart';
+import 'schema/ocupacion_agenda_record.dart';
+import 'schema/horarios_personal_record.dart';
+import 'schema/servicios_record.dart';
+import 'schema/productos_record.dart';
+import 'schema/bloqueos_horarios_record.dart';
+import 'schema/servicios_cita_record.dart';
+import 'schema/usuarios_record.dart';
+import 'schema/accesos_cliente_record.dart';
+import 'schema/citas_record.dart';
 
 export 'dart:async' show StreamSubscription;
 export 'package:cloud_firestore/cloud_firestore.dart' hide Order, Type;
@@ -31,131 +31,57 @@ export 'schema/index.dart';
 export 'schema/util/firestore_util.dart';
 export 'schema/util/schema_util.dart';
 
-export 'schema/usuarios_record.dart';
-export 'schema/horarios_salon_record.dart';
-export 'schema/horarios_personal_record.dart';
+export 'schema/clientes_telefonos_record.dart';
 export 'schema/cuentas_record.dart';
 export 'schema/pagos_record.dart';
-export 'schema/clientas_record.dart';
-export 'schema/servicios_record.dart';
-export 'schema/citas_record.dart';
-export 'schema/servicios_cita_record.dart';
-export 'schema/productos_record.dart';
 export 'schema/configuracion_record.dart';
-export 'schema/clientes_telefonos_record.dart';
-export 'schema/bloqueos_horarios_record.dart';
+export 'schema/clientas_record.dart';
 export 'schema/historial_cambios_record.dart';
-export 'schema/accesos_cliente_record.dart';
-export 'schema/ocupacion_agenda_record.dart';
 export 'schema/detalles_record.dart';
 export 'schema/movimientos_inventario_record.dart';
+export 'schema/horarios_salon_record.dart';
+export 'schema/ocupacion_agenda_record.dart';
+export 'schema/horarios_personal_record.dart';
+export 'schema/servicios_record.dart';
+export 'schema/productos_record.dart';
+export 'schema/bloqueos_horarios_record.dart';
+export 'schema/servicios_cita_record.dart';
+export 'schema/usuarios_record.dart';
+export 'schema/accesos_cliente_record.dart';
+export 'schema/citas_record.dart';
 
-/// Functions to query UsuariosRecords (as a Stream and as a Future).
-Future<int> queryUsuariosRecordCount({
+/// Functions to query ClientesTelefonosRecords (as a Stream and as a Future).
+Future<int> queryClientesTelefonosRecordCount({
   Query Function(Query)? queryBuilder,
   int limit = -1,
 }) =>
     queryCollectionCount(
-      UsuariosRecord.collection,
+      ClientesTelefonosRecord.collection,
       queryBuilder: queryBuilder,
       limit: limit,
     );
 
-Stream<List<UsuariosRecord>> queryUsuariosRecord({
+Stream<List<ClientesTelefonosRecord>> queryClientesTelefonosRecord({
   Query Function(Query)? queryBuilder,
   int limit = -1,
   bool singleRecord = false,
 }) =>
     queryCollection(
-      UsuariosRecord.collection,
-      UsuariosRecord.fromSnapshot,
+      ClientesTelefonosRecord.collection,
+      ClientesTelefonosRecord.fromSnapshot,
       queryBuilder: queryBuilder,
       limit: limit,
       singleRecord: singleRecord,
     );
 
-Future<List<UsuariosRecord>> queryUsuariosRecordOnce({
+Future<List<ClientesTelefonosRecord>> queryClientesTelefonosRecordOnce({
   Query Function(Query)? queryBuilder,
   int limit = -1,
   bool singleRecord = false,
 }) =>
     queryCollectionOnce(
-      UsuariosRecord.collection,
-      UsuariosRecord.fromSnapshot,
-      queryBuilder: queryBuilder,
-      limit: limit,
-      singleRecord: singleRecord,
-    );
-
-/// Functions to query HorariosSalonRecords (as a Stream and as a Future).
-Future<int> queryHorariosSalonRecordCount({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-}) =>
-    queryCollectionCount(
-      HorariosSalonRecord.collection,
-      queryBuilder: queryBuilder,
-      limit: limit,
-    );
-
-Stream<List<HorariosSalonRecord>> queryHorariosSalonRecord({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-  bool singleRecord = false,
-}) =>
-    queryCollection(
-      HorariosSalonRecord.collection,
-      HorariosSalonRecord.fromSnapshot,
-      queryBuilder: queryBuilder,
-      limit: limit,
-      singleRecord: singleRecord,
-    );
-
-Future<List<HorariosSalonRecord>> queryHorariosSalonRecordOnce({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-  bool singleRecord = false,
-}) =>
-    queryCollectionOnce(
-      HorariosSalonRecord.collection,
-      HorariosSalonRecord.fromSnapshot,
-      queryBuilder: queryBuilder,
-      limit: limit,
-      singleRecord: singleRecord,
-    );
-
-/// Functions to query HorariosPersonalRecords (as a Stream and as a Future).
-Future<int> queryHorariosPersonalRecordCount({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-}) =>
-    queryCollectionCount(
-      HorariosPersonalRecord.collection,
-      queryBuilder: queryBuilder,
-      limit: limit,
-    );
-
-Stream<List<HorariosPersonalRecord>> queryHorariosPersonalRecord({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-  bool singleRecord = false,
-}) =>
-    queryCollection(
-      HorariosPersonalRecord.collection,
-      HorariosPersonalRecord.fromSnapshot,
-      queryBuilder: queryBuilder,
-      limit: limit,
-      singleRecord: singleRecord,
-    );
-
-Future<List<HorariosPersonalRecord>> queryHorariosPersonalRecordOnce({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-  bool singleRecord = false,
-}) =>
-    queryCollectionOnce(
-      HorariosPersonalRecord.collection,
-      HorariosPersonalRecord.fromSnapshot,
+      ClientesTelefonosRecord.collection,
+      ClientesTelefonosRecord.fromSnapshot,
       queryBuilder: queryBuilder,
       limit: limit,
       singleRecord: singleRecord,
@@ -235,194 +161,6 @@ Future<List<PagosRecord>> queryPagosRecordOnce({
       singleRecord: singleRecord,
     );
 
-/// Functions to query ClientasRecords (as a Stream and as a Future).
-Future<int> queryClientasRecordCount({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-}) =>
-    queryCollectionCount(
-      ClientasRecord.collection,
-      queryBuilder: queryBuilder,
-      limit: limit,
-    );
-
-Stream<List<ClientasRecord>> queryClientasRecord({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-  bool singleRecord = false,
-}) =>
-    queryCollection(
-      ClientasRecord.collection,
-      ClientasRecord.fromSnapshot,
-      queryBuilder: queryBuilder,
-      limit: limit,
-      singleRecord: singleRecord,
-    );
-
-Future<List<ClientasRecord>> queryClientasRecordOnce({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-  bool singleRecord = false,
-}) =>
-    queryCollectionOnce(
-      ClientasRecord.collection,
-      ClientasRecord.fromSnapshot,
-      queryBuilder: queryBuilder,
-      limit: limit,
-      singleRecord: singleRecord,
-    );
-
-/// Functions to query ServiciosRecords (as a Stream and as a Future).
-Future<int> queryServiciosRecordCount({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-}) =>
-    queryCollectionCount(
-      ServiciosRecord.collection,
-      queryBuilder: queryBuilder,
-      limit: limit,
-    );
-
-Stream<List<ServiciosRecord>> queryServiciosRecord({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-  bool singleRecord = false,
-}) =>
-    queryCollection(
-      ServiciosRecord.collection,
-      ServiciosRecord.fromSnapshot,
-      queryBuilder: queryBuilder,
-      limit: limit,
-      singleRecord: singleRecord,
-    );
-
-Future<List<ServiciosRecord>> queryServiciosRecordOnce({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-  bool singleRecord = false,
-}) =>
-    queryCollectionOnce(
-      ServiciosRecord.collection,
-      ServiciosRecord.fromSnapshot,
-      queryBuilder: queryBuilder,
-      limit: limit,
-      singleRecord: singleRecord,
-    );
-
-/// Functions to query CitasRecords (as a Stream and as a Future).
-Future<int> queryCitasRecordCount({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-}) =>
-    queryCollectionCount(
-      CitasRecord.collection,
-      queryBuilder: queryBuilder,
-      limit: limit,
-    );
-
-Stream<List<CitasRecord>> queryCitasRecord({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-  bool singleRecord = false,
-}) =>
-    queryCollection(
-      CitasRecord.collection,
-      CitasRecord.fromSnapshot,
-      queryBuilder: queryBuilder,
-      limit: limit,
-      singleRecord: singleRecord,
-    );
-
-Future<List<CitasRecord>> queryCitasRecordOnce({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-  bool singleRecord = false,
-}) =>
-    queryCollectionOnce(
-      CitasRecord.collection,
-      CitasRecord.fromSnapshot,
-      queryBuilder: queryBuilder,
-      limit: limit,
-      singleRecord: singleRecord,
-    );
-
-/// Functions to query ServiciosCitaRecords (as a Stream and as a Future).
-Future<int> queryServiciosCitaRecordCount({
-  DocumentReference? parent,
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-}) =>
-    queryCollectionCount(
-      ServiciosCitaRecord.collection(parent),
-      queryBuilder: queryBuilder,
-      limit: limit,
-    );
-
-Stream<List<ServiciosCitaRecord>> queryServiciosCitaRecord({
-  DocumentReference? parent,
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-  bool singleRecord = false,
-}) =>
-    queryCollection(
-      ServiciosCitaRecord.collection(parent),
-      ServiciosCitaRecord.fromSnapshot,
-      queryBuilder: queryBuilder,
-      limit: limit,
-      singleRecord: singleRecord,
-    );
-
-Future<List<ServiciosCitaRecord>> queryServiciosCitaRecordOnce({
-  DocumentReference? parent,
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-  bool singleRecord = false,
-}) =>
-    queryCollectionOnce(
-      ServiciosCitaRecord.collection(parent),
-      ServiciosCitaRecord.fromSnapshot,
-      queryBuilder: queryBuilder,
-      limit: limit,
-      singleRecord: singleRecord,
-    );
-
-/// Functions to query ProductosRecords (as a Stream and as a Future).
-Future<int> queryProductosRecordCount({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-}) =>
-    queryCollectionCount(
-      ProductosRecord.collection,
-      queryBuilder: queryBuilder,
-      limit: limit,
-    );
-
-Stream<List<ProductosRecord>> queryProductosRecord({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-  bool singleRecord = false,
-}) =>
-    queryCollection(
-      ProductosRecord.collection,
-      ProductosRecord.fromSnapshot,
-      queryBuilder: queryBuilder,
-      limit: limit,
-      singleRecord: singleRecord,
-    );
-
-Future<List<ProductosRecord>> queryProductosRecordOnce({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-  bool singleRecord = false,
-}) =>
-    queryCollectionOnce(
-      ProductosRecord.collection,
-      ProductosRecord.fromSnapshot,
-      queryBuilder: queryBuilder,
-      limit: limit,
-      singleRecord: singleRecord,
-    );
-
 /// Functions to query ConfiguracionRecords (as a Stream and as a Future).
 Future<int> queryConfiguracionRecordCount({
   Query Function(Query)? queryBuilder,
@@ -460,75 +198,38 @@ Future<List<ConfiguracionRecord>> queryConfiguracionRecordOnce({
       singleRecord: singleRecord,
     );
 
-/// Functions to query ClientesTelefonosRecords (as a Stream and as a Future).
-Future<int> queryClientesTelefonosRecordCount({
+/// Functions to query ClientasRecords (as a Stream and as a Future).
+Future<int> queryClientasRecordCount({
   Query Function(Query)? queryBuilder,
   int limit = -1,
 }) =>
     queryCollectionCount(
-      ClientesTelefonosRecord.collection,
+      ClientasRecord.collection,
       queryBuilder: queryBuilder,
       limit: limit,
     );
 
-Stream<List<ClientesTelefonosRecord>> queryClientesTelefonosRecord({
+Stream<List<ClientasRecord>> queryClientasRecord({
   Query Function(Query)? queryBuilder,
   int limit = -1,
   bool singleRecord = false,
 }) =>
     queryCollection(
-      ClientesTelefonosRecord.collection,
-      ClientesTelefonosRecord.fromSnapshot,
+      ClientasRecord.collection,
+      ClientasRecord.fromSnapshot,
       queryBuilder: queryBuilder,
       limit: limit,
       singleRecord: singleRecord,
     );
 
-Future<List<ClientesTelefonosRecord>> queryClientesTelefonosRecordOnce({
+Future<List<ClientasRecord>> queryClientasRecordOnce({
   Query Function(Query)? queryBuilder,
   int limit = -1,
   bool singleRecord = false,
 }) =>
     queryCollectionOnce(
-      ClientesTelefonosRecord.collection,
-      ClientesTelefonosRecord.fromSnapshot,
-      queryBuilder: queryBuilder,
-      limit: limit,
-      singleRecord: singleRecord,
-    );
-
-/// Functions to query BloqueosHorariosRecords (as a Stream and as a Future).
-Future<int> queryBloqueosHorariosRecordCount({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-}) =>
-    queryCollectionCount(
-      BloqueosHorariosRecord.collection,
-      queryBuilder: queryBuilder,
-      limit: limit,
-    );
-
-Stream<List<BloqueosHorariosRecord>> queryBloqueosHorariosRecord({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-  bool singleRecord = false,
-}) =>
-    queryCollection(
-      BloqueosHorariosRecord.collection,
-      BloqueosHorariosRecord.fromSnapshot,
-      queryBuilder: queryBuilder,
-      limit: limit,
-      singleRecord: singleRecord,
-    );
-
-Future<List<BloqueosHorariosRecord>> queryBloqueosHorariosRecordOnce({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-  bool singleRecord = false,
-}) =>
-    queryCollectionOnce(
-      BloqueosHorariosRecord.collection,
-      BloqueosHorariosRecord.fromSnapshot,
+      ClientasRecord.collection,
+      ClientasRecord.fromSnapshot,
       queryBuilder: queryBuilder,
       limit: limit,
       singleRecord: singleRecord,
@@ -569,83 +270,6 @@ Future<List<HistorialCambiosRecord>> queryHistorialCambiosRecordOnce({
     queryCollectionOnce(
       HistorialCambiosRecord.collection(parent),
       HistorialCambiosRecord.fromSnapshot,
-      queryBuilder: queryBuilder,
-      limit: limit,
-      singleRecord: singleRecord,
-    );
-
-/// Functions to query AccesosClienteRecords (as a Stream and as a Future).
-Future<int> queryAccesosClienteRecordCount({
-  DocumentReference? parent,
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-}) =>
-    queryCollectionCount(
-      AccesosClienteRecord.collection(parent),
-      queryBuilder: queryBuilder,
-      limit: limit,
-    );
-
-Stream<List<AccesosClienteRecord>> queryAccesosClienteRecord({
-  DocumentReference? parent,
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-  bool singleRecord = false,
-}) =>
-    queryCollection(
-      AccesosClienteRecord.collection(parent),
-      AccesosClienteRecord.fromSnapshot,
-      queryBuilder: queryBuilder,
-      limit: limit,
-      singleRecord: singleRecord,
-    );
-
-Future<List<AccesosClienteRecord>> queryAccesosClienteRecordOnce({
-  DocumentReference? parent,
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-  bool singleRecord = false,
-}) =>
-    queryCollectionOnce(
-      AccesosClienteRecord.collection(parent),
-      AccesosClienteRecord.fromSnapshot,
-      queryBuilder: queryBuilder,
-      limit: limit,
-      singleRecord: singleRecord,
-    );
-
-/// Functions to query OcupacionAgendaRecords (as a Stream and as a Future).
-Future<int> queryOcupacionAgendaRecordCount({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-}) =>
-    queryCollectionCount(
-      OcupacionAgendaRecord.collection,
-      queryBuilder: queryBuilder,
-      limit: limit,
-    );
-
-Stream<List<OcupacionAgendaRecord>> queryOcupacionAgendaRecord({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-  bool singleRecord = false,
-}) =>
-    queryCollection(
-      OcupacionAgendaRecord.collection,
-      OcupacionAgendaRecord.fromSnapshot,
-      queryBuilder: queryBuilder,
-      limit: limit,
-      singleRecord: singleRecord,
-    );
-
-Future<List<OcupacionAgendaRecord>> queryOcupacionAgendaRecordOnce({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-  bool singleRecord = false,
-}) =>
-    queryCollectionOnce(
-      OcupacionAgendaRecord.collection,
-      OcupacionAgendaRecord.fromSnapshot,
       queryBuilder: queryBuilder,
       limit: limit,
       singleRecord: singleRecord,
@@ -723,6 +347,382 @@ Future<List<MovimientosInventarioRecord>> queryMovimientosInventarioRecordOnce({
     queryCollectionOnce(
       MovimientosInventarioRecord.collection,
       MovimientosInventarioRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query HorariosSalonRecords (as a Stream and as a Future).
+Future<int> queryHorariosSalonRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      HorariosSalonRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<HorariosSalonRecord>> queryHorariosSalonRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      HorariosSalonRecord.collection,
+      HorariosSalonRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<HorariosSalonRecord>> queryHorariosSalonRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      HorariosSalonRecord.collection,
+      HorariosSalonRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query OcupacionAgendaRecords (as a Stream and as a Future).
+Future<int> queryOcupacionAgendaRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      OcupacionAgendaRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<OcupacionAgendaRecord>> queryOcupacionAgendaRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      OcupacionAgendaRecord.collection,
+      OcupacionAgendaRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<OcupacionAgendaRecord>> queryOcupacionAgendaRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      OcupacionAgendaRecord.collection,
+      OcupacionAgendaRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query HorariosPersonalRecords (as a Stream and as a Future).
+Future<int> queryHorariosPersonalRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      HorariosPersonalRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<HorariosPersonalRecord>> queryHorariosPersonalRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      HorariosPersonalRecord.collection,
+      HorariosPersonalRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<HorariosPersonalRecord>> queryHorariosPersonalRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      HorariosPersonalRecord.collection,
+      HorariosPersonalRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query ServiciosRecords (as a Stream and as a Future).
+Future<int> queryServiciosRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      ServiciosRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<ServiciosRecord>> queryServiciosRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      ServiciosRecord.collection,
+      ServiciosRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<ServiciosRecord>> queryServiciosRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      ServiciosRecord.collection,
+      ServiciosRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query ProductosRecords (as a Stream and as a Future).
+Future<int> queryProductosRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      ProductosRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<ProductosRecord>> queryProductosRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      ProductosRecord.collection,
+      ProductosRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<ProductosRecord>> queryProductosRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      ProductosRecord.collection,
+      ProductosRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query BloqueosHorariosRecords (as a Stream and as a Future).
+Future<int> queryBloqueosHorariosRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      BloqueosHorariosRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<BloqueosHorariosRecord>> queryBloqueosHorariosRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      BloqueosHorariosRecord.collection,
+      BloqueosHorariosRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<BloqueosHorariosRecord>> queryBloqueosHorariosRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      BloqueosHorariosRecord.collection,
+      BloqueosHorariosRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query ServiciosCitaRecords (as a Stream and as a Future).
+Future<int> queryServiciosCitaRecordCount({
+  DocumentReference? parent,
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      ServiciosCitaRecord.collection(parent),
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<ServiciosCitaRecord>> queryServiciosCitaRecord({
+  DocumentReference? parent,
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      ServiciosCitaRecord.collection(parent),
+      ServiciosCitaRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<ServiciosCitaRecord>> queryServiciosCitaRecordOnce({
+  DocumentReference? parent,
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      ServiciosCitaRecord.collection(parent),
+      ServiciosCitaRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query UsuariosRecords (as a Stream and as a Future).
+Future<int> queryUsuariosRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      UsuariosRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<UsuariosRecord>> queryUsuariosRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      UsuariosRecord.collection,
+      UsuariosRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<UsuariosRecord>> queryUsuariosRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      UsuariosRecord.collection,
+      UsuariosRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query AccesosClienteRecords (as a Stream and as a Future).
+Future<int> queryAccesosClienteRecordCount({
+  DocumentReference? parent,
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      AccesosClienteRecord.collection(parent),
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<AccesosClienteRecord>> queryAccesosClienteRecord({
+  DocumentReference? parent,
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      AccesosClienteRecord.collection(parent),
+      AccesosClienteRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<AccesosClienteRecord>> queryAccesosClienteRecordOnce({
+  DocumentReference? parent,
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      AccesosClienteRecord.collection(parent),
+      AccesosClienteRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query CitasRecords (as a Stream and as a Future).
+Future<int> queryCitasRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      CitasRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<CitasRecord>> queryCitasRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      CitasRecord.collection,
+      CitasRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<CitasRecord>> queryCitasRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      CitasRecord.collection,
+      CitasRecord.fromSnapshot,
       queryBuilder: queryBuilder,
       limit: limit,
       singleRecord: singleRecord,

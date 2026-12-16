@@ -206,6 +206,265 @@ class _HistorialFinancieroWidgetState extends State<HistorialFinancieroWidget> {
                           borderRadius: BorderRadius.circular(8.0),
                         ),
                       ),
+                      Row(
+                        mainAxisSize: MainAxisSize.max,
+                        children: [
+                          FFButtonWidget(
+                            onPressed: () async {
+                              final _datePicked1Date = await showDatePicker(
+                                context: context,
+                                initialDate: getCurrentTimestamp,
+                                firstDate: DateTime(1900),
+                                lastDate: DateTime(2050),
+                                builder: (context, child) {
+                                  return wrapInMaterialDatePickerTheme(
+                                    context,
+                                    child!,
+                                    headerBackgroundColor:
+                                        FlutterFlowTheme.of(context).primary,
+                                    headerForegroundColor:
+                                        FlutterFlowTheme.of(context).info,
+                                    headerTextStyle:
+                                        FlutterFlowTheme.of(context)
+                                            .headlineLarge
+                                            .override(
+                                              font: GoogleFonts.interTight(
+                                                fontWeight: FontWeight.w600,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .headlineLarge
+                                                        .fontStyle,
+                                              ),
+                                              fontSize: 32.0,
+                                              letterSpacing: 0.0,
+                                              fontWeight: FontWeight.w600,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .headlineLarge
+                                                      .fontStyle,
+                                            ),
+                                    pickerBackgroundColor:
+                                        FlutterFlowTheme.of(context)
+                                            .secondaryBackground,
+                                    pickerForegroundColor:
+                                        FlutterFlowTheme.of(context)
+                                            .primaryText,
+                                    selectedDateTimeBackgroundColor:
+                                        FlutterFlowTheme.of(context).primary,
+                                    selectedDateTimeForegroundColor:
+                                        FlutterFlowTheme.of(context).info,
+                                    actionButtonForegroundColor:
+                                        FlutterFlowTheme.of(context)
+                                            .primaryText,
+                                    iconSize: 24.0,
+                                  );
+                                },
+                              );
+
+                              if (_datePicked1Date != null) {
+                                safeSetState(() {
+                                  _model.datePicked1 = DateTime(
+                                    _datePicked1Date.year,
+                                    _datePicked1Date.month,
+                                    _datePicked1Date.day,
+                                  );
+                                });
+                              } else if (_model.datePicked1 != null) {
+                                safeSetState(() {
+                                  _model.datePicked1 = getCurrentTimestamp;
+                                });
+                              }
+                              _model.fechaDesde = _model.datePicked1;
+                              safeSetState(() {});
+                            },
+                            text: valueOrDefault<String>(
+                              dateTimeFormat(
+                                "d/M/y",
+                                _model.fechaDesde,
+                                locale:
+                                    FFLocalizations.of(context).languageCode,
+                              ),
+                              'Desde',
+                            ),
+                            options: FFButtonOptions(
+                              height: 40.0,
+                              padding: EdgeInsetsDirectional.fromSTEB(
+                                  16.0, 0.0, 16.0, 0.0),
+                              iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                  0.0, 0.0, 0.0, 0.0),
+                              color: FlutterFlowTheme.of(context).primary,
+                              textStyle: FlutterFlowTheme.of(context)
+                                  .titleSmall
+                                  .override(
+                                    font: GoogleFonts.interTight(
+                                      fontWeight: FlutterFlowTheme.of(context)
+                                          .titleSmall
+                                          .fontWeight,
+                                      fontStyle: FlutterFlowTheme.of(context)
+                                          .titleSmall
+                                          .fontStyle,
+                                    ),
+                                    color: Colors.white,
+                                    letterSpacing: 0.0,
+                                    fontWeight: FlutterFlowTheme.of(context)
+                                        .titleSmall
+                                        .fontWeight,
+                                    fontStyle: FlutterFlowTheme.of(context)
+                                        .titleSmall
+                                        .fontStyle,
+                                  ),
+                              elevation: 0.0,
+                              borderRadius: BorderRadius.circular(8.0),
+                            ),
+                          ),
+                          FFButtonWidget(
+                            onPressed: () async {
+                              final _datePicked2Date = await showDatePicker(
+                                context: context,
+                                initialDate: getCurrentTimestamp,
+                                firstDate: DateTime(1900),
+                                lastDate: DateTime(2050),
+                                builder: (context, child) {
+                                  return wrapInMaterialDatePickerTheme(
+                                    context,
+                                    child!,
+                                    headerBackgroundColor:
+                                        FlutterFlowTheme.of(context).primary,
+                                    headerForegroundColor:
+                                        FlutterFlowTheme.of(context).info,
+                                    headerTextStyle:
+                                        FlutterFlowTheme.of(context)
+                                            .headlineLarge
+                                            .override(
+                                              font: GoogleFonts.interTight(
+                                                fontWeight: FontWeight.w600,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .headlineLarge
+                                                        .fontStyle,
+                                              ),
+                                              fontSize: 32.0,
+                                              letterSpacing: 0.0,
+                                              fontWeight: FontWeight.w600,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .headlineLarge
+                                                      .fontStyle,
+                                            ),
+                                    pickerBackgroundColor:
+                                        FlutterFlowTheme.of(context)
+                                            .secondaryBackground,
+                                    pickerForegroundColor:
+                                        FlutterFlowTheme.of(context)
+                                            .primaryText,
+                                    selectedDateTimeBackgroundColor:
+                                        FlutterFlowTheme.of(context).primary,
+                                    selectedDateTimeForegroundColor:
+                                        FlutterFlowTheme.of(context).info,
+                                    actionButtonForegroundColor:
+                                        FlutterFlowTheme.of(context)
+                                            .primaryText,
+                                    iconSize: 24.0,
+                                  );
+                                },
+                              );
+
+                              if (_datePicked2Date != null) {
+                                safeSetState(() {
+                                  _model.datePicked2 = DateTime(
+                                    _datePicked2Date.year,
+                                    _datePicked2Date.month,
+                                    _datePicked2Date.day,
+                                  );
+                                });
+                              } else if (_model.datePicked2 != null) {
+                                safeSetState(() {
+                                  _model.datePicked2 = getCurrentTimestamp;
+                                });
+                              }
+                              _model.fechaHasta = _model.datePicked2;
+                              safeSetState(() {});
+                            },
+                            text: valueOrDefault<String>(
+                              dateTimeFormat(
+                                "d/M/y",
+                                _model.fechaHasta,
+                                locale:
+                                    FFLocalizations.of(context).languageCode,
+                              ),
+                              'Hasta',
+                            ),
+                            options: FFButtonOptions(
+                              height: 40.0,
+                              padding: EdgeInsetsDirectional.fromSTEB(
+                                  16.0, 0.0, 16.0, 0.0),
+                              iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                  0.0, 0.0, 0.0, 0.0),
+                              color: FlutterFlowTheme.of(context).primary,
+                              textStyle: FlutterFlowTheme.of(context)
+                                  .titleSmall
+                                  .override(
+                                    font: GoogleFonts.interTight(
+                                      fontWeight: FlutterFlowTheme.of(context)
+                                          .titleSmall
+                                          .fontWeight,
+                                      fontStyle: FlutterFlowTheme.of(context)
+                                          .titleSmall
+                                          .fontStyle,
+                                    ),
+                                    color: Colors.white,
+                                    letterSpacing: 0.0,
+                                    fontWeight: FlutterFlowTheme.of(context)
+                                        .titleSmall
+                                        .fontWeight,
+                                    fontStyle: FlutterFlowTheme.of(context)
+                                        .titleSmall
+                                        .fontStyle,
+                                  ),
+                              elevation: 0.0,
+                              borderRadius: BorderRadius.circular(8.0),
+                            ),
+                          ),
+                          FFButtonWidget(
+                            onPressed: () async {
+                              _model.fechaDesde = null;
+                              _model.fechaHasta = null;
+                              safeSetState(() {});
+                            },
+                            text: 'Limpiar\n',
+                            options: FFButtonOptions(
+                              height: 40.0,
+                              padding: EdgeInsetsDirectional.fromSTEB(
+                                  16.0, 0.0, 16.0, 0.0),
+                              iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                  0.0, 0.0, 0.0, 0.0),
+                              color: FlutterFlowTheme.of(context).primary,
+                              textStyle: FlutterFlowTheme.of(context)
+                                  .titleSmall
+                                  .override(
+                                    font: GoogleFonts.interTight(
+                                      fontWeight: FlutterFlowTheme.of(context)
+                                          .titleSmall
+                                          .fontWeight,
+                                      fontStyle: FlutterFlowTheme.of(context)
+                                          .titleSmall
+                                          .fontStyle,
+                                    ),
+                                    color: Colors.white,
+                                    letterSpacing: 0.0,
+                                    fontWeight: FlutterFlowTheme.of(context)
+                                        .titleSmall
+                                        .fontWeight,
+                                    fontStyle: FlutterFlowTheme.of(context)
+                                        .titleSmall
+                                        .fontStyle,
+                                  ),
+                              elevation: 0.0,
+                              borderRadius: BorderRadius.circular(8.0),
+                            ),
+                          ),
+                        ],
+                      ),
                     ],
                   ),
                 ),
@@ -243,9 +502,23 @@ class _HistorialFinancieroWidgetState extends State<HistorialFinancieroWidget> {
                                 listaCuentasCuentasRecordList[
                                     listaCuentasIndex];
                             return Visibility(
-                              visible: (_model.filtroEstadoValue == 'Todas') ||
-                                  (listaCuentasCuentasRecord.estado ==
-                                      _model.filtroEstadoValue),
+                              visible: (String? filtro, String? estado,
+                                      int? fecha, int? desde, int? hasta) {
+                                return (filtro == null ||
+                                        filtro == 'Todas' ||
+                                        estado == filtro) &&
+                                    (desde == null ||
+                                        (fecha != null && fecha >= desde)) &&
+                                    (hasta == null ||
+                                        (fecha != null &&
+                                            fecha < hasta + 86400));
+                              }(
+                                  _model.filtroEstadoValue,
+                                  listaCuentasCuentasRecord.estado,
+                                  listaCuentasCuentasRecord
+                                      .fechaCreacion?.secondsSinceEpoch,
+                                  _model.fechaDesde?.secondsSinceEpoch,
+                                  _model.fechaHasta?.secondsSinceEpoch),
                               child: Padding(
                                 padding: EdgeInsetsDirectional.fromSTEB(
                                     0.0, 10.0, 0.0, 10.0),
@@ -485,10 +758,13 @@ class _HistorialFinancieroWidgetState extends State<HistorialFinancieroWidget> {
                                                             style: TextStyle(),
                                                           ),
                                                           TextSpan(
-                                                            text:
-                                                                listaCuentasCuentasRecord
-                                                                    .totalPagado
-                                                                    .toString(),
+                                                            text: formatNumber(
+                                                              listaCuentasCuentasRecord
+                                                                  .pagado,
+                                                              formatType:
+                                                                  FormatType
+                                                                      .decimal,
+                                                            ),
                                                             style: TextStyle(),
                                                           ),
                                                           TextSpan(
@@ -496,9 +772,13 @@ class _HistorialFinancieroWidgetState extends State<HistorialFinancieroWidget> {
                                                             style: TextStyle(),
                                                           ),
                                                           TextSpan(
-                                                            text: listaCuentasCuentasRecord
-                                                                .saldoPendiente
-                                                                .toString(),
+                                                            text: formatNumber(
+                                                              listaCuentasCuentasRecord
+                                                                  .saldo,
+                                                              formatType:
+                                                                  FormatType
+                                                                      .decimal,
+                                                            ),
                                                             style: TextStyle(),
                                                           )
                                                         ],

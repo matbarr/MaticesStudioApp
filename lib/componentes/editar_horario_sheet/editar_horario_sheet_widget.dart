@@ -55,280 +55,296 @@ class _EditarHorarioSheetWidgetState extends State<EditarHorarioSheetWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.all(20.0),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: (FFCrossAxisAlignment.stretch).flutterValue,
-        textBaseline: TextBaseline.alphabetic,
-        children: [
-          Text(
-            () {
-              if (widget.horario?.diaSemana == 1) {
-                return 'Lunes';
-              } else if (widget.horario?.diaSemana == 2) {
-                return 'Martes';
-              } else if (widget.horario?.diaSemana == 3) {
-                return 'Miércoles';
-              } else if (widget.horario?.diaSemana == 4) {
-                return 'Jueves';
-              } else if (widget.horario?.diaSemana == 5) {
-                return 'Viernes';
-              } else if (widget.horario?.diaSemana == 6) {
-                return 'Sábado';
-              } else {
-                return 'Domingo';
-              }
-            }(),
-            style: FlutterFlowTheme.of(context).titleLarge.override(
-                  font: GoogleFonts.interTight(
+    return Container(
+      width: MediaQuery.sizeOf(context).width * 1.0,
+      height: MediaQuery.sizeOf(context).height * 1.0,
+      decoration: BoxDecoration(
+        color: FlutterFlowTheme.of(context).secondaryBackground,
+      ),
+      child: Padding(
+        padding: EdgeInsets.all(20.0),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: (FFCrossAxisAlignment.stretch).flutterValue,
+          textBaseline: TextBaseline.alphabetic,
+          children: [
+            Text(
+              () {
+                if (widget.horario?.diaSemana == 1) {
+                  return 'Lunes';
+                } else if (widget.horario?.diaSemana == 2) {
+                  return 'Martes';
+                } else if (widget.horario?.diaSemana == 3) {
+                  return 'Miércoles';
+                } else if (widget.horario?.diaSemana == 4) {
+                  return 'Jueves';
+                } else if (widget.horario?.diaSemana == 5) {
+                  return 'Viernes';
+                } else if (widget.horario?.diaSemana == 6) {
+                  return 'Sábado';
+                } else {
+                  return 'Domingo';
+                }
+              }(),
+              style: FlutterFlowTheme.of(context).titleLarge.override(
+                    font: GoogleFonts.interTight(
+                      fontWeight:
+                          FlutterFlowTheme.of(context).titleLarge.fontWeight,
+                      fontStyle:
+                          FlutterFlowTheme.of(context).titleLarge.fontStyle,
+                    ),
+                    letterSpacing: 0.0,
                     fontWeight:
                         FlutterFlowTheme.of(context).titleLarge.fontWeight,
                     fontStyle:
                         FlutterFlowTheme.of(context).titleLarge.fontStyle,
                   ),
-                  letterSpacing: 0.0,
-                  fontWeight:
-                      FlutterFlowTheme.of(context).titleLarge.fontWeight,
-                  fontStyle: FlutterFlowTheme.of(context).titleLarge.fontStyle,
-                ),
-          ),
-          Switch.adaptive(
-            value: _model.switchValue!,
-            onChanged: (newValue) async {
-              safeSetState(() => _model.switchValue = newValue);
-            },
-            activeColor: FlutterFlowTheme.of(context).primary,
-            activeTrackColor: FlutterFlowTheme.of(context).primary,
-            inactiveTrackColor: FlutterFlowTheme.of(context).alternate,
-            inactiveThumbColor:
-                FlutterFlowTheme.of(context).secondaryBackground,
-          ),
-          Container(
-            width: double.infinity,
-            child: TextFormField(
-              controller: _model.aperturaFieldTextController,
-              focusNode: _model.aperturaFieldFocusNode,
-              autofocus: false,
-              enabled: true,
-              obscureText: false,
-              decoration: InputDecoration(
-                isDense: true,
-                labelText: 'Apertura (HH:MM)',
-                labelStyle: FlutterFlowTheme.of(context).labelMedium.override(
-                      font: GoogleFonts.inter(
+            ),
+            Switch.adaptive(
+              value: _model.switchValue!,
+              onChanged: (newValue) async {
+                safeSetState(() => _model.switchValue = newValue);
+              },
+              activeColor: FlutterFlowTheme.of(context).primary,
+              activeTrackColor: FlutterFlowTheme.of(context).primary,
+              inactiveTrackColor: FlutterFlowTheme.of(context).alternate,
+              inactiveThumbColor:
+                  FlutterFlowTheme.of(context).secondaryBackground,
+            ),
+            Container(
+              width: double.infinity,
+              child: TextFormField(
+                controller: _model.aperturaFieldTextController,
+                focusNode: _model.aperturaFieldFocusNode,
+                autofocus: false,
+                enabled: true,
+                obscureText: false,
+                decoration: InputDecoration(
+                  isDense: true,
+                  labelText: 'Apertura (HH:MM)',
+                  labelStyle: FlutterFlowTheme.of(context).labelMedium.override(
+                        font: GoogleFonts.inter(
+                          fontWeight: FlutterFlowTheme.of(context)
+                              .labelMedium
+                              .fontWeight,
+                          fontStyle: FlutterFlowTheme.of(context)
+                              .labelMedium
+                              .fontStyle,
+                        ),
+                        letterSpacing: 0.0,
                         fontWeight:
                             FlutterFlowTheme.of(context).labelMedium.fontWeight,
                         fontStyle:
                             FlutterFlowTheme.of(context).labelMedium.fontStyle,
                       ),
-                      letterSpacing: 0.0,
-                      fontWeight:
-                          FlutterFlowTheme.of(context).labelMedium.fontWeight,
-                      fontStyle:
-                          FlutterFlowTheme.of(context).labelMedium.fontStyle,
-                    ),
-                hintText: 'TextField',
-                hintStyle: FlutterFlowTheme.of(context).labelMedium.override(
-                      font: GoogleFonts.inter(
+                  hintText: 'TextField',
+                  hintStyle: FlutterFlowTheme.of(context).labelMedium.override(
+                        font: GoogleFonts.inter(
+                          fontWeight: FlutterFlowTheme.of(context)
+                              .labelMedium
+                              .fontWeight,
+                          fontStyle: FlutterFlowTheme.of(context)
+                              .labelMedium
+                              .fontStyle,
+                        ),
+                        letterSpacing: 0.0,
                         fontWeight:
                             FlutterFlowTheme.of(context).labelMedium.fontWeight,
                         fontStyle:
                             FlutterFlowTheme.of(context).labelMedium.fontStyle,
                       ),
-                      letterSpacing: 0.0,
-                      fontWeight:
-                          FlutterFlowTheme.of(context).labelMedium.fontWeight,
-                      fontStyle:
-                          FlutterFlowTheme.of(context).labelMedium.fontStyle,
+                  enabledBorder: OutlineInputBorder(
+                    borderSide: BorderSide(
+                      color: Color(0x00000000),
+                      width: 1.0,
                     ),
-                enabledBorder: OutlineInputBorder(
-                  borderSide: BorderSide(
-                    color: Color(0x00000000),
-                    width: 1.0,
+                    borderRadius: BorderRadius.circular(8.0),
                   ),
-                  borderRadius: BorderRadius.circular(8.0),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(
-                    color: Color(0x00000000),
-                    width: 1.0,
+                  focusedBorder: OutlineInputBorder(
+                    borderSide: BorderSide(
+                      color: Color(0x00000000),
+                      width: 1.0,
+                    ),
+                    borderRadius: BorderRadius.circular(8.0),
                   ),
-                  borderRadius: BorderRadius.circular(8.0),
-                ),
-                errorBorder: OutlineInputBorder(
-                  borderSide: BorderSide(
-                    color: FlutterFlowTheme.of(context).error,
-                    width: 1.0,
+                  errorBorder: OutlineInputBorder(
+                    borderSide: BorderSide(
+                      color: FlutterFlowTheme.of(context).error,
+                      width: 1.0,
+                    ),
+                    borderRadius: BorderRadius.circular(8.0),
                   ),
-                  borderRadius: BorderRadius.circular(8.0),
-                ),
-                focusedErrorBorder: OutlineInputBorder(
-                  borderSide: BorderSide(
-                    color: FlutterFlowTheme.of(context).error,
-                    width: 1.0,
+                  focusedErrorBorder: OutlineInputBorder(
+                    borderSide: BorderSide(
+                      color: FlutterFlowTheme.of(context).error,
+                      width: 1.0,
+                    ),
+                    borderRadius: BorderRadius.circular(8.0),
                   ),
-                  borderRadius: BorderRadius.circular(8.0),
+                  filled: true,
+                  fillColor: FlutterFlowTheme.of(context).primaryBackground,
                 ),
-                filled: true,
-                fillColor: FlutterFlowTheme.of(context).secondaryBackground,
-              ),
-              style: FlutterFlowTheme.of(context).bodyMedium.override(
-                    font: GoogleFonts.inter(
+                style: FlutterFlowTheme.of(context).bodyMedium.override(
+                      font: GoogleFonts.inter(
+                        fontWeight:
+                            FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                        fontStyle:
+                            FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                      ),
+                      letterSpacing: 0.0,
                       fontWeight:
                           FlutterFlowTheme.of(context).bodyMedium.fontWeight,
                       fontStyle:
                           FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                     ),
-                    letterSpacing: 0.0,
-                    fontWeight:
-                        FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                    fontStyle:
-                        FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                  ),
-              cursorColor: FlutterFlowTheme.of(context).primaryText,
-              enableInteractiveSelection: true,
-              validator: _model.aperturaFieldTextControllerValidator
-                  .asValidator(context),
-            ),
-          ),
-          Container(
-            width: double.infinity,
-            child: TextFormField(
-              controller: _model.cierreFieldTextController,
-              focusNode: _model.cierreFieldFocusNode,
-              autofocus: false,
-              enabled: true,
-              obscureText: false,
-              decoration: InputDecoration(
-                isDense: true,
-                labelText: 'Cierre (HH:MM)',
-                labelStyle: FlutterFlowTheme.of(context).labelMedium.override(
-                      font: GoogleFonts.inter(
-                        fontWeight:
-                            FlutterFlowTheme.of(context).labelMedium.fontWeight,
-                        fontStyle:
-                            FlutterFlowTheme.of(context).labelMedium.fontStyle,
-                      ),
-                      letterSpacing: 0.0,
-                      fontWeight:
-                          FlutterFlowTheme.of(context).labelMedium.fontWeight,
-                      fontStyle:
-                          FlutterFlowTheme.of(context).labelMedium.fontStyle,
-                    ),
-                hintText: 'TextField',
-                hintStyle: FlutterFlowTheme.of(context).labelMedium.override(
-                      font: GoogleFonts.inter(
-                        fontWeight:
-                            FlutterFlowTheme.of(context).labelMedium.fontWeight,
-                        fontStyle:
-                            FlutterFlowTheme.of(context).labelMedium.fontStyle,
-                      ),
-                      letterSpacing: 0.0,
-                      fontWeight:
-                          FlutterFlowTheme.of(context).labelMedium.fontWeight,
-                      fontStyle:
-                          FlutterFlowTheme.of(context).labelMedium.fontStyle,
-                    ),
-                enabledBorder: OutlineInputBorder(
-                  borderSide: BorderSide(
-                    color: Color(0x00000000),
-                    width: 1.0,
-                  ),
-                  borderRadius: BorderRadius.circular(8.0),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(
-                    color: Color(0x00000000),
-                    width: 1.0,
-                  ),
-                  borderRadius: BorderRadius.circular(8.0),
-                ),
-                errorBorder: OutlineInputBorder(
-                  borderSide: BorderSide(
-                    color: FlutterFlowTheme.of(context).error,
-                    width: 1.0,
-                  ),
-                  borderRadius: BorderRadius.circular(8.0),
-                ),
-                focusedErrorBorder: OutlineInputBorder(
-                  borderSide: BorderSide(
-                    color: FlutterFlowTheme.of(context).error,
-                    width: 1.0,
-                  ),
-                  borderRadius: BorderRadius.circular(8.0),
-                ),
-                filled: true,
-                fillColor: FlutterFlowTheme.of(context).secondaryBackground,
+                cursorColor: FlutterFlowTheme.of(context).primaryText,
+                enableInteractiveSelection: true,
+                validator: _model.aperturaFieldTextControllerValidator
+                    .asValidator(context),
               ),
-              style: FlutterFlowTheme.of(context).bodyMedium.override(
-                    font: GoogleFonts.inter(
+            ),
+            Container(
+              width: double.infinity,
+              child: TextFormField(
+                controller: _model.cierreFieldTextController,
+                focusNode: _model.cierreFieldFocusNode,
+                autofocus: false,
+                enabled: true,
+                obscureText: false,
+                decoration: InputDecoration(
+                  isDense: true,
+                  labelText: 'Cierre (HH:MM)',
+                  labelStyle: FlutterFlowTheme.of(context).labelMedium.override(
+                        font: GoogleFonts.inter(
+                          fontWeight: FlutterFlowTheme.of(context)
+                              .labelMedium
+                              .fontWeight,
+                          fontStyle: FlutterFlowTheme.of(context)
+                              .labelMedium
+                              .fontStyle,
+                        ),
+                        letterSpacing: 0.0,
+                        fontWeight:
+                            FlutterFlowTheme.of(context).labelMedium.fontWeight,
+                        fontStyle:
+                            FlutterFlowTheme.of(context).labelMedium.fontStyle,
+                      ),
+                  hintText: 'TextField',
+                  hintStyle: FlutterFlowTheme.of(context).labelMedium.override(
+                        font: GoogleFonts.inter(
+                          fontWeight: FlutterFlowTheme.of(context)
+                              .labelMedium
+                              .fontWeight,
+                          fontStyle: FlutterFlowTheme.of(context)
+                              .labelMedium
+                              .fontStyle,
+                        ),
+                        letterSpacing: 0.0,
+                        fontWeight:
+                            FlutterFlowTheme.of(context).labelMedium.fontWeight,
+                        fontStyle:
+                            FlutterFlowTheme.of(context).labelMedium.fontStyle,
+                      ),
+                  enabledBorder: OutlineInputBorder(
+                    borderSide: BorderSide(
+                      color: Color(0x00000000),
+                      width: 1.0,
+                    ),
+                    borderRadius: BorderRadius.circular(8.0),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderSide: BorderSide(
+                      color: Color(0x00000000),
+                      width: 1.0,
+                    ),
+                    borderRadius: BorderRadius.circular(8.0),
+                  ),
+                  errorBorder: OutlineInputBorder(
+                    borderSide: BorderSide(
+                      color: FlutterFlowTheme.of(context).error,
+                      width: 1.0,
+                    ),
+                    borderRadius: BorderRadius.circular(8.0),
+                  ),
+                  focusedErrorBorder: OutlineInputBorder(
+                    borderSide: BorderSide(
+                      color: FlutterFlowTheme.of(context).error,
+                      width: 1.0,
+                    ),
+                    borderRadius: BorderRadius.circular(8.0),
+                  ),
+                  filled: true,
+                  fillColor: FlutterFlowTheme.of(context).primaryBackground,
+                ),
+                style: FlutterFlowTheme.of(context).bodyMedium.override(
+                      font: GoogleFonts.inter(
+                        fontWeight:
+                            FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                        fontStyle:
+                            FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                      ),
+                      letterSpacing: 0.0,
                       fontWeight:
                           FlutterFlowTheme.of(context).bodyMedium.fontWeight,
                       fontStyle:
                           FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                     ),
-                    letterSpacing: 0.0,
-                    fontWeight:
-                        FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                    fontStyle:
-                        FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                  ),
-              cursorColor: FlutterFlowTheme.of(context).primaryText,
-              enableInteractiveSelection: true,
-              validator: _model.cierreFieldTextControllerValidator
-                  .asValidator(context),
+                cursorColor: FlutterFlowTheme.of(context).primaryText,
+                enableInteractiveSelection: true,
+                validator: _model.cierreFieldTextControllerValidator
+                    .asValidator(context),
+              ),
             ),
-          ),
-          FFButtonWidget(
-            onPressed: () async {
-              await widget.horario!.reference
-                  .update(createHorariosSalonRecordData(
-                activo: _model.switchValue,
-                horaApertura: _model.aperturaFieldTextController.text,
-                horaCierre: _model.cierreFieldTextController.text,
-                fechaActualizacion: getCurrentTimestamp,
-                actualizadoPor: currentUserReference,
-              ));
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    'Horario del salón actualizado',
-                    style: TextStyle(
-                      color: FlutterFlowTheme.of(context).primaryText,
+            FFButtonWidget(
+              onPressed: () async {
+                await widget.horario!.reference
+                    .update(createHorariosSalonRecordData(
+                  activo: _model.switchValue,
+                  horaApertura: _model.aperturaFieldTextController.text,
+                  horaCierre: _model.cierreFieldTextController.text,
+                  fechaActualizacion: getCurrentTimestamp,
+                  actualizadoPor: currentUserReference,
+                ));
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      'Horario del salón actualizado',
+                      style: TextStyle(
+                        color: FlutterFlowTheme.of(context).primaryText,
+                      ),
                     ),
+                    duration: Duration(milliseconds: 4000),
+                    backgroundColor: FlutterFlowTheme.of(context).secondary,
                   ),
-                  duration: Duration(milliseconds: 4000),
-                  backgroundColor: FlutterFlowTheme.of(context).secondary,
-                ),
-              );
-              context.safePop();
-            },
-            text: 'Guardar',
-            options: FFButtonOptions(
-              height: 40.0,
-              padding: EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
-              iconPadding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-              color: FlutterFlowTheme.of(context).primary,
-              textStyle: FlutterFlowTheme.of(context).titleSmall.override(
-                    font: GoogleFonts.interTight(
+                );
+                context.safePop();
+              },
+              text: 'Guardar',
+              options: FFButtonOptions(
+                height: 40.0,
+                padding: EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
+                iconPadding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                color: FlutterFlowTheme.of(context).botonesYEnlaces,
+                textStyle: FlutterFlowTheme.of(context).titleSmall.override(
+                      font: GoogleFonts.interTight(
+                        fontWeight:
+                            FlutterFlowTheme.of(context).titleSmall.fontWeight,
+                        fontStyle:
+                            FlutterFlowTheme.of(context).titleSmall.fontStyle,
+                      ),
+                      color: Colors.white,
+                      letterSpacing: 0.0,
                       fontWeight:
                           FlutterFlowTheme.of(context).titleSmall.fontWeight,
                       fontStyle:
                           FlutterFlowTheme.of(context).titleSmall.fontStyle,
                     ),
-                    color: Colors.white,
-                    letterSpacing: 0.0,
-                    fontWeight:
-                        FlutterFlowTheme.of(context).titleSmall.fontWeight,
-                    fontStyle:
-                        FlutterFlowTheme.of(context).titleSmall.fontStyle,
-                  ),
-              elevation: 0.0,
-              borderRadius: BorderRadius.circular(8.0),
+                elevation: 0.0,
+                borderRadius: BorderRadius.circular(8.0),
+              ),
             ),
-          ),
-        ].divide(SizedBox(height: 12.0)),
+          ].divide(SizedBox(height: 12.0)),
+        ),
       ),
     );
   }

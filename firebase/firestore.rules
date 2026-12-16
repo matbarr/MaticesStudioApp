@@ -1,21 +1,7 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /usuarios/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if true;
-      allow delete: if false;
-    }
-
-    match /horarios_salon/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if true;
-      allow delete: if false;
-    }
-
-    match /horarios_personal/{document} {
+    match /clientes_telefonos/{document} {
       allow create: if true;
       allow read: if true;
       allow write: if true;
@@ -36,46 +22,6 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    match /clientas/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if true;
-      allow delete: if false;
-    }
-
-    match /servicios/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if true;
-      allow delete: if false;
-    }
-
-    match /citas/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if true;
-      allow delete: if false;
-    }
-
-    match /citas/{parent}/serviciosCita/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if true;
-      allow delete: if false;
-    }
-
-    match /{path=**}/serviciosCita/{document} {
-      allow read: if true;
-    }
-
-
-    match /productos/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if true;
-      allow delete: if false;
-    }
-
     match /configuracion/{document} {
       allow create: if true;
       allow read: if true;
@@ -83,14 +29,7 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    match /clientes_telefonos/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if true;
-      allow delete: if false;
-    }
-
-    match /bloqueos_horarios/{document} {
+    match /clientas/{document} {
       allow create: if true;
       allow read: if true;
       allow write: if true;
@@ -109,25 +48,6 @@ service cloud.firestore {
     }
 
 
-    match /citas/{parent}/accesosCliente/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if true;
-      allow delete: if false;
-    }
-
-    match /{path=**}/accesosCliente/{document} {
-      allow read: if true;
-    }
-
-
-    match /ocupacionAgenda/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if true;
-      allow delete: if false;
-    }
-
     match /cuentas/{parent}/detalles/{document} {
       allow create: if true;
       allow read: if true;
@@ -141,6 +61,86 @@ service cloud.firestore {
 
 
     match /movimientosInventario/{document} {
+      allow create: if true;
+      allow read: if true;
+      allow write: if true;
+      allow delete: if false;
+    }
+
+    match /horarios_salon/{document} {
+      allow create: if true;
+      allow read: if true;
+      allow write: if true;
+      allow delete: if false;
+    }
+
+    match /ocupacionAgenda/{document} {
+      allow create: if true;
+      allow read: if true;
+      allow write: if true;
+      allow delete: if false;
+    }
+
+    match /horarios_personal/{document} {
+      allow create: if true;
+      allow read: if true;
+      allow write: if true;
+      allow delete: if false;
+    }
+
+    match /servicios/{document} {
+      allow create: if true;
+      allow read: if true;
+      allow write: if true;
+      allow delete: if false;
+    }
+
+    match /productos/{document} {
+      allow create: if true;
+      allow read: if true;
+      allow write: if true;
+      allow delete: if false;
+    }
+
+    match /bloqueos_horarios/{document} {
+      allow create: if true;
+      allow read: if true;
+      allow write: if true;
+      allow delete: if false;
+    }
+
+    match /citas/{parent}/serviciosCita/{document} {
+      allow create: if true;
+      allow read: if true;
+      allow write: if true;
+      allow delete: if false;
+    }
+
+    match /{path=**}/serviciosCita/{document} {
+      allow read: if true;
+    }
+
+
+    match /usuarios/{document} {
+      allow create: if true;
+      allow read: if true;
+      allow write: if true;
+      allow delete: if false;
+    }
+
+    match /citas/{parent}/accesosCliente/{document} {
+      allow create: if true;
+      allow read: if true;
+      allow write: if true;
+      allow delete: if false;
+    }
+
+    match /{path=**}/accesosCliente/{document} {
+      allow read: if true;
+    }
+
+
+    match /citas/{document} {
       allow create: if true;
       allow read: if true;
       allow write: if true;

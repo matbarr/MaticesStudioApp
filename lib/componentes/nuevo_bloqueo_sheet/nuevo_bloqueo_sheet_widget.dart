@@ -6,6 +6,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
+import '/flutter_flow/custom_functions.dart' as functions;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -427,7 +428,14 @@ class _NuevoBloqueoSheetWidgetState extends State<NuevoBloqueoSheetWidget> {
                 _model.inicio = _model.datePicked1;
                 safeSetState(() {});
               },
-              text: _model.inicio!.toString(),
+              text: valueOrDefault<String>(
+                dateTimeFormat(
+                  "d/M/y h:mm a",
+                  _model.inicio,
+                  locale: FFLocalizations.of(context).languageCode,
+                ),
+                'Elegir inicio',
+              ),
               options: FFButtonOptions(
                 height: 40.0,
                 padding: EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
@@ -764,8 +772,9 @@ class _NuevoBloqueoSheetWidgetState extends State<NuevoBloqueoSheetWidget> {
                   if (_shouldSetState) safeSetState(() {});
                   return;
                 }
-                if (!(_model.fin != null)) {
-                  _model.fin = _model.inicio;
+                if (!((_model.fin != null) &&
+                    (_model.diaCompletoSwitchValue == false))) {
+                  _model.fin = functions.finDelDia(_model.inicio!);
                   safeSetState(() {});
                 }
                 _model.citasEnConflicto = await queryCitasRecordOnce(

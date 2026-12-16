@@ -1,21 +1,11 @@
 import '/flutter_flow/flutter_flow_util.dart';
 import '/index.dart';
-import 'login_page_widget.dart' show LoginPageWidget;
+import 'codigo_s_m_s_widget.dart' show CodigoSMSWidget;
 import 'package:flutter/material.dart';
-import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
-class LoginPageModel extends FlutterFlowModel<LoginPageWidget> {
+class CodigoSMSModel extends FlutterFlowModel<CodigoSMSWidget> {
   ///  State fields for stateful widgets in this page.
 
-  // State field(s) for TextField widget.
-  FocusNode? textFieldFocusNode1;
-  TextEditingController? textController1;
-  String? Function(BuildContext, String?)? textController1Validator;
-  // State field(s) for TextField widget.
-  FocusNode? textFieldFocusNode2;
-  TextEditingController? textController2;
-  late MaskTextInputFormatter textFieldMask2;
-  String? Function(BuildContext, String?)? textController2Validator;
   // State field(s) for cod1 widget.
   FocusNode? cod1FocusNode;
   TextEditingController? cod1TextController;
@@ -46,12 +36,6 @@ class LoginPageModel extends FlutterFlowModel<LoginPageWidget> {
 
   @override
   void dispose() {
-    textFieldFocusNode1?.dispose();
-    textController1?.dispose();
-
-    textFieldFocusNode2?.dispose();
-    textController2?.dispose();
-
     cod1FocusNode?.dispose();
     cod1TextController?.dispose();
 
