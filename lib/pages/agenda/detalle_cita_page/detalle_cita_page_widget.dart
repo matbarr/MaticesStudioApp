@@ -1632,18 +1632,56 @@ class _DetalleCitaPageWidgetState extends State<DetalleCitaPageWidget> {
                                               currentLoop1Item.precioAplicado;
                                           safeSetState(() {});
                                         }
+                                        _model.config =
+                                            await queryConfiguracionRecordOnce(
+                                          singleRecord: true,
+                                        ).then((s) => s.firstOrNull);
+                                        _model.ivaCuenta = (int? subtotal,
+                                                double? tasa, bool? incluido) {
+                                          return (incluido ?? false)
+                                              ? ((subtotal ?? 0) -
+                                                      (subtotal ?? 0) /
+                                                          (1 +
+                                                              ((tasa ?? 0) > 1
+                                                                  ? (tasa ??
+                                                                          0) /
+                                                                      100
+                                                                  : (tasa ??
+                                                                      0))))
+                                                  .round()
+                                              : ((subtotal ?? 0) *
+                                                      ((tasa ?? 0) > 1
+                                                          ? (tasa ?? 0) / 100
+                                                          : (tasa ?? 0)))
+                                                  .round();
+                                        }(
+                                            _model.subtotalCuenta,
+                                            _model.config?.tasaIVA,
+                                            _model.config?.preciosIncluyenIVA);
+                                        safeSetState(() {});
+                                        _model.totalCuenta = (int? subtotal,
+                                                int? iva, bool? incluido) {
+                                          return (incluido ?? false)
+                                              ? (subtotal ?? 0)
+                                              : (subtotal ?? 0) + (iva ?? 0);
+                                        }(
+                                            _model.subtotalCuenta,
+                                            _model.ivaCuenta,
+                                            _model.config?.preciosIncluyenIVA);
+                                        safeSetState(() {});
 
                                         await _model.nuevaCuenta!.reference
                                             .update(createCuentasRecordData(
                                           subtotal:
                                               _model.subtotalCuenta?.toDouble(),
-                                          total:
-                                              _model.subtotalCuenta?.toDouble(),
-                                          saldo:
-                                              _model.subtotalCuenta?.toDouble(),
-                                          saldoPendiente: _model.subtotalCuenta,
+                                          total: _model.totalCuenta?.toDouble(),
+                                          saldo: _model.totalCuenta?.toDouble(),
+                                          saldoPendiente: _model.totalCuenta,
                                           totalPagado: 0,
                                           pagado: 0.0,
+                                          montoIVA: _model.ivaCuenta,
+                                          iva: _model.ivaCuenta?.toDouble(),
+                                          tasaIVA: _model.config?.tasaIVA,
                                         ));
 
                                         context.pushNamed(

@@ -1,3 +1,4 @@
+import '/auth/firebase_auth/auth_util.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -1542,8 +1543,29 @@ class _LoginPageWidgetState extends State<LoginPageWidget> {
                             onPressed: () async {
                               FFAppState().paginaActual = 'agenda';
                               safeSetState(() {});
+                              GoRouter.of(context).prepareAuthEvent();
+                              final smsCodeVal =
+                                  '${_model.cod1TextController.text}${_model.cod2TextController.text}${_model.cod3TextController.text}${(_model.cod4FocusNode?.hasFocus ?? false).toString()}${_model.cod5TextController.text}${_model.cod6TextController.text}';
+                              if (smsCodeVal.isEmpty) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content:
+                                        Text('Enter SMS verification code.'),
+                                  ),
+                                );
+                                return;
+                              }
+                              final phoneVerifiedUser =
+                                  await authManager.verifySmsCode(
+                                context: context,
+                                smsCode: smsCodeVal,
+                              );
+                              if (phoneVerifiedUser == null) {
+                                return;
+                              }
 
-                              context.pushNamed(AgendaPageWidget.routeName);
+                              context.goNamedAuth(
+                                  AgendaPageWidget.routeName, context.mounted);
                             },
                             text: 'Ingresar',
                             options: FFButtonOptions(

@@ -8,9 +8,11 @@ import 'package:flutter/material.dart';
 class DetalleCitaPageModel extends FlutterFlowModel<DetalleCitaPageWidget> {
   ///  Local state fields for this page.
 
-  int? indiceServicio = 0;
+  int? ivaCuenta = 0;
 
   int? subtotalCuenta = 0;
+
+  int? totalCuenta;
 
   ///  State fields for stateful widgets in this page.
 
@@ -20,6 +22,8 @@ class DetalleCitaPageModel extends FlutterFlowModel<DetalleCitaPageWidget> {
   CuentasRecord? nuevaCuenta;
   // Stores action output result for [Firestore Query - Query a collection] action in Button widget.
   List<ServiciosCitaRecord>? serviciosDeCita;
+  // Stores action output result for [Firestore Query - Query a collection] action in Button widget.
+  ConfiguracionRecord? config;
   // Model for menu component.
   late MenuModel menuModel;
 
