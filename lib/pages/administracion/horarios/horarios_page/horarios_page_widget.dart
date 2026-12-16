@@ -159,7 +159,8 @@ class _HorariosPageWidgetState extends State<HorariosPageWidget>
                                         .titleMedium
                                         .fontStyle,
                                   ),
-                          indicatorColor: FlutterFlowTheme.of(context).primary,
+                          indicatorColor:
+                              FlutterFlowTheme.of(context).botonesYEnlaces,
                           tabs: [
                             Tab(
                               text: 'Salón',

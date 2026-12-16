@@ -1,3 +1,4 @@
+import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_drop_down.dart';
@@ -202,14 +203,44 @@ class _RegistrarPagoSheetWidgetState extends State<RegistrarPagoSheetWidget> {
           ),
           FFButtonWidget(
             onPressed: () async {
+              _model.montoIngresado =
+                  double.tryParse(_model.montoFieldTextController.text);
+              safeSetState(() {});
+              if ((_model.montoIngresado! <= 0.0) ||
+                  (_model.montoIngresado! > widget.cuenta!.saldo) ||
+                  (_model.montoIngresado == null)) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      'Ingrese un monto mayor a 0 y que no supere el saldo pendiente.',
+                      style: TextStyle(
+                        color: FlutterFlowTheme.of(context).primaryText,
+                      ),
+                    ),
+                    duration: Duration(milliseconds: 4000),
+                    backgroundColor: FlutterFlowTheme.of(context).secondary,
+                  ),
+                );
+                return;
+              }
+
               await PagosRecord.collection.doc().set(createPagosRecordData(
                     monto:
                         double.tryParse(_model.montoFieldTextController.text),
+                    cuentaRef: widget.cuenta?.reference,
+                    clienteRef: widget.cuenta?.clienteRef,
+                    metodoPago: _model.metodoDropDownValue,
+                    fechaPago: getCurrentTimestamp,
+                    registradoPor: currentUserReference,
+                    estado: 'Registrado',
                   ));
 
               await widget.cuenta!.reference.update({
                 ...createCuentasRecordData(
-                  estado: 'Parcial',
+                  estado: _model.montoIngresado! >= widget.cuenta!.saldo
+                      ? 'Pagada'
+                      : 'Parcial',
+                  fechaActualizacion: getCurrentTimestamp,
                 ),
                 ...mapToFirestore(
                   {
@@ -217,6 +248,10 @@ class _RegistrarPagoSheetWidgetState extends State<RegistrarPagoSheetWidget> {
                         double.parse(_model.montoFieldTextController.text)),
                     'saldo': FieldValue.increment(
                         -(double.parse(_model.montoFieldTextController.text))),
+                    'totalPagado': FieldValue.increment(
+                        int.parse(_model.montoFieldTextController.text)),
+                    'saldoPendiente': FieldValue.increment(
+                        -(int.parse(_model.montoFieldTextController.text))),
                   },
                 ),
               });
