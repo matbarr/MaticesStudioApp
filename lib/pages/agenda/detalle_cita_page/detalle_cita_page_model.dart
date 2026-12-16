@@ -16,6 +16,10 @@ class DetalleCitaPageModel extends FlutterFlowModel<DetalleCitaPageWidget> {
 
   ///  State fields for stateful widgets in this page.
 
+  // Stores action output result for [Backend Call - Read Document] action in Container widget.
+  ClientasRecord? clientaWhats;
+  // Stores action output result for [Firestore Query - Query a collection] action in Container widget.
+  ServiciosCitaRecord? servicioWhats;
   // Stores action output result for [Firestore Query - Query a collection] action in Button widget.
   CuentasRecord? cuentaExistente;
   // Stores action output result for [Backend Call - Create Document] action in Button widget.
