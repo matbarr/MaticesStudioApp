@@ -45,3 +45,5 @@ export '/pages/administracion/horarios/citas_semana/citas_semana_widget.dart'
 export '/pages/agenda/new_cita/new_cita_widget.dart' show NewCitaWidget;
 export '/pages/administracion/servicios/reporte_inventario_page/reporte_inventario_page_widget.dart'
     show ReporteInventarioPageWidget;
+export '/pages/administracion/reportes/saldos_pendientes/saldos_pendientes_widget.dart'
+    show SaldosPendientesWidget;
