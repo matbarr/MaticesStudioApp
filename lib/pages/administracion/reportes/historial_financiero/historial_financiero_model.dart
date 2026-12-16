@@ -7,11 +7,19 @@ import 'package:flutter/material.dart';
 
 class HistorialFinancieroModel
     extends FlutterFlowModel<HistorialFinancieroWidget> {
+  ///  Local state fields for this page.
+
+  DateTime? fechaDesde;
+
+  DateTime? fechaHasta;
+
   ///  State fields for stateful widgets in this page.
 
   // State field(s) for filtroEstado widget.
   String? filtroEstadoValue;
   FormFieldController<String>? filtroEstadoValueController;
+  DateTime? datePicked1;
+  DateTime? datePicked2;
   // Model for menu component.
   late MenuModel menuModel;
 

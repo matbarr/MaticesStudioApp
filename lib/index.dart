@@ -1,5 +1,6 @@
 // Export pages
-export '/pages/login_page/login_page_widget.dart' show LoginPageWidget;
+export '/pages/login/ingresar_telefono/ingresar_telefono_widget.dart'
+    show IngresarTelefonoWidget;
 export '/pages/agenda/agenda_page/agenda_page_widget.dart'
     show AgendaPageWidget;
 export '/pages/clientas/clienta_page/clienta_page_widget.dart'
@@ -45,5 +46,8 @@ export '/pages/administracion/horarios/citas_semana/citas_semana_widget.dart'
 export '/pages/agenda/new_cita/new_cita_widget.dart' show NewCitaWidget;
 export '/pages/administracion/servicios/reporte_inventario_page/reporte_inventario_page_widget.dart'
     show ReporteInventarioPageWidget;
-export '/pages/administracion/reportes/saldos_pendientes/saldos_pendientes_widget.dart'
+export '/saldos_pendientes/saldos_pendientes_widget.dart'
     show SaldosPendientesWidget;
+export '/pages/login/login_page/login_page_widget.dart' show LoginPageWidget;
+export '/pages/login/codigo_s_m_s/codigo_s_m_s_widget.dart'
+    show CodigoSMSWidget;

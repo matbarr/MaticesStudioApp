@@ -1,10 +1,15 @@
+import '/backend/backend.dart';
+import '/componentes/componentes_clientas/cliente_seleccionado_card/cliente_seleccionado_card_widget.dart';
+import '/componentes/componentes_clientas/nueva_clienta_rapido/nueva_clienta_rapido_widget.dart';
+import '/componentes/componentes_clientas/selector_clienta/selector_clienta_widget.dart';
+import '/componentes/componentes_servicios/selector_servicios/selector_servicios_widget.dart';
 import '/componentes/encabezados/encabezado_pagina/encabezado_pagina_widget.dart';
-import '/componentes/encabezados/encabezado_seccion/encabezado_seccion_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'new_cita_model.dart';
 export 'new_cita_model.dart';
@@ -36,8 +41,37 @@ class _NewCitaWidgetState extends State<NewCitaWidget> {
     super.initState();
     _model = createModel(context, () => NewCitaModel());
 
-    _model.buscadorClientaTextController ??= TextEditingController();
-    _model.buscadorClientaFocusNode ??= FocusNode();
+    // On page load action.
+    SchedulerBinding.instance.addPostFrameCallback((_) async {
+      _model.serviciosSeleccionados = [];
+      safeSetState(() {});
+      _model.catalogoServiciosPrueba = [];
+      safeSetState(() {});
+      _model.addToCatalogoServiciosPrueba(ServicioSeleccionStruct(
+        idServicio: 'S01',
+        nombreServicio: '\tManicura semipermanente',
+        categoriaServicio: 'Manicura',
+        duracionMinutos: 60,
+        precioServicios: 12000,
+      ));
+      safeSetState(() {});
+      _model.addToCatalogoServiciosPrueba(ServicioSeleccionStruct(
+        idServicio: 'S02',
+        nombreServicio: '\tManicura permanente',
+        categoriaServicio: 'Manicura',
+        duracionMinutos: 60,
+        precioServicios: 15000,
+      ));
+      safeSetState(() {});
+      _model.addToCatalogoServiciosPrueba(ServicioSeleccionStruct(
+        idServicio: 'S03',
+        nombreServicio: 'Pedicura completa',
+        categoriaServicio: 'Pedicura',
+        duracionMinutos: 60,
+        precioServicios: 15000,
+      ));
+      safeSetState(() {});
+    });
   }
 
   @override
@@ -116,279 +150,102 @@ class _NewCitaWidgetState extends State<NewCitaWidget> {
                     child: Column(
                       mainAxisSize: MainAxisSize.max,
                       children: [
-                        Padding(
-                          padding: EdgeInsetsDirectional.fromSTEB(
-                              0.0, 8.0, 0.0, 8.0),
-                          child: Container(
-                            width: MediaQuery.sizeOf(context).width * 0.9,
-                            decoration: BoxDecoration(
-                              color: FlutterFlowTheme.of(context).cardColor,
-                              borderRadius: BorderRadius.circular(12.0),
-                              border: Border.all(
-                                color: FlutterFlowTheme.of(context).colorBorde,
-                              ),
-                            ),
-                            child: Padding(
-                              padding: EdgeInsets.all(10.0),
-                              child: Column(
-                                mainAxisSize: MainAxisSize.max,
-                                children: [
-                                  Expanded(
+                        wrapWithModel(
+                          model: _model.clienteSeleccionadoCardModel,
+                          updateCallback: () => safeSetState(() {}),
+                          child: ClienteSeleccionadoCardWidget(
+                            tieneCliente:
+                                _model.clienteSeleccionadoRef?.id != null &&
+                                    _model.clienteSeleccionadoRef?.id != '',
+                            nombreCompleto: _model.clienteNombreCompleto,
+                            telefono: _model.clienteTelefono,
+                            accionSeleccionar: () async {
+                              await showModalBottomSheet(
+                                isScrollControlled: true,
+                                backgroundColor: Colors.transparent,
+                                barrierColor: Color(0x66000000),
+                                context: context,
+                                builder: (context) {
+                                  return GestureDetector(
+                                    onTap: () {
+                                      FocusScope.of(context).unfocus();
+                                      FocusManager.instance.primaryFocus
+                                          ?.unfocus();
+                                    },
                                     child: Padding(
-                                      padding: EdgeInsetsDirectional.fromSTEB(
-                                          0.0, 0.0, 0.0, 8.0),
-                                      child: wrapWithModel(
-                                        model: _model.encabezadoSeccionModel,
-                                        updateCallback: () =>
-                                            safeSetState(() {}),
-                                        child: EncabezadoSeccionWidget(
-                                          titulo: 'Clienta',
-                                          icono: Icon(
-                                            Icons.person_outlined,
-                                          ),
-                                          mostrarAccion: true,
-                                          textoAccion: '+ Nueva Clienta',
-                                          accion: () async {},
+                                      padding: MediaQuery.viewInsetsOf(context),
+                                      child: Container(
+                                        height:
+                                            MediaQuery.sizeOf(context).height *
+                                                0.75,
+                                        child: SelectorClientaWidget(
+                                          clientaActualRef:
+                                              _model.clienteSeleccionadoRef,
                                         ),
                                       ),
                                     ),
-                                  ),
-                                  Container(
-                                    width:
-                                        MediaQuery.sizeOf(context).width * 0.9,
-                                    child: TextFormField(
-                                      controller:
-                                          _model.buscadorClientaTextController,
-                                      focusNode:
-                                          _model.buscadorClientaFocusNode,
-                                      autofocus: false,
-                                      enabled: true,
-                                      obscureText: false,
-                                      decoration: InputDecoration(
-                                        isDense: true,
-                                        enabledBorder: OutlineInputBorder(
-                                          borderSide: BorderSide(
-                                            color: FlutterFlowTheme.of(context)
-                                                .colorBorde,
-                                            width: 1.0,
-                                          ),
-                                          borderRadius:
-                                              BorderRadius.circular(10.0),
-                                        ),
-                                        focusedBorder: OutlineInputBorder(
-                                          borderSide: BorderSide(
-                                            color: Color(0x00000000),
-                                            width: 1.0,
-                                          ),
-                                          borderRadius:
-                                              BorderRadius.circular(10.0),
-                                        ),
-                                        errorBorder: OutlineInputBorder(
-                                          borderSide: BorderSide(
-                                            color: FlutterFlowTheme.of(context)
-                                                .error,
-                                            width: 1.0,
-                                          ),
-                                          borderRadius:
-                                              BorderRadius.circular(10.0),
-                                        ),
-                                        focusedErrorBorder: OutlineInputBorder(
-                                          borderSide: BorderSide(
-                                            color: FlutterFlowTheme.of(context)
-                                                .error,
-                                            width: 1.0,
-                                          ),
-                                          borderRadius:
-                                              BorderRadius.circular(10.0),
-                                        ),
-                                        filled: true,
-                                        fillColor: FlutterFlowTheme.of(context)
-                                            .cardColor,
-                                      ),
-                                      style: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .override(
-                                            font: GoogleFonts.inter(
-                                              fontWeight:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodyMedium
-                                                      .fontWeight,
-                                              fontStyle:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodyMedium
-                                                      .fontStyle,
-                                            ),
-                                            color: FlutterFlowTheme.of(context)
-                                                .colorPrincipalTextos,
-                                            letterSpacing: 0.0,
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodyMedium
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .bodyMedium
-                                                    .fontStyle,
-                                          ),
-                                      cursorColor: FlutterFlowTheme.of(context)
-                                          .primaryText,
-                                      enableInteractiveSelection: true,
-                                      validator: _model
-                                          .buscadorClientaTextControllerValidator
-                                          .asValidator(context),
-                                    ),
-                                  ),
-                                  if (_model.clientaSeleccionada)
-                                    Container(
-                                      decoration: BoxDecoration(),
-                                      child: Padding(
-                                        padding: EdgeInsetsDirectional.fromSTEB(
-                                            0.0, 10.0, 0.0, 0.0),
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.max,
-                                          mainAxisAlignment:
-                                              (FFMainAxisAlignment.spaceBetween)
-                                                  .flutterValue,
-                                          crossAxisAlignment:
-                                              (FFCrossAxisAlignment.center)
-                                                  .flutterValue,
-                                          textBaseline: TextBaseline.alphabetic,
-                                          children: [
-                                            Column(
-                                              mainAxisSize: MainAxisSize.max,
-                                              children: [
-                                                RichText(
-                                                  textScaler:
-                                                      MediaQuery.of(context)
-                                                          .textScaler,
-                                                  text: TextSpan(
-                                                    children: [
-                                                      TextSpan(
-                                                        text:
-                                                            '[Nombre Clienta]',
-                                                        style:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodyLarge
-                                                                .override(
-                                                                  font:
-                                                                      GoogleFonts
-                                                                          .inter(
-                                                                    fontWeight: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodyLarge
-                                                                        .fontWeight,
-                                                                    fontStyle: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodyLarge
-                                                                        .fontStyle,
-                                                                  ),
-                                                                  color: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .colorPrincipalTextos,
-                                                                  letterSpacing:
-                                                                      0.0,
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyLarge
-                                                                      .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyLarge
-                                                                      .fontStyle,
-                                                                ),
-                                                      ),
-                                                      TextSpan(
-                                                        text:
-                                                            '\nClienta registrada',
-                                                        style:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodyMedium
-                                                                .override(
-                                                                  font:
-                                                                      GoogleFonts
-                                                                          .inter(
-                                                                    fontWeight: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodyMedium
-                                                                        .fontWeight,
-                                                                    fontStyle: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodyMedium
-                                                                        .fontStyle,
-                                                                  ),
-                                                                  color: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .colorSecundarioTextos,
-                                                                  letterSpacing:
-                                                                      0.0,
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontStyle,
-                                                                ),
-                                                      )
-                                                    ],
-                                                    style: FlutterFlowTheme.of(
-                                                            context)
-                                                        .bodyMedium
-                                                        .override(
-                                                          font:
-                                                              GoogleFonts.inter(
-                                                            fontWeight:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontWeight,
-                                                            fontStyle:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
-                                                          ),
-                                                          letterSpacing: 0.0,
-                                                          fontWeight:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontWeight,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontStyle,
-                                                        ),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                            Column(
-                                              mainAxisSize: MainAxisSize.max,
-                                              mainAxisAlignment:
-                                                  (FFMainAxisAlignment.center)
-                                                      .flutterValue,
-                                              children: [
-                                                Icon(
-                                                  Icons.check_circle_outlined,
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .success,
-                                                  size: 24.0,
-                                                ),
-                                              ],
-                                            ),
-                                          ],
-                                        ),
+                                  );
+                                },
+                              ).then((value) => safeSetState(() {}));
+                            },
+                            accionNuevaClienta: () async {
+                              await showModalBottomSheet(
+                                isScrollControlled: true,
+                                backgroundColor: Colors.transparent,
+                                barrierColor: Color(0x66000000),
+                                context: context,
+                                builder: (context) {
+                                  return GestureDetector(
+                                    onTap: () {
+                                      FocusScope.of(context).unfocus();
+                                      FocusManager.instance.primaryFocus
+                                          ?.unfocus();
+                                    },
+                                    child: Padding(
+                                      padding: MediaQuery.viewInsetsOf(context),
+                                      child: Container(
+                                        height:
+                                            MediaQuery.sizeOf(context).height *
+                                                0.75,
+                                        child: NuevaClientaRapidoWidget(),
                                       ),
                                     ),
-                                ],
-                              ),
-                            ),
+                                  );
+                                },
+                              ).then((value) => safeSetState(() {}));
+                            },
+                            accionCambiar: () async {
+                              await showModalBottomSheet(
+                                isScrollControlled: true,
+                                backgroundColor: Colors.transparent,
+                                barrierColor: Color(0x66000000),
+                                context: context,
+                                builder: (context) {
+                                  return GestureDetector(
+                                    onTap: () {
+                                      FocusScope.of(context).unfocus();
+                                      FocusManager.instance.primaryFocus
+                                          ?.unfocus();
+                                    },
+                                    child: Padding(
+                                      padding: MediaQuery.viewInsetsOf(context),
+                                      child: Container(
+                                        height:
+                                            MediaQuery.sizeOf(context).height *
+                                                0.75,
+                                        child: SelectorClientaWidget(),
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ).then((value) => safeSetState(() {}));
+                            },
+                            accionQuitar: () async {
+                              _model.clienteSeleccionadoRef = null;
+                              _model.clienteNombreCompleto = 'Sin Datos';
+                              _model.clienteTelefono = '+12345678901';
+                              safeSetState(() {});
+                            },
                           ),
                         ),
                       ],
@@ -623,8 +480,53 @@ class _NewCitaWidgetState extends State<NewCitaWidget> {
                       ),
                     ),
                     FFButtonWidget(
-                      onPressed: () {
-                        print('Button pressed ...');
+                      onPressed: () async {
+                        await showModalBottomSheet(
+                          isScrollControlled: true,
+                          backgroundColor: Colors.transparent,
+                          enableDrag: false,
+                          context: context,
+                          builder: (context) {
+                            return GestureDetector(
+                              onTap: () {
+                                FocusScope.of(context).unfocus();
+                                FocusManager.instance.primaryFocus?.unfocus();
+                              },
+                              child: Padding(
+                                padding: MediaQuery.viewInsetsOf(context),
+                                child: Container(
+                                  height:
+                                      MediaQuery.sizeOf(context).height * 0.65,
+                                  child: SelectorServiciosWidget(
+                                    catologoServicios:
+                                        _model.catalogoServiciosPrueba,
+                                    serviciosActuales:
+                                        _model.serviciosSeleccionados,
+                                    accionConfirmar:
+                                        (serviciosConfirmados) async {
+                                      await showDialog(
+                                        context: context,
+                                        builder: (alertDialogContext) {
+                                          return AlertDialog(
+                                            title: Text('Hurra'),
+                                            content: Text('Funciona'),
+                                            actions: [
+                                              TextButton(
+                                                onPressed: () => Navigator.pop(
+                                                    alertDialogContext),
+                                                child: Text('Ok'),
+                                              ),
+                                            ],
+                                          );
+                                        },
+                                      );
+                                    },
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
+                        ).then((value) => safeSetState(() {}));
                       },
                       text: 'Crear Cita',
                       options: FFButtonOptions(

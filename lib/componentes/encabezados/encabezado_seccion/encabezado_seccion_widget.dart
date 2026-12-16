@@ -59,7 +59,7 @@ class _EncabezadoSeccionWidgetState extends State<EncabezadoSeccionWidget> {
           mainAxisSize: MainAxisSize.max,
           children: [
             Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 4.0, 0.0),
+              padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 8.0, 0.0),
               child: widget.icono!,
             ),
             Text(

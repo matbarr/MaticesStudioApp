@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '/backend/backend.dart';
+import '/backend/schema/structs/index.dart';
 
 import '/auth/base_auth_user_provider.dart';
 
@@ -75,20 +77,21 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
       debugLogDiagnostics: true,
       refreshListenable: appStateNotifier,
       navigatorKey: appNavigatorKey,
-      errorBuilder: (context, state) =>
-          appStateNotifier.loggedIn ? AgendaPageWidget() : LoginPageWidget(),
+      errorBuilder: (context, state) => appStateNotifier.loggedIn
+          ? AgendaPageWidget()
+          : IngresarTelefonoWidget(),
       routes: [
         FFRoute(
           name: '_initialize',
           path: '/',
           builder: (context, _) => appStateNotifier.loggedIn
               ? AgendaPageWidget()
-              : LoginPageWidget(),
+              : IngresarTelefonoWidget(),
         ),
         FFRoute(
-          name: LoginPageWidget.routeName,
-          path: LoginPageWidget.routePath,
-          builder: (context, params) => LoginPageWidget(),
+          name: IngresarTelefonoWidget.routeName,
+          path: IngresarTelefonoWidget.routePath,
+          builder: (context, params) => IngresarTelefonoWidget(),
         ),
         FFRoute(
           name: AgendaPageWidget.routeName,
@@ -255,6 +258,16 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: SaldosPendientesWidget.routeName,
           path: SaldosPendientesWidget.routePath,
           builder: (context, params) => SaldosPendientesWidget(),
+        ),
+        FFRoute(
+          name: LoginPageWidget.routeName,
+          path: LoginPageWidget.routePath,
+          builder: (context, params) => LoginPageWidget(),
+        ),
+        FFRoute(
+          name: CodigoSMSWidget.routeName,
+          path: CodigoSMSWidget.routePath,
+          builder: (context, params) => CodigoSMSWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );
@@ -374,6 +387,7 @@ class FFParameters {
     ParamType type, {
     bool isList = false,
     List<String>? collectionNamePath,
+    StructBuilder<T>? structBuilder,
   }) {
     if (futureParamValues.containsKey(paramName)) {
       return futureParamValues[paramName];
@@ -392,6 +406,7 @@ class FFParameters {
       type,
       isList,
       collectionNamePath: collectionNamePath,
+      structBuilder: structBuilder,
     );
   }
 }
@@ -425,7 +440,7 @@ class FFRoute {
 
           if (requireAuth && !appStateNotifier.loggedIn) {
             appStateNotifier.setRedirectLocationIfUnset(state.uri.toString());
-            return '/loginPage';
+            return '/ingresarTelefono';
           }
           return null;
         },
