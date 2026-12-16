@@ -1196,7 +1196,19 @@ class _DetalleCitaPageWidgetState extends State<DetalleCitaPageWidget> {
                                                       ),
                                                 ),
                                                 TextSpan(
-                                                  text: 'Al registrar la cita',
+                                                  text: (String? fc) {
+                                                    return (fc == null ||
+                                                            fc.isEmpty)
+                                                        ? 'Pendiente de envío'
+                                                        : 'Enviada el ' + fc;
+                                                  }(dateTimeFormat(
+                                                    "d/M h:mm a",
+                                                    detalleCitaPageCitasRecord
+                                                        .fechaConfirmacion,
+                                                    locale: FFLocalizations.of(
+                                                            context)
+                                                        .languageCode,
+                                                  )),
                                                   style: FlutterFlowTheme.of(
                                                           context)
                                                       .bodyMedium
@@ -1275,102 +1287,142 @@ class _DetalleCitaPageWidgetState extends State<DetalleCitaPageWidget> {
                                             (FFMainAxisAlignment.center)
                                                 .flutterValue,
                                         children: [
-                                          InkWell(
-                                            splashColor: Colors.transparent,
-                                            focusColor: Colors.transparent,
-                                            hoverColor: Colors.transparent,
-                                            highlightColor: Colors.transparent,
-                                            onTap: () async {
-                                              _model.clientaWhats =
-                                                  await ClientasRecord
-                                                      .getDocumentOnce(
-                                                          detalleCitaPageCitasRecord
-                                                              .clienteRef!);
-                                              _model.servicioWhats =
-                                                  await queryServiciosCitaRecordOnce(
-                                                parent: widget.cita,
-                                                singleRecord: true,
-                                              ).then((s) => s.firstOrNull);
-                                              await launchURL((String tel,
-                                                      String nombre,
-                                                      String? servicio,
-                                                      String? fecha,
-                                                      String? hora) {
-                                                return 'https://wa.me/' +
-                                                    ((tel
-                                                                .replaceAll(
-                                                                    ' ', '')
-                                                                .replaceAll(
-                                                                    '-', '')
-                                                                .replaceAll(
-                                                                    '+', '')
-                                                                .length ==
-                                                            8)
-                                                        ? '506'
-                                                        : '') +
-                                                    tel
-                                                        .replaceAll(' ', '')
-                                                        .replaceAll('-', '')
-                                                        .replaceAll('+', '') +
-                                                    '?text=' +
-                                                    Uri.encodeComponent('Hola ' +
-                                                        nombre +
-                                                        ', Matices Studio confirma su cita' +
-                                                        ((servicio ?? '')
-                                                                .isEmpty
-                                                            ? ''
-                                                            : ' de ' +
-                                                                servicio!) +
-                                                        ' el ' +
-                                                        (fecha ?? '') +
-                                                        ' a las ' +
-                                                        (hora ?? '') +
-                                                        '. La esperamos.');
-                                              }(
-                                                  _model.clientaWhats!.telefono,
-                                                  _model.clientaWhats!.nombre,
-                                                  _model.servicioWhats
-                                                      ?.nombreServicio,
-                                                  dateTimeFormat(
-                                                    "d/M/y",
-                                                    detalleCitaPageCitasRecord
-                                                        .fechaInicio,
-                                                    locale: FFLocalizations.of(
-                                                            context)
-                                                        .languageCode,
-                                                  ),
-                                                  dateTimeFormat(
-                                                    "jm",
-                                                    detalleCitaPageCitasRecord
-                                                        .fechaInicio,
-                                                    locale: FFLocalizations.of(
-                                                            context)
-                                                        .languageCode,
-                                                  )));
+                                          if (detalleCitaPageCitasRecord
+                                                  .estado !=
+                                              'Cancelada')
+                                            InkWell(
+                                              splashColor: Colors.transparent,
+                                              focusColor: Colors.transparent,
+                                              hoverColor: Colors.transparent,
+                                              highlightColor:
+                                                  Colors.transparent,
+                                              onTap: () async {
+                                                _model.clientaWhats =
+                                                    await ClientasRecord
+                                                        .getDocumentOnce(
+                                                            detalleCitaPageCitasRecord
+                                                                .clienteRef!);
+                                                _model.servicioWhats =
+                                                    await queryServiciosCitaRecordOnce(
+                                                  parent: widget.cita,
+                                                  singleRecord: true,
+                                                ).then((s) => s.firstOrNull);
+                                                await launchURL((String tel,
+                                                        String nombre,
+                                                        String? servicio,
+                                                        String? fecha,
+                                                        String? hora) {
+                                                  return 'https://wa.me/' +
+                                                      ((tel
+                                                                  .replaceAll(
+                                                                      ' ', '')
+                                                                  .replaceAll(
+                                                                      '-', '')
+                                                                  .replaceAll(
+                                                                      '+', '')
+                                                                  .length ==
+                                                              8)
+                                                          ? '506'
+                                                          : '') +
+                                                      tel
+                                                          .replaceAll(' ', '')
+                                                          .replaceAll('-', '')
+                                                          .replaceAll('+', '') +
+                                                      '?text=' +
+                                                      Uri.encodeComponent('Hola ' +
+                                                          nombre +
+                                                          ', Matices Studio confirma su cita' +
+                                                          ((servicio ?? '')
+                                                                  .isEmpty
+                                                              ? ''
+                                                              : ' de ' +
+                                                                  servicio!) +
+                                                          ' el ' +
+                                                          (fecha ?? '') +
+                                                          ' a las ' +
+                                                          (hora ?? '') +
+                                                          '. La esperamos.');
+                                                }(
+                                                    _model
+                                                        .clientaWhats!.telefono,
+                                                    _model.clientaWhats!.nombre,
+                                                    _model.servicioWhats
+                                                        ?.nombreServicio,
+                                                    dateTimeFormat(
+                                                      "d/M/y",
+                                                      detalleCitaPageCitasRecord
+                                                          .fechaInicio,
+                                                      locale:
+                                                          FFLocalizations.of(
+                                                                  context)
+                                                              .languageCode,
+                                                    ),
+                                                    dateTimeFormat(
+                                                      "jm",
+                                                      detalleCitaPageCitasRecord
+                                                          .fechaInicio,
+                                                      locale:
+                                                          FFLocalizations.of(
+                                                                  context)
+                                                              .languageCode,
+                                                    )));
 
-                                              safeSetState(() {});
-                                            },
-                                            child: Container(
-                                              width: MediaQuery.sizeOf(context)
-                                                      .width *
-                                                  0.26,
-                                              height: 35.0,
-                                              decoration: BoxDecoration(
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .confirmadaColor,
-                                                borderRadius:
-                                                    BorderRadius.circular(10.0),
-                                              ),
-                                              alignment: AlignmentDirectional(
-                                                  0.0, 0.0),
-                                              child: Text(
-                                                'Enviar',
-                                                style: FlutterFlowTheme.of(
-                                                        context)
-                                                    .bodyMedium
-                                                    .override(
-                                                      font: GoogleFonts.inter(
+                                                await widget.cita!.update(
+                                                    createCitasRecordData(
+                                                  fechaConfirmacion:
+                                                      getCurrentTimestamp,
+                                                ));
+
+                                                safeSetState(() {});
+                                              },
+                                              child: Container(
+                                                width:
+                                                    MediaQuery.sizeOf(context)
+                                                            .width *
+                                                        0.26,
+                                                height: 35.0,
+                                                decoration: BoxDecoration(
+                                                  color: FlutterFlowTheme.of(
+                                                          context)
+                                                      .confirmadaColor,
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          10.0),
+                                                ),
+                                                alignment: AlignmentDirectional(
+                                                    0.0, 0.0),
+                                                child: Text(
+                                                  (String? fc) {
+                                                    return (fc == null ||
+                                                            fc.isEmpty)
+                                                        ? 'Enviar'
+                                                        : 'Reenviar';
+                                                  }(dateTimeFormat(
+                                                    "d/M h:mm a",
+                                                    detalleCitaPageCitasRecord
+                                                        .fechaConfirmacion,
+                                                    locale: FFLocalizations.of(
+                                                            context)
+                                                        .languageCode,
+                                                  )),
+                                                  style: FlutterFlowTheme.of(
+                                                          context)
+                                                      .bodyMedium
+                                                      .override(
+                                                        font: GoogleFonts.inter(
+                                                          fontWeight:
+                                                              FontWeight.w600,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                                        color: FlutterFlowTheme
+                                                                .of(context)
+                                                            .estadoTextColor,
+                                                        fontSize: 16.0,
+                                                        letterSpacing: 0.0,
                                                         fontWeight:
                                                             FontWeight.w600,
                                                         fontStyle:
@@ -1379,23 +1431,9 @@ class _DetalleCitaPageWidgetState extends State<DetalleCitaPageWidget> {
                                                                 .bodyMedium
                                                                 .fontStyle,
                                                       ),
-                                                      color:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .estadoTextColor,
-                                                      fontSize: 16.0,
-                                                      letterSpacing: 0.0,
-                                                      fontWeight:
-                                                          FontWeight.w600,
-                                                      fontStyle:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .bodyMedium
-                                                              .fontStyle,
-                                                    ),
+                                                ),
                                               ),
                                             ),
-                                          ),
                                         ],
                                       ),
                                     ),
