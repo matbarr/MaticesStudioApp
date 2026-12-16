@@ -81,10 +81,32 @@ class _CobroDetallePageWidgetState extends State<CobroDetallePageWidget> {
                   crossAxisAlignment: (FFCrossAxisAlignment.start).flutterValue,
                   textBaseline: TextBaseline.alphabetic,
                   children: [
-                    Text(
-                      columnCuentasRecord.clienta,
-                      style:
-                          FlutterFlowTheme.of(context).headlineMedium.override(
+                    StreamBuilder<ClientasRecord>(
+                      stream: ClientasRecord.getDocument(
+                          columnCuentasRecord.clienteRef!),
+                      builder: (context, snapshot) {
+                        // Customize what your widget looks like when it's loading.
+                        if (!snapshot.hasData) {
+                          return Center(
+                            child: SizedBox(
+                              width: 50.0,
+                              height: 50.0,
+                              child: CircularProgressIndicator(
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  FlutterFlowTheme.of(context).primary,
+                                ),
+                              ),
+                            ),
+                          );
+                        }
+
+                        final textClientasRecord = snapshot.data!;
+
+                        return Text(
+                          textClientasRecord.nombre,
+                          style: FlutterFlowTheme.of(context)
+                              .headlineMedium
+                              .override(
                                 font: GoogleFonts.interTight(
                                   fontWeight: FlutterFlowTheme.of(context)
                                       .headlineMedium
@@ -101,9 +123,11 @@ class _CobroDetallePageWidgetState extends State<CobroDetallePageWidget> {
                                     .headlineMedium
                                     .fontStyle,
                               ),
+                        );
+                      },
                     ),
                     Text(
-                      columnCuentasRecord.servicio,
+                      columnCuentasRecord.estado,
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.inter(
                               fontWeight: FlutterFlowTheme.of(context)
@@ -205,7 +229,7 @@ class _CobroDetallePageWidgetState extends State<CobroDetallePageWidget> {
                                       .flutterValue,
                               children: [
                                 Text(
-                                  'IVA (13%)',
+                                  'IVA',
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
@@ -503,6 +527,123 @@ class _CobroDetallePageWidgetState extends State<CobroDetallePageWidget> {
                         elevation: 0.0,
                         borderRadius: BorderRadius.circular(8.0),
                       ),
+                    ),
+                    Text(
+                      'Pagos registrados',
+                      style: FlutterFlowTheme.of(context).bodyMedium.override(
+                            font: GoogleFonts.inter(
+                              fontWeight: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .fontWeight,
+                              fontStyle: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .fontStyle,
+                            ),
+                            letterSpacing: 0.0,
+                            fontWeight: FlutterFlowTheme.of(context)
+                                .bodyMedium
+                                .fontWeight,
+                            fontStyle: FlutterFlowTheme.of(context)
+                                .bodyMedium
+                                .fontStyle,
+                          ),
+                    ),
+                    StreamBuilder<List<PagosRecord>>(
+                      stream: queryPagosRecord(
+                        queryBuilder: (pagosRecord) => pagosRecord.where(
+                          'cuentaRef',
+                          isEqualTo: widget.cuenta,
+                        ),
+                      ),
+                      builder: (context, snapshot) {
+                        // Customize what your widget looks like when it's loading.
+                        if (!snapshot.hasData) {
+                          return Center(
+                            child: SizedBox(
+                              width: 50.0,
+                              height: 50.0,
+                              child: CircularProgressIndicator(
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  FlutterFlowTheme.of(context).primary,
+                                ),
+                              ),
+                            ),
+                          );
+                        }
+                        List<PagosRecord> listViewPagosRecordList =
+                            snapshot.data!;
+
+                        return ListView.builder(
+                          padding: EdgeInsets.zero,
+                          shrinkWrap: true,
+                          scrollDirection: Axis.vertical,
+                          itemCount: listViewPagosRecordList.length,
+                          itemBuilder: (context, listViewIndex) {
+                            final listViewPagosRecord =
+                                listViewPagosRecordList[listViewIndex];
+                            return Row(
+                              mainAxisSize: MainAxisSize.max,
+                              mainAxisAlignment:
+                                  (FFMainAxisAlignment.spaceEvenly)
+                                      .flutterValue,
+                              children: [
+                                Text(
+                                  listViewPagosRecord.metodoPago,
+                                  style: FlutterFlowTheme.of(context)
+                                      .bodyMedium
+                                      .override(
+                                        font: GoogleFonts.inter(
+                                          fontWeight:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMedium
+                                                  .fontWeight,
+                                          fontStyle:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMedium
+                                                  .fontStyle,
+                                        ),
+                                        letterSpacing: 0.0,
+                                        fontWeight: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .fontWeight,
+                                        fontStyle: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .fontStyle,
+                                      ),
+                                ),
+                                Text(
+                                  formatNumber(
+                                    listViewPagosRecord.monto,
+                                    formatType: FormatType.decimal,
+                                    currency: '₡',
+                                  ),
+                                  style: FlutterFlowTheme.of(context)
+                                      .bodyMedium
+                                      .override(
+                                        font: GoogleFonts.inter(
+                                          fontWeight:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMedium
+                                                  .fontWeight,
+                                          fontStyle:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMedium
+                                                  .fontStyle,
+                                        ),
+                                        letterSpacing: 0.0,
+                                        fontWeight: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .fontWeight,
+                                        fontStyle: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .fontStyle,
+                                      ),
+                                ),
+                              ],
+                            );
+                          },
+                        );
+                      },
                     ),
                   ].divide(SizedBox(height: 12.0)),
                 );
