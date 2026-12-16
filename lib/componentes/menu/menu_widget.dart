@@ -139,7 +139,7 @@ class _MenuWidgetState extends State<MenuWidget> {
                   FFAppState().paginaActual = 'cobros';
                   safeSetState(() {});
 
-                  context.pushNamed(CobrosPageWidget.routeName);
+                  context.pushNamed(HistorialFinancieroWidget.routeName);
                 },
                 text: 'Cobros',
                 options: FFButtonOptions(
