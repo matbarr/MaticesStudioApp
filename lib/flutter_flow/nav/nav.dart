@@ -268,6 +268,11 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: CodigoSMSWidget.routeName,
           path: CodigoSMSWidget.routePath,
           builder: (context, params) => CodigoSMSWidget(),
+        ),
+        FFRoute(
+          name: ReporteCitasWidget.routeName,
+          path: ReporteCitasWidget.routePath,
+          builder: (context, params) => ReporteCitasWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

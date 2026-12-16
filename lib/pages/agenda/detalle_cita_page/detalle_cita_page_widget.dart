@@ -633,7 +633,7 @@ class _DetalleCitaPageWidgetState extends State<DetalleCitaPageWidget> {
                                                       ),
                                                     ),
                                                     TextSpan(
-                                                      text: ' min\n',
+                                                      text: ' min',
                                                       style: TextStyle(
                                                         color: FlutterFlowTheme
                                                                 .of(context)
@@ -1816,7 +1816,7 @@ class _DetalleCitaPageWidgetState extends State<DetalleCitaPageWidget> {
                                     text: 'Generar cuenta',
                                     options: FFButtonOptions(
                                       width: MediaQuery.sizeOf(context).width *
-                                          0.92,
+                                          0.9,
                                       height: 45.0,
                                       padding: EdgeInsetsDirectional.fromSTEB(
                                           16.0, 0.0, 16.0, 0.0),

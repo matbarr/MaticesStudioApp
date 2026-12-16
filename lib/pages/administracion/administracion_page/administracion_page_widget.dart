@@ -63,7 +63,7 @@ class _AdministracionPageWidgetState extends State<AdministracionPageWidget> {
                 Align(
                   alignment: AlignmentDirectional(-1.0, 0.0),
                   child: Text(
-                    'Administracion',
+                    'Administración',
                     style: FlutterFlowTheme.of(context).bodyMedium.override(
                           font: GoogleFonts.inter(
                             fontWeight: FlutterFlowTheme.of(context)
@@ -87,7 +87,7 @@ class _AdministracionPageWidgetState extends State<AdministracionPageWidget> {
                 Align(
                   alignment: AlignmentDirectional(-1.0, 0.0),
                   child: Text(
-                    'Mas opciones',
+                    'Más opciones',
                     style: FlutterFlowTheme.of(context).bodyMedium.override(
                           font: GoogleFonts.inter(
                             fontWeight: FontWeight.bold,
@@ -261,7 +261,7 @@ class _AdministracionPageWidgetState extends State<AdministracionPageWidget> {
                                                         ),
                                                   ),
                                                   TextSpan(
-                                                    text: 'Precios y duracion',
+                                                    text: 'Precios y duración',
                                                     style: FlutterFlowTheme.of(
                                                             context)
                                                         .bodyMedium
@@ -714,7 +714,7 @@ class _AdministracionPageWidgetState extends State<AdministracionPageWidget> {
                                                           ),
                                                     ),
                                                     TextSpan(
-                                                      text: 'Salon y personal',
+                                                      text: 'Salón y personal',
                                                       style:
                                                           FlutterFlowTheme.of(
                                                                   context)
@@ -1234,7 +1234,7 @@ class _AdministracionPageWidgetState extends State<AdministracionPageWidget> {
                                                     ),
                                                     TextSpan(
                                                       text:
-                                                          'citas, ingresos, saldos, inventario',
+                                                          'Citas, ingresos, saldos, inventario',
                                                       style:
                                                           FlutterFlowTheme.of(
                                                                   context)
@@ -1365,7 +1365,7 @@ class _AdministracionPageWidgetState extends State<AdministracionPageWidget> {
                                               text: TextSpan(
                                                 children: [
                                                   TextSpan(
-                                                    text: 'Envios de WhatsApp',
+                                                    text: 'Envíos de WhatsApp',
                                                     style: FlutterFlowTheme.of(
                                                             context)
                                                         .bodyMedium
@@ -1479,7 +1479,7 @@ class _AdministracionPageWidgetState extends State<AdministracionPageWidget> {
                                                   ),
                                                   TextSpan(
                                                     text:
-                                                        'confirmacion y recordatorios',
+                                                        'Confirmación y recordatorios',
                                                     style: FlutterFlowTheme.of(
                                                             context)
                                                         .bodyMedium
@@ -1583,7 +1583,7 @@ class _AdministracionPageWidgetState extends State<AdministracionPageWidget> {
                         onPressed: () async {
                           context.pushNamed(IngresarTelefonoWidget.routeName);
                         },
-                        text: 'Cerrar sesion',
+                        text: 'Cerrar sesión',
                         options: FFButtonOptions(
                           width: MediaQuery.sizeOf(context).width * 0.9,
                           height: 40.0,

@@ -51,3 +51,4 @@ export '/saldos_pendientes/saldos_pendientes_widget.dart'
 export '/pages/login/login_page/login_page_widget.dart' show LoginPageWidget;
 export '/pages/login/codigo_s_m_s/codigo_s_m_s_widget.dart'
     show CodigoSMSWidget;
+export '/reporte_citas/reporte_citas_widget.dart' show ReporteCitasWidget;
