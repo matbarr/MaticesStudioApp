@@ -5,6 +5,10 @@ import 'package:flutter/material.dart';
 
 class RegistrarPagoSheetModel
     extends FlutterFlowModel<RegistrarPagoSheetWidget> {
+  ///  Local state fields for this component.
+
+  double? montoIngresado;
+
   ///  State fields for stateful widgets in this component.
 
   // State field(s) for metodoDropDown widget.
