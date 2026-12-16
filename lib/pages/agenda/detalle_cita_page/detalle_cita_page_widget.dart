@@ -1,9 +1,12 @@
+import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/componentes/menu/menu_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/index.dart';
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'detalle_cita_page_model.dart';
@@ -1544,8 +1547,117 @@ class _DetalleCitaPageWidgetState extends State<DetalleCitaPageWidget> {
                                     (FFMainAxisAlignment.center).flutterValue,
                                 children: [
                                   FFButtonWidget(
-                                    onPressed: () {
-                                      print('Button pressed ...');
+                                    onPressed: () async {
+                                      _model.cuentaExistente =
+                                          await queryCuentasRecordOnce(
+                                        queryBuilder: (cuentasRecord) =>
+                                            cuentasRecord.where(
+                                          'citaRef',
+                                          isEqualTo: widget.cita,
+                                        ),
+                                        singleRecord: true,
+                                      ).then((s) => s.firstOrNull);
+                                      if (_model.cuentaExistente?.reference !=
+                                          null) {
+                                        context.pushNamed(
+                                          CobroDetallePageWidget.routeName,
+                                          queryParameters: {
+                                            'cuenta': serializeParam(
+                                              _model.cuentaExistente?.reference,
+                                              ParamType.DocumentReference,
+                                            ),
+                                          }.withoutNulls,
+                                        );
+                                      } else {
+                                        var cuentasRecordReference =
+                                            CuentasRecord.collection.doc();
+                                        await cuentasRecordReference
+                                            .set(createCuentasRecordData(
+                                          citaRef: widget.cita,
+                                          clienteRef: detalleCitaPageCitasRecord
+                                              .clienteRef,
+                                          estado: 'Pendiente',
+                                          fechaCreacion: getCurrentTimestamp,
+                                          creadoPor: currentUserReference,
+                                        ));
+                                        _model.nuevaCuenta =
+                                            CuentasRecord.getDocumentFromData(
+                                                createCuentasRecordData(
+                                                  citaRef: widget.cita,
+                                                  clienteRef:
+                                                      detalleCitaPageCitasRecord
+                                                          .clienteRef,
+                                                  estado: 'Pendiente',
+                                                  fechaCreacion:
+                                                      getCurrentTimestamp,
+                                                  creadoPor:
+                                                      currentUserReference,
+                                                ),
+                                                cuentasRecordReference);
+                                        _model.serviciosDeCita =
+                                            await queryServiciosCitaRecordOnce(
+                                          parent: widget.cita,
+                                        );
+                                        for (int loop1Index = 0;
+                                            loop1Index >= 0;
+                                            loop1Index++) {
+                                          final loop$1Items =
+                                              _model.serviciosDeCita;
+                                          if (loop$1Items == null ||
+                                              loop1Index >= loop$1Items.length)
+                                            break;
+                                          final currentLoop1Item =
+                                              loop$1Items[loop1Index];
+
+                                          await DetallesRecord.createDoc(
+                                                  _model.nuevaCuenta!.reference)
+                                              .set(createDetallesRecordData(
+                                            servicioRef:
+                                                currentLoop1Item.servicioRef,
+                                            nombreServicio:
+                                                currentLoop1Item.nombreServicio,
+                                            categoriaServicio: currentLoop1Item
+                                                .categoriaServicio,
+                                            cantidad: 1,
+                                            precioUnitario:
+                                                currentLoop1Item.precioAplicado,
+                                            subtotalLinea:
+                                                currentLoop1Item.precioAplicado,
+                                            totalLinea:
+                                                currentLoop1Item.precioAplicado,
+                                            orden: currentLoop1Item.orden,
+                                          ));
+                                          _model.subtotalCuenta = _model
+                                                  .subtotalCuenta! +
+                                              currentLoop1Item.precioAplicado;
+                                          safeSetState(() {});
+                                        }
+
+                                        await _model.nuevaCuenta!.reference
+                                            .update(createCuentasRecordData(
+                                          subtotal:
+                                              _model.subtotalCuenta?.toDouble(),
+                                          total:
+                                              _model.subtotalCuenta?.toDouble(),
+                                          saldo:
+                                              _model.subtotalCuenta?.toDouble(),
+                                          saldoPendiente: _model.subtotalCuenta,
+                                          totalPagado: 0,
+                                          pagado: 0.0,
+                                        ));
+
+                                        context.pushNamed(
+                                          CobroDetallePageWidget.routeName,
+                                          queryParameters: {
+                                            'cuenta': serializeParam(
+                                              _model.nuevaCuenta?.reference,
+                                              ParamType.DocumentReference,
+                                            ),
+                                          }.withoutNulls,
+                                        );
+                                      }
+
+                                      safeSetState(() {});
                                     },
                                     text: 'Generar cuenta',
                                     options: FFButtonOptions(

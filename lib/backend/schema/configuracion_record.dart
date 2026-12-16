@@ -85,15 +85,15 @@ class ConfiguracionRecord extends FirestoreRecord {
   DateTime? get fechaActualizacion => _fechaActualizacion;
   bool hasFechaActualizacion() => _fechaActualizacion != null;
 
-  // "minimoInventarioGeneral" field.
-  int? _minimoInventarioGeneral;
-  int get minimoInventarioGeneral => _minimoInventarioGeneral ?? 0;
-  bool hasMinimoInventarioGeneral() => _minimoInventarioGeneral != null;
-
   // "TipoConfiguracion" field.
   String? _tipoConfiguracion;
   String get tipoConfiguracion => _tipoConfiguracion ?? '';
   bool hasTipoConfiguracion() => _tipoConfiguracion != null;
+
+  // "minimoInventarioGeneral" field.
+  double? _minimoInventarioGeneral;
+  double get minimoInventarioGeneral => _minimoInventarioGeneral ?? 0.0;
+  bool hasMinimoInventarioGeneral() => _minimoInventarioGeneral != null;
 
   void _initializeFields() {
     _nombreSalon = snapshotData['nombreSalon'] as String?;
@@ -113,9 +113,9 @@ class ConfiguracionRecord extends FirestoreRecord {
     _proveedorWhatsApp = snapshotData['proveedorWhatsApp'] as String?;
     _enviosAutomaticos = snapshotData['enviosAutomaticos'] as bool?;
     _fechaActualizacion = snapshotData['fechaActualizacion'] as DateTime?;
-    _minimoInventarioGeneral =
-        castToType<int>(snapshotData['minimoInventarioGeneral']);
     _tipoConfiguracion = snapshotData['TipoConfiguracion'] as String?;
+    _minimoInventarioGeneral =
+        castToType<double>(snapshotData['minimoInventarioGeneral']);
   }
 
   static CollectionReference get collection =>
@@ -166,8 +166,8 @@ Map<String, dynamic> createConfiguracionRecordData({
   String? proveedorWhatsApp,
   bool? enviosAutomaticos,
   DateTime? fechaActualizacion,
-  int? minimoInventarioGeneral,
   String? tipoConfiguracion,
+  double? minimoInventarioGeneral,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -185,8 +185,8 @@ Map<String, dynamic> createConfiguracionRecordData({
       'proveedorWhatsApp': proveedorWhatsApp,
       'enviosAutomaticos': enviosAutomaticos,
       'fechaActualizacion': fechaActualizacion,
-      'minimoInventarioGeneral': minimoInventarioGeneral,
       'TipoConfiguracion': tipoConfiguracion,
+      'minimoInventarioGeneral': minimoInventarioGeneral,
     }.withoutNulls,
   );
 
@@ -213,8 +213,8 @@ class ConfiguracionRecordDocumentEquality
         e1?.proveedorWhatsApp == e2?.proveedorWhatsApp &&
         e1?.enviosAutomaticos == e2?.enviosAutomaticos &&
         e1?.fechaActualizacion == e2?.fechaActualizacion &&
-        e1?.minimoInventarioGeneral == e2?.minimoInventarioGeneral &&
-        e1?.tipoConfiguracion == e2?.tipoConfiguracion;
+        e1?.tipoConfiguracion == e2?.tipoConfiguracion &&
+        e1?.minimoInventarioGeneral == e2?.minimoInventarioGeneral;
   }
 
   @override
@@ -233,8 +233,8 @@ class ConfiguracionRecordDocumentEquality
         e?.proveedorWhatsApp,
         e?.enviosAutomaticos,
         e?.fechaActualizacion,
-        e?.minimoInventarioGeneral,
-        e?.tipoConfiguracion
+        e?.tipoConfiguracion,
+        e?.minimoInventarioGeneral
       ]);
 
   @override

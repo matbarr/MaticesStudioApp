@@ -20,21 +20,6 @@ class PagosRecord extends FirestoreRecord {
   double get monto => _monto ?? 0.0;
   bool hasMonto() => _monto != null;
 
-  // "metodo" field.
-  String? _metodo;
-  String get metodo => _metodo ?? '';
-  bool hasMetodo() => _metodo != null;
-
-  // "fecha" field.
-  DateTime? _fecha;
-  DateTime? get fecha => _fecha;
-  bool hasFecha() => _fecha != null;
-
-  // "cuenta" field.
-  DocumentReference? _cuenta;
-  DocumentReference? get cuenta => _cuenta;
-  bool hasCuenta() => _cuenta != null;
-
   // "codigoPago" field.
   String? _codigoPago;
   String get codigoPago => _codigoPago ?? '';
@@ -107,9 +92,6 @@ class PagosRecord extends FirestoreRecord {
 
   void _initializeFields() {
     _monto = castToType<double>(snapshotData['monto']);
-    _metodo = snapshotData['metodo'] as String?;
-    _fecha = snapshotData['fecha'] as DateTime?;
-    _cuenta = snapshotData['cuenta'] as DocumentReference?;
     _codigoPago = snapshotData['codigoPago'] as String?;
     _cuentaRef = snapshotData['cuentaRef'] as DocumentReference?;
     _clienteRef = snapshotData['clienteRef'] as DocumentReference?;
@@ -160,9 +142,6 @@ class PagosRecord extends FirestoreRecord {
 
 Map<String, dynamic> createPagosRecordData({
   double? monto,
-  String? metodo,
-  DateTime? fecha,
-  DocumentReference? cuenta,
   String? codigoPago,
   DocumentReference? cuentaRef,
   DocumentReference? clienteRef,
@@ -181,9 +160,6 @@ Map<String, dynamic> createPagosRecordData({
   final firestoreData = mapToFirestore(
     <String, dynamic>{
       'monto': monto,
-      'metodo': metodo,
-      'fecha': fecha,
-      'cuenta': cuenta,
       'codigoPago': codigoPago,
       'cuentaRef': cuentaRef,
       'clienteRef': clienteRef,
@@ -210,9 +186,6 @@ class PagosRecordDocumentEquality implements Equality<PagosRecord> {
   @override
   bool equals(PagosRecord? e1, PagosRecord? e2) {
     return e1?.monto == e2?.monto &&
-        e1?.metodo == e2?.metodo &&
-        e1?.fecha == e2?.fecha &&
-        e1?.cuenta == e2?.cuenta &&
         e1?.codigoPago == e2?.codigoPago &&
         e1?.cuentaRef == e2?.cuentaRef &&
         e1?.clienteRef == e2?.clienteRef &&
@@ -232,9 +205,6 @@ class PagosRecordDocumentEquality implements Equality<PagosRecord> {
   @override
   int hash(PagosRecord? e) => const ListEquality().hash([
         e?.monto,
-        e?.metodo,
-        e?.fecha,
-        e?.cuenta,
         e?.codigoPago,
         e?.cuentaRef,
         e?.clienteRef,

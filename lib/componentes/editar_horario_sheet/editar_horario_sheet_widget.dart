@@ -1,3 +1,4 @@
+import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -35,11 +36,13 @@ class _EditarHorarioSheetWidgetState extends State<EditarHorarioSheetWidget> {
     super.initState();
     _model = createModel(context, () => EditarHorarioSheetModel());
 
-    _model.switchValue = true;
-    _model.aperturaFieldTextController ??= TextEditingController();
+    _model.switchValue = widget.horario!.activo;
+    _model.aperturaFieldTextController ??=
+        TextEditingController(text: widget.horario?.horaApertura);
     _model.aperturaFieldFocusNode ??= FocusNode();
 
-    _model.cierreFieldTextController ??= TextEditingController();
+    _model.cierreFieldTextController ??=
+        TextEditingController(text: widget.horario?.horaCierre);
     _model.cierreFieldFocusNode ??= FocusNode();
   }
 
@@ -60,7 +63,23 @@ class _EditarHorarioSheetWidgetState extends State<EditarHorarioSheetWidget> {
         textBaseline: TextBaseline.alphabetic,
         children: [
           Text(
-            'Hello World',
+            () {
+              if (widget.horario?.diaSemana == 1) {
+                return 'Lunes';
+              } else if (widget.horario?.diaSemana == 2) {
+                return 'Martes';
+              } else if (widget.horario?.diaSemana == 3) {
+                return 'Miércoles';
+              } else if (widget.horario?.diaSemana == 4) {
+                return 'Jueves';
+              } else if (widget.horario?.diaSemana == 5) {
+                return 'Viernes';
+              } else if (widget.horario?.diaSemana == 6) {
+                return 'Sábado';
+              } else {
+                return 'Domingo';
+              }
+            }(),
             style: FlutterFlowTheme.of(context).titleLarge.override(
                   font: GoogleFonts.interTight(
                     fontWeight:
@@ -263,6 +282,26 @@ class _EditarHorarioSheetWidgetState extends State<EditarHorarioSheetWidget> {
           ),
           FFButtonWidget(
             onPressed: () async {
+              await widget.horario!.reference
+                  .update(createHorariosSalonRecordData(
+                activo: _model.switchValue,
+                horaApertura: _model.aperturaFieldTextController.text,
+                horaCierre: _model.cierreFieldTextController.text,
+                fechaActualizacion: getCurrentTimestamp,
+                actualizadoPor: currentUserReference,
+              ));
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    'Horario del salón actualizado',
+                    style: TextStyle(
+                      color: FlutterFlowTheme.of(context).primaryText,
+                    ),
+                  ),
+                  duration: Duration(milliseconds: 4000),
+                  backgroundColor: FlutterFlowTheme.of(context).secondary,
+                ),
+              );
               context.safePop();
             },
             text: 'Guardar',
